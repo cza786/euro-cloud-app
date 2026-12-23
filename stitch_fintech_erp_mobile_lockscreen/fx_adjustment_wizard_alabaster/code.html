@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FX Adjustment Wizard (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06);
+    }
+
+    .seg-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .seg-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 999px;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .swap-btn {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill {
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes alert-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-banner {
+      animation: alert-shake 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seg-pill, .swap-btn, .progress-fill, .shake-banner { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">FX Adjustment</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Treasury conversion &amp; desk swap</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- 3-Step Progress Bar -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">1. Details</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2. Preview</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">3. Completed</span>
+        </div>
+        <div class="w-full h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline overflow-hidden">
+          <div id="progress-fill" class="progress-fill h-full rounded-pill bg-champagne-gold" style="width: 33.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Sliding 3-Segment Pill (Buy | Sale | Deposit) -->
+      <div role="tablist" aria-label="FX Adjustment Mode" class="seg-track p-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card">
+        <div id="mode-pill" class="seg-pill bg-forest-obsidian"></div>
+        <button type="button" role="tab" aria-selected="true" data-mode-idx="0" class="mode-btn relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-primary transition-colors">Buy</button>
+        <button type="button" role="tab" aria-selected="false" data-mode-idx="1" class="mode-btn relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Sale</button>
+        <button type="button" role="tab" aria-selected="false" data-mode-idx="2" class="mode-btn relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Deposit</button>
+      </div>
+    </header>
+
+    <!-- Validation Error Banner (Terracotta-Rose with Shake) -->
+    <div id="validation-banner" role="alert" hidden class="shake-banner rounded-input bg-terracotta-rose text-light-on-primary px-md py-sm flex items-center gap-xs shadow-md">
+      <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Commission cannot exceed transaction amount</span>
+    </div>
+
+    <!-- STEP 1: DETAILS -->
+    <main id="step-details" class="flex flex-col gap-md">
+
+      <!-- Account Swap Card -->
+      <section aria-label="Account routing" class="relative rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">From Account</span>
+          <div id="from-account" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center justify-between font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            <span>Aleppo HQ — USD Vault</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center -my-xs relative z-10">
+          <button id="swap-accounts-btn" type="button" aria-label="Swap From and Contra accounts" class="swap-btn w-11 h-11 rounded-pill bg-forest-obsidian text-champagne-gold border-4 border-light-surface-card dark:border-dark-surface-card inline-flex items-center justify-center shadow-md">
+            <i data-lucide="arrow-up-down" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Contra Account</span>
+          <div id="contra-account" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center justify-between font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            <span>Istanbul Desk — TRY Cashbox</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FX Conversion Card -->
+      <section aria-label="FX Conversion" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Conversion</span>
+          <span id="fx-rate-pill" data-design-text-token="mono-md" class="px-sm py-micro rounded-pill bg-forest-obsidian text-champagne-gold font-mono text-label-sm tabular-nums">1 SY = 1 SY</span>
+        </div>
+
+        <!-- Amount + Currency -->
+        <div class="grid grid-cols-3 gap-xs">
+          <input id="fx-amount-input" type="text" inputmode="decimal" value="5000.00" aria-label="Source Amount" class="col-span-2 min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+          <select id="src-curr" aria-label="Source Currency" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            <option value="USD" selected>USD</option>
+            <option value="TRY">TRY</option>
+            <option value="EUR">EUR</option>
+            <option value="SYP">SYP</option>
+          </select>
+        </div>
+
+        <!-- Auto-Updating Output + Currency -->
+        <div class="grid grid-cols-3 gap-xs">
+          <input id="fx-output-input" type="text" readonly value="172,250.00" aria-label="Converted Output Amount" class="col-span-2 min-h-[48px] px-md rounded-input bg-mint-tint border border-mint-emerald/30 font-mono text-mono-lg tabular-nums text-forest-obsidian">
+          <select id="dst-curr" aria-label="Output Currency" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            <option value="TRY" selected>TRY</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="SYP">SYP</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Dual Commission Clarity Mini-Cards -->
+      <section aria-label="Commissions" class="grid grid-cols-2 gap-sm">
+        <!-- Source Commission -->
+        <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-snug">Source Commission (You Pay)</span>
+          <select aria-label="Source commission kind" class="min-h-[40px] px-xs rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <option selected>Collected</option>
+            <option>We Pay</option>
+            <option>Unknown</option>
+          </select>
+          <input id="src-comm-input" type="text" inputmode="decimal" value="25.00" aria-label="Source commission amount" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+        </div>
+
+        <!-- Contra Commission -->
+        <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-snug">Contra Commission (You Receive)</span>
+          <select aria-label="Contra commission kind" class="min-h-[40px] px-xs rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <option>Collected</option>
+            <option selected>We Pay</option>
+            <option>Unknown</option>
+          </select>
+          <input id="dst-comm-input" type="text" inputmode="decimal" value="0.00" aria-label="Contra commission amount" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+        </div>
+      </section>
+
+      <!-- Notes & Cost Center -->
+      <section aria-label="Notes and cost center" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <input type="text" placeholder="Notes (e.g., Daily liquidity rebalance)" aria-label="Adjustment notes" class="w-full min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <select aria-label="Cost Center" class="w-full min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <option selected>Cost Center: Aleppo HQ Treasury</option>
+          <option>Cost Center: Istanbul Desk</option>
+        </select>
+      </section>
+
+    </main>
+
+    <!-- STEP 2: PREVIEW -->
+    <section id="step-preview" hidden class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col gap-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Confirm FX Adjustment</h2>
+      <div class="flex flex-col gap-sm divide-y divide-light-outline dark:divide-dark-outline">
+        <div class="pb-sm flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Debit Source</span>
+          <span id="prev-src" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$5,000.00</span>
+        </div>
+        <div class="pt-sm flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Credit Contra</span>
+          <span id="prev-dst" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-forest-obsidian dark:text-dark-primary">₺172,250.00</span>
+        </div>
+      </div>
+      <button id="confirm-fx-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">Post FX Journal Entry</button>
+    </section>
+
+    <!-- STEP 3: COMPLETED -->
+    <section id="step-completed" hidden class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col items-center text-center gap-md">
+      <span class="w-16 h-16 rounded-pill bg-mint-tint border border-mint-emerald/30 text-forest-obsidian flex items-center justify-center">
+        <i data-lucide="check" class="w-7 h-7" stroke-width="2.25" aria-hidden="true"></i>
+      </span>
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">FX Adjustment Posted</h2>
+      <button id="new-fx-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">New Adjustment</button>
+    </section>
+
+  </div>
+
+  <!-- Sticky Frosted Footer -->
+  <footer id="fx-footer" class="frosted-bar fixed bottom-0 left-0 right-0 z-40 bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))] flex items-center justify-between gap-md">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Net Output</span>
+        <span id="footer-output" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">₺172,250.00</span>
+      </div>
+
+      <button id="continue-btn" type="button" class="min-h-[48px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center gap-xs shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+        <span>Continue</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const modePill = document.getElementById('mode-pill');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+      modeBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          modePill.style.transform = `translateX(${idx * 100}%)`;
+          modeBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface-muted', !active);
+            b.classList.toggle('dark:text-dark-on-surface-muted', !active);
+          });
+        });
+      });
+
+      // Swap Accounts with 180deg Rotation
+      let swapRot = 0;
+      document.getElementById('swap-accounts-btn').addEventListener('click', (e) => {
+        swapRot += 180;
+        e.currentTarget.style.transform = `rotate(${swapRot}deg)`;
+        const fromEl = document.getElementById('from-account').querySelector('span');
+        const contraEl = document.getElementById('contra-account').querySelector('span');
+        const tmp = fromEl.textContent;
+        fromEl.textContent = contraEl.textContent;
+        contraEl.textContent = tmp;
+      });
+
+      // Auto-updating FX Output & Commission Validation
+      const amtInput = document.getElementById('fx-amount-input');
+      const outInput = document.getElementById('fx-output-input');
+      const srcComm = document.getElementById('src-comm-input');
+      const banner = document.getElementById('validation-banner');
+      const footerOut = document.getElementById('footer-output');
+
+      function recalc() {
+        const amt = parseFloat(amtInput.value.replace(/,/g, '')) || 0;
+        const comm = parseFloat(srcComm.value.replace(/,/g, '')) || 0;
+        const rate = 34.45;
+        const out = amt * rate;
+        const formattedOut = out.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        outInput.value = formattedOut;
+        footerOut.textContent = `₺${formattedOut}`;
+
+        if (comm > amt) {
+          banner.hidden = false;
+          banner.classList.remove('shake-banner');
+          void banner.offsetWidth;
+          banner.classList.add('shake-banner');
+        } else {
+          banner.hidden = true;
+        }
+      }
+
+      amtInput.addEventListener('input', recalc);
+      srcComm.addEventListener('input', recalc);
+
+      const stepDetails = document.getElementById('step-details');
+      const stepPreview = document.getElementById('step-preview');
+      const stepCompleted = document.getElementById('step-completed');
+      const progressFill = document.getElementById('progress-fill');
+      const footer = document.getElementById('fx-footer');
+
+      document.getElementById('continue-btn').addEventListener('click', () => {
+        const amt = parseFloat(amtInput.value.replace(/,/g, '')) || 0;
+        const comm = parseFloat(srcComm.value.replace(/,/g, '')) || 0;
+        if (comm > amt) {
+          recalc();
+          return;
+        }
+        stepDetails.hidden = true;
+        stepPreview.hidden = false;
+        footer.hidden = true;
+        progressFill.style.width = '66.66%';
+      });
+
+      document.getElementById('confirm-fx-btn').addEventListener('click', () => {
+        stepPreview.hidden = true;
+        stepCompleted.hidden = false;
+        progressFill.style.width = '100%';
+        progressFill.classList.remove('bg-champagne-gold');
+        progressFill.classList.add('bg-mint-emerald');
+      });
+
+      document.getElementById('new-fx-btn').addEventListener('click', () => {
+        stepCompleted.hidden = true;
+        stepDetails.hidden = false;
+        footer.hidden = false;
+        progressFill.style.width = '33.33%';
+        progressFill.classList.remove('bg-mint-emerald');
+        progressFill.classList.add('bg-champagne-gold');
+      });
+    });
+  </script>
+
+
+</body></html>

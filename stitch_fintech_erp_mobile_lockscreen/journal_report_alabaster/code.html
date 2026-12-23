@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Journal Report (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-xl flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs min-w-0">
+          <button type="button" aria-label="Back to Reports" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Journal</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">General Ledger Feed • USD</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="filter-btn" type="button" aria-label="Filter journal" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest-obsidian dark:text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <button id="export-btn" type="button" aria-label="Export PDF or Excel" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary inline-flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Time-Period Pills -->
+      <div role="tablist" aria-label="Time period" class="no-scrollbar flex items-center gap-xs overflow-x-auto pb-micro">
+        <button type="button" role="tab" aria-selected="false" data-period="today" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">Today</button>
+        <button type="button" role="tab" aria-selected="false" data-period="7d" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">7 Days</button>
+        <button type="button" role="tab" aria-selected="true" data-period="month" class="period-pill min-h-[40px] px-sm rounded-pill bg-forest-obsidian border border-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0">This Month</button>
+        <button type="button" role="tab" aria-selected="false" data-period="60d" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">60 Days</button>
+        <button type="button" role="tab" aria-selected="false" data-period="90d" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">90 Days</button>
+      </div>
+    </header>
+
+    <!-- Journal Timeline Cards -->
+    <main id="journal-feed" class="flex flex-col gap-sm"></main>
+  </div>
+
+  <div id="action-toast" role="status" hidden class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm shadow-lg whitespace-nowrap">
+    Exporting Journal PDF &amp; Excel...
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const feedEl = document.getElementById('journal-feed');
+      const periodPills = Array.from(document.querySelectorAll('.period-pill'));
+      const toast = document.getElementById('action-toast');
+
+      const ENTRIES = [
+        { no: 'JV-2026-0418', date: '22 Dec 2026', debit: '1010 • Aleppo Cashbox USD', credit: '2040 • Agent Payable', status: 'Posted', amount: '$18,400.00' },
+        { no: 'RV-2026-1192', date: '21 Dec 2026', debit: '1020 • Damascus Vault USD', credit: '41301 • Realized Commissions', status: 'Posted', amount: '$6,250.00' },
+        { no: 'FX-2026-0231', date: '20 Dec 2026', debit: '1015 • Main Treasury SYP', credit: '1010 • Aleppo Cashbox USD', status: 'Pending', amount: '$12,800.00' },
+        { no: 'PV-2026-0894', date: '19 Dec 2026', debit: '42201 • Correspondent Fees', credit: '1010 • Aleppo Cashbox USD', status: 'Posted', amount: '$1,420.00' },
+        { no: 'JV-2026-0409', date: '18 Dec 2026', debit: '14101 • Al-Noor Exchange', credit: '1020 • Damascus Vault USD', status: 'Reversed', amount: '$4,500.00' }
+      ];
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      function statusBadgeClass(status) {
+        if (status === 'Posted') return 'bg-mint-tint text-forest-obsidian border border-mint-emerald/30';
+        if (status === 'Pending') return 'bg-amber-tint text-forest-obsidian border border-warm-amber/35';
+        return 'bg-rose-tint text-forest-obsidian border border-terracotta-rose/35';
+      }
+
+      function renderFeed() {
+        feedEl.innerHTML = ENTRIES.map((item) => `
+          <article class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs min-w-0">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface shrink-0">${item.no}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${item.date}</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill ${statusBadgeClass(item.status)} shrink-0">${item.status}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline dark:border-dark-outline">
+              <div class="flex flex-col gap-micro min-w-0">
+                <div class="flex items-center gap-micro min-w-0">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0">DR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">${item.debit}</span>
+                </div>
+                <div class="flex items-center gap-micro min-w-0">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0">CR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${item.credit}</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface shrink-0">${item.amount}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      periodPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          periodPills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+            p.className = active
+              ? 'period-pill min-h-[40px] px-sm rounded-pill bg-forest-obsidian border border-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0'
+              : 'period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0';
+          });
+        });
+      });
+
+      document.getElementById('export-btn').addEventListener('click', () => {
+        toast.textContent = 'Journal PDF / Excel ready in Export';
+        toast.hidden = false;
+        setTimeout(() => (toast.hidden = true), 2200);
+      });
+
+      document.getElementById('filter-btn').addEventListener('click', () => {
+        toast.textContent = 'Filter: Aleppo HQ • All Vouchers';
+        toast.hidden = false;
+        setTimeout(() => (toast.hidden = true), 2200);
+      });
+
+      renderFeed();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

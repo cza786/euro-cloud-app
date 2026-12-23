@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Remittance Payout Queue (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .wizard-expand {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+
+    .payout-card[data-expanded="true"] .wizard-expand {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .wizard-inner {
+      overflow: hidden;
+    }
+
+    @keyframes sheet-slide-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-enter {
+      animation: sheet-slide-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wizard-expand, .sheet-enter { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[32px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Payout Queue</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">3 transfers ready to disburse</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Search Pill + QR Scanner + Filter -->
+      <div class="flex items-center gap-xs">
+        <div class="relative flex-1 flex items-center min-w-0">
+          <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+          <input id="queue-search" type="search" placeholder="General No. or phone" aria-label="Search payout queue" class="w-full min-h-[48px] pl-2xl pr-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        </div>
+
+        <button id="qr-btn" type="button" aria-label="Scan remittance QR code" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-forest-obsidian dark:text-champagne-gold inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="qr-code" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+
+        <button id="filter-btn" type="button" aria-label="Open payout filters" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Payout Cards List -->
+    <main id="payout-list" class="flex flex-col gap-sm">
+      <!-- Populated by script -->
+    </main>
+
+  </div>
+
+  <!-- Filter Bottom Sheet Modal -->
+  <div id="filter-modal" hidden class="fixed inset-0 z-50 bg-forest-obsidian/40 backdrop-blur-sm flex items-end justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+    <div class="sheet-enter w-full max-w-[370px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-lg flex flex-col gap-sm shadow-2xl max-h-[724px] overflow-y-auto" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 id="filter-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Filter Queue</h2>
+        <button id="close-filter-btn" type="button" aria-label="Close filter sheet" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-xs">
+        <select aria-label="Currency" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <option value>All Currencies</option>
+          <option value="USD">USD</option>
+          <option value="TRY">TRY</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <input type="text" placeholder="General No." aria-label="General Number" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="text" placeholder="PIN" aria-label="PIN" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="tel" placeholder="Beneficiary Phone" aria-label="Beneficiary Phone" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="text" placeholder="Sender Name" aria-label="Sender Name" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="text" placeholder="Incoming No." aria-label="Incoming Number" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+      </div>
+      <input type="text" inputmode="decimal" placeholder="Amount" aria-label="Amount" class="min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+
+      <div class="grid grid-cols-2 gap-sm pt-xs">
+        <button id="reset-filter-btn" type="button" class="min-h-[48px] rounded-pill border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Reset</button>
+        <button id="apply-filter-btn" type="button" class="min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="queue-toast" role="status" aria-live="polite" hidden class="fixed bottom-lg left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-gold" stroke-width="1.5" aria-hidden="true"></i>
+    <span id="queue-toast-text">Cash payout disbursed</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const items = [
+        {
+          id: 'EC2026-8849201',
+          amount: '$2,500.00',
+          currency: 'USD',
+          flag: '<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#B22234"/><rect y="3" width="24" height="2.2" fill="#FFFFFF"/><rect y="7.4" width="24" height="2.2" fill="#FFFFFF"/><rect y="11.8" width="24" height="2.2" fill="#FFFFFF"/><rect y="16.2" width="24" height="2.2" fill="#FFFFFF"/><rect y="20.6" width="24" height="2.2" fill="#FFFFFF"/><rect width="11" height="12.5" fill="#3C3B6E"/></svg>',
+          sender: 'Khaled Omar',
+          beneficiary: 'Nourhan Darwish',
+          date: 'Dec 21 • 16:46'
+        },
+        {
+          id: 'EC2026-8849194',
+          amount: '₺42,800.00',
+          currency: 'TRY',
+          flag: '<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#E30A17"/><circle cx="10" cy="12" r="5" fill="#FFFFFF"/><circle cx="11.5" cy="12" r="4" fill="#E30A17"/></svg>',
+          sender: 'Zaid Al-Khatib',
+          beneficiary: 'Rami Suleiman',
+          date: 'Dec 21 • 14:18'
+        },
+        {
+          id: 'EC2026-8849180',
+          amount: '€1,450.00',
+          currency: 'EUR',
+          flag: '<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#003399"/><circle cx="12" cy="12" r="6" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="1.5 2.4"/></svg>',
+          sender: 'Mazen Haddad',
+          beneficiary: 'Laila Mansour',
+          date: 'Dec 21 • 11:05'
+        }
+      ];
+
+      const listEl = document.getElementById('payout-list');
+      const toast = document.getElementById('queue-toast');
+      const toastText = document.getElementById('queue-toast-text');
+      let timer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => { toast.hidden = true; }, 2200);
+      }
+
+      function renderQueue(query = '') {
+        const q = query.trim().toLowerCase();
+        const filtered = items.filter((item) =>
+          !q ||
+          item.id.toLowerCase().includes(q) ||
+          item.sender.toLowerCase().includes(q) ||
+          item.beneficiary.toLowerCase().includes(q)
+        );
+
+        listEl.innerHTML = filtered.map((item) => `
+          <article
+            data-card-id="${item.id}"
+            data-expanded="false"
+            class="payout-card relative overflow-hidden rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card pl-sm"
+          >
+            <!-- Left Amber Status Accent Strip -->
+            <span class="absolute left-0 top-0 bottom-0 w-1.5 bg-warm-amber" aria-hidden="true"></span>
+
+            <div class="p-md pl-xs flex flex-col gap-sm">
+              <!-- Top Row: Monospace General No. + Amount with Flag -->
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs min-w-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">${item.id}</span>
+                  <span data-design-text-token="label-sm" class="px-xs py-micro rounded-pill bg-amber-tint text-forest-obsidian font-label text-label-sm whitespace-nowrap shrink-0">Ready</span>
+                </div>
+
+                <div class="flex items-center gap-xs shrink-0">
+                  <span class="w-5 h-5 rounded-pill overflow-hidden border border-light-outline dark:border-dark-outline shrink-0 inline-flex" aria-hidden="true">${item.flag}</span>
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">${item.amount}</span>
+                </div>
+              </div>
+
+              <!-- Middle Row: Sender -> Beneficiary -->
+              <div class="flex items-center gap-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">${item.sender}</span>
+                <span aria-hidden="true">→</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">${item.beneficiary}</span>
+              </div>
+
+              <!-- Bottom Row: Date Pill + Forest Obsidian Pay Out Button -->
+              <div class="flex items-center justify-between gap-sm pt-micro">
+                <span data-design-text-token="body-sm" class="px-sm py-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-body text-body-sm tabular-nums whitespace-nowrap">
+                  ${item.date}
+                </span>
+
+                <button
+                  type="button"
+                  data-payout-toggle="${item.id}"
+                  class="min-h-[48px] px-md rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-transform duration-tap-press active:scale-[0.97]"
+                >
+                  <span>Pay Out</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- Expandable Payout Wizard -->
+              <div class="wizard-expand">
+                <div class="wizard-inner">
+                  <div class="pt-sm mt-xs border-t border-light-outline dark:border-dark-outline flex flex-col gap-sm">
+                    <div class="grid grid-cols-2 gap-xs">
+                      <input type="text" placeholder="Enter 2FA PIN" aria-label="2FA PIN" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                      <select aria-label="Cashbox account" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                        <option>Cashbox #01</option>
+                        <option>Vault #02</option>
+                      </select>
+                    </div>
+                    <button
+                      type="button"
+                      data-confirm-payout="${item.id}"
+                      class="w-full min-h-[48px] rounded-pill bg-mint-tint border border-mint-emerald/40 text-forest-obsidian font-label text-label-lg inline-flex items-center justify-center gap-xs"
+                    >
+                      <i data-lucide="check" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+                      <span>Confirm Cash Disbursement</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+
+        document.querySelectorAll('[data-payout-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('.payout-card');
+            const expanded = card.dataset.expanded === 'true';
+            card.dataset.expanded = expanded ? 'false' : 'true';
+          });
+        });
+
+        document.querySelectorAll('[data-confirm-payout]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showToast(`Disbursed ${btn.dataset.confirmPayout}`);
+          });
+        });
+      }
+
+      document.getElementById('queue-search').addEventListener('input', (e) => {
+        renderQueue(e.target.value);
+      });
+
+      const filterModal = document.getElementById('filter-modal');
+      document.getElementById('filter-btn').addEventListener('click', () => { filterModal.hidden = false; });
+      document.getElementById('close-filter-btn').addEventListener('click', () => { filterModal.hidden = true; });
+      document.getElementById('apply-filter-btn').addEventListener('click', () => { filterModal.hidden = true; showToast('Filters applied'); });
+      document.getElementById('reset-filter-btn').addEventListener('click', () => { filterModal.hidden = true; renderQueue(''); });
+      document.getElementById('qr-btn').addEventListener('click', () => { showToast('QR Scanner ready'); });
+
+      renderQueue();
+    });
+  </script>
+
+
+</body></html>

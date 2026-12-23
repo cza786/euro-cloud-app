@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Customize Dashboard Shortcuts (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .shortcut-row {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      touch-action: pan-y;
+    }
+
+    .shortcut-row.is-dragging {
+      transform: scale(1.03);
+      box-shadow: 0 18px 40px rgba(15, 41, 34, 0.16);
+      z-index: 30;
+      position: relative;
+      transition: box-shadow 200ms ease;
+    }
+
+    @keyframes row-pop-in {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .row-enter {
+      animation: row-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shortcut-row, .row-enter { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[108px] flex flex-col gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button id="back-btn" type="button" aria-label="Back to Main Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Customize Shortcuts</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Drag ≡ to reorder dashboard tiles</span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Section 1: Pinned to Dashboard -->
+    <section aria-labelledby="pinned-heading" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 id="pinned-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pinned to Dashboard</h2>
+        <span id="pinned-count" data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm tabular-nums">4 active</span>
+      </div>
+
+      <div id="pinned-list" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-xs flex flex-col gap-xs">
+        <!-- Populated by script -->
+      </div>
+    </section>
+
+    <!-- Section 2: Available Modules -->
+    <section aria-labelledby="available-heading" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 id="available-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Available Modules</h2>
+        <span id="available-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">4 modules</span>
+      </div>
+
+      <div id="available-list" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-xs flex flex-col gap-xs">
+        <!-- Populated by script -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="save-toast" role="status" aria-live="polite" hidden class="fixed bottom-[96px] left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-gold shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+    <span id="save-toast-text">Layout saved to Aleppo HQ</span>
+  </div>
+
+  <!-- Sticky Forest Obsidian Save Layout Footer -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))]">
+      <button id="save-layout-btn" type="button" class="w-full min-h-[48px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs shadow-md transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="check" class="w-4 h-4 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+        <span>Save Layout</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const pinnedModules = [
+        { id: 'send-remit', title: 'Send Remit', subtitle: 'Instant wire dispatch', icon: 'send', tone: 'bg-mint-tint text-forest-obsidian' },
+        { id: 'pay-out', title: 'Pay Out', subtitle: 'Cash & agent release', icon: 'arrow-up-right', tone: 'bg-rose-tint text-terracotta-rose' },
+        { id: 'fx-adjust', title: 'FX Adjust', subtitle: 'Treasury swap', icon: 'refresh-cw', tone: 'bg-amber-tint text-forest-obsidian' },
+        { id: 'income-pnl', title: 'Income P&L', subtitle: 'Daily margin ledger', icon: 'trending-up', tone: 'bg-light-surface-input text-forest-obsidian' }
+      ];
+
+      const availableModules = [
+        { id: 'chart-accounts', title: 'Chart of Accounts', subtitle: 'GL tree & cost centers', icon: 'book-open', tone: 'bg-light-surface-input text-forest-obsidian' },
+        { id: 'receipt-voucher', title: 'Receipt Voucher', subtitle: 'Inbound cash & bank', icon: 'file-plus-2', tone: 'bg-mint-tint text-forest-obsidian' },
+        { id: 'payment-voucher', title: 'Payment Voucher', subtitle: 'Outbound disbursements', icon: 'file-minus-2', tone: 'bg-rose-tint text-terracotta-rose' },
+        { id: 'daily-voucher', title: 'Daily Voucher', subtitle: 'Batch journal entries', icon: 'clipboard-list', tone: 'bg-amber-tint text-forest-obsidian' }
+      ];
+
+      const pinnedListEl = document.getElementById('pinned-list');
+      const availableListEl = document.getElementById('available-list');
+      const pinnedCountEl = document.getElementById('pinned-count');
+      const availableCountEl = document.getElementById('available-count');
+      const toastEl = document.getElementById('save-toast');
+      const toastTextEl = document.getElementById('save-toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastTextEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 2200);
+      }
+
+      function renderLists() {
+        pinnedCountEl.textContent = `${pinnedModules.length} active`;
+        availableCountEl.textContent = `${availableModules.length} modules`;
+
+        if (pinnedModules.length === 0) {
+          pinnedListEl.innerHTML = `
+            <div class="py-lg text-center flex flex-col items-center gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">No shortcuts pinned yet. Tap + below to add.</span>
+            </div>
+          `;
+        } else {
+          pinnedListEl.innerHTML = pinnedModules.map((item, index) => `
+            <div
+              data-id="${item.id}"
+              data-index="${index}"
+              class="shortcut-row row-enter rounded-input bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-sm py-xs flex items-center justify-between gap-sm select-none"
+            >
+              <div class="flex items-center gap-sm min-w-0">
+                <button
+                  type="button"
+                  data-drag-handle="${item.id}"
+                  aria-label="Drag to reorder ${item.title}"
+                  class="drag-handle w-10 h-12 min-w-[40px] min-h-[48px] -ml-xs inline-flex items-center justify-center text-light-on-surface-muted dark:text-dark-on-surface-muted cursor-grab active:cursor-grabbing touch-none"
+                >
+                  <i data-lucide="menu" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+                </button>
+                <span class="w-10 h-10 rounded-input ${item.tone} shrink-0 inline-flex items-center justify-center">
+                  <i data-lucide="${item.icon}" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">${item.title}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${item.subtitle}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-remove-id="${item.id}"
+                aria-label="Remove ${item.title} from dashboard"
+                class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-rose-tint text-terracotta-rose shrink-0 inline-flex items-center justify-center transition-transform duration-tap-press active:scale-[0.95]"
+              >
+                <i data-lucide="minus-circle" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+
+        if (availableModules.length === 0) {
+          availableListEl.innerHTML = `
+            <div class="py-lg text-center flex flex-col items-center gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">All modules are pinned to your dashboard.</span>
+            </div>
+          `;
+        } else {
+          availableListEl.innerHTML = availableModules.map((item) => `
+            <div
+              data-id="${item.id}"
+              class="shortcut-row row-enter rounded-input bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-sm py-xs flex items-center justify-between gap-sm"
+            >
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-10 h-10 rounded-input ${item.tone} shrink-0 inline-flex items-center justify-center">
+                  <i data-lucide="${item.icon}" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">${item.title}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${item.subtitle}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-add-id="${item.id}"
+                aria-label="Pin ${item.title} to dashboard"
+                class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-mint-tint border border-mint-emerald/30 text-forest-obsidian shrink-0 inline-flex items-center justify-center transition-transform duration-tap-press active:scale-[0.95]"
+              >
+                <i data-lucide="plus" class="w-5 h-5" stroke-width="2" aria-hidden="true"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+
+        bindEvents();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-remove-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.removeId;
+            const idx = pinnedModules.findIndex((m) => m.id === id);
+            if (idx > -1) {
+              const [removed] = pinnedModules.splice(idx, 1);
+              availableModules.unshift(removed);
+              renderLists();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-add-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.addId;
+            const idx = availableModules.findIndex((m) => m.id === id);
+            if (idx > -1) {
+              const [added] = availableModules.splice(idx, 1);
+              pinnedModules.push(added);
+              renderLists();
+            }
+          });
+        });
+
+        // Smooth Pointer Drag-to-Reorder on Pinned List
+        document.querySelectorAll('.drag-handle').forEach((handle) => {
+          handle.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            const row = handle.closest('.shortcut-row');
+            if (!row) return;
+
+            const startY = e.clientY;
+            const rowHeight = row.getBoundingClientRect().height + 8; // height + gap
+            const startIndex = Number(row.dataset.index);
+            let currentIndex = startIndex;
+
+            row.classList.add('is-dragging');
+            handle.setPointerCapture(e.pointerId);
+
+            const allRows = Array.from(pinnedListEl.querySelectorAll('.shortcut-row'));
+
+            function onMove(ev) {
+              const deltaY = ev.clientY - startY;
+              row.style.transform = `translateY(${deltaY}px) scale(1.03)`;
+
+              const offsetSlots = Math.round(deltaY / rowHeight);
+              const targetIndex = Math.max(0, Math.min(allRows.length - 1, startIndex + offsetSlots));
+
+              if (targetIndex !== currentIndex) {
+                currentIndex = targetIndex;
+              }
+
+              allRows.forEach((other, idx) => {
+                if (other === row) return;
+                let shift = 0;
+                if (startIndex < currentIndex && idx > startIndex && idx <= currentIndex) {
+                  shift = -rowHeight;
+                } else if (startIndex > currentIndex && idx >= currentIndex && idx < startIndex) {
+                  shift = rowHeight;
+                }
+                other.style.transform = shift ? `translateY(${shift}px)` : '';
+              });
+            }
+
+            function onUp() {
+              handle.removeEventListener('pointermove', onMove);
+              handle.removeEventListener('pointerup', onUp);
+              handle.removeEventListener('pointercancel', onUp);
+
+              row.classList.remove('is-dragging');
+              allRows.forEach((r) => { r.style.transform = ''; });
+
+              if (currentIndex !== startIndex) {
+                const [moved] = pinnedModules.splice(startIndex, 1);
+                pinnedModules.splice(currentIndex, 0, moved);
+              }
+              renderLists();
+            }
+
+            handle.addEventListener('pointermove', onMove);
+            handle.addEventListener('pointerup', onUp);
+            handle.addEventListener('pointercancel', onUp);
+          });
+        });
+      }
+
+      document.getElementById('save-layout-btn').addEventListener('click', () => {
+        showToast(`Layout saved (${pinnedModules.length} pinned shortcuts)`);
+      });
+
+      document.getElementById('back-btn').addEventListener('click', () => {
+        showToast('Returning to Aleppo HQ Dashboard');
+      });
+
+      renderLists();
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Remittance Operations Monitor (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    @keyframes check-pop {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .approve-pop {
+      animation: check-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .approve-pop { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[32px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Operations Monitor</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Live ledger &amp; compliance queue</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- 4 Operation Mode Tabs -->
+      <div class="flex items-center gap-xs overflow-x-auto no-scrollbar py-micro" role="tablist" aria-label="Operation category">
+        <button type="button" role="tab" aria-selected="true" data-mode="all" class="mode-tab min-h-[40px] px-md rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0">All</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="incoming" class="mode-tab min-h-[40px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm whitespace-nowrap shrink-0">Incoming</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="outgoing" class="mode-tab min-h-[40px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm whitespace-nowrap shrink-0">Outgoing</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="deposit" class="mode-tab min-h-[40px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm whitespace-nowrap shrink-0">Deposit</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="approval" class="mode-tab min-h-[40px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm whitespace-nowrap shrink-0">Approval</button>
+      </div>
+
+      <!-- Scrollable Time-Period Pills -->
+      <div class="flex items-center gap-xs overflow-x-auto no-scrollbar" role="group" aria-label="Time period filter">
+        <button type="button" data-period="Today" class="period-pill min-h-[36px] px-sm rounded-pill bg-forest-obsidian text-champagne-gold font-label text-label-sm whitespace-nowrap shrink-0">Today</button>
+        <button type="button" data-period="Yesterday" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">Yesterday</button>
+        <button type="button" data-period="7 Days" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">7 Days</button>
+        <button type="button" data-period="15 Days" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">15 Days</button>
+        <button type="button" data-period="This Month" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">This Month</button>
+        <button type="button" data-period="60 Days" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">60 Days</button>
+        <button type="button" data-period="90 Days" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">90 Days</button>
+        <button type="button" data-period="180 Days" class="period-pill min-h-[36px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">180 Days</button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+        <input id="ops-search" type="search" placeholder="Search General No., sender, or center" aria-label="Search operations" class="w-full min-h-[48px] pl-2xl pr-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+      </div>
+    </header>
+
+    <!-- Operations Cards List -->
+    <main id="ops-list" class="flex flex-col gap-sm">
+      <!-- Populated by script -->
+    </main>
+
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="ops-toast" role="status" aria-live="polite" hidden class="fixed bottom-lg left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-gold" stroke-width="1.5" aria-hidden="true"></i>
+    <span id="ops-toast-text">Transfer approved</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const records = [
+        {
+          id: 'EC2026-8849210',
+          mode: 'approval',
+          status: 'Pending Approval',
+          statusClass: 'bg-amber-tint text-forest-obsidian border border-warm-amber/30',
+          amount: '$18,500.00',
+          route: 'Istanbul Desk → Aleppo HQ',
+          time: 'Today • 16:38',
+          flagged: true
+        },
+        {
+          id: 'EC2026-8849201',
+          mode: 'incoming',
+          status: 'Ready to PayOut',
+          statusClass: 'bg-forest-obsidian text-champagne-gold',
+          amount: '$2,500.00',
+          route: 'Aleppo HQ → Bosphorus Desk',
+          time: 'Today • 15:12',
+          flagged: false
+        },
+        {
+          id: 'EC2026-8849188',
+          mode: 'outgoing',
+          status: 'Paid',
+          statusClass: 'bg-mint-tint text-forest-obsidian border border-mint-emerald/30',
+          amount: '₺84,200.00',
+          route: 'Gaziantep Hub → MAS Center',
+          time: 'Today • 12:40',
+          flagged: false
+        },
+        {
+          id: 'EC2026-8849172',
+          mode: 'deposit',
+          status: 'Canceled',
+          statusClass: 'bg-terracotta-rose text-light-on-primary',
+          amount: '€920.00',
+          route: 'Damascus Hub → EuroCloud Vault',
+          time: 'Today • 09:50',
+          flagged: false
+        }
+      ];
+
+      let activeMode = 'all';
+      let searchQuery = '';
+      const listEl = document.getElementById('ops-list');
+      const toast = document.getElementById('ops-toast');
+      const toastText = document.getElementById('ops-toast-text');
+      let timer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => { toast.hidden = true; }, 2200);
+      }
+
+      function renderCards() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = records.filter((r) => {
+          const modeMatch = activeMode === 'all' || r.mode === activeMode;
+          const queryMatch = !q || r.id.toLowerCase().includes(q) || r.route.toLowerCase().includes(q) || r.status.toLowerCase().includes(q);
+          return modeMatch && queryMatch;
+        });
+
+        listEl.innerHTML = filtered.map((r) => `
+          <article class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">${r.id}</span>
+              <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill font-label text-label-sm whitespace-nowrap ${r.statusClass}">${r.status}</span>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${r.route}</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface shrink-0">${r.amount}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">${r.time}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">${r.mode}</span>
+            </div>
+
+            ${r.flagged ? `
+              <div class="pt-xs border-t border-light-outline dark:border-dark-outline flex flex-col gap-sm">
+                <div class="px-sm py-xs rounded-input bg-amber-tint text-forest-obsidian flex items-center gap-xs">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-warm-amber shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Exceeds teller threshold</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" data-reject="${r.id}" class="min-h-[48px] rounded-pill bg-rose-tint border border-terracotta-rose/40 text-forest-obsidian font-label text-label-sm inline-flex items-center justify-center gap-xs transition-transform duration-tap-press active:scale-[0.97]">
+                    <i data-lucide="x" class="w-4 h-4 text-terracotta-rose" stroke-width="2" aria-hidden="true"></i>
+                    <span>Reject</span>
+                  </button>
+                  <button type="button" data-approve="${r.id}" class="min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-xs transition-transform duration-tap-press active:scale-[0.97]">
+                    <i data-lucide="check" class="w-4 h-4 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+                    <span>Approve</span>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `).join('');
+
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+
+        document.querySelectorAll('[data-approve]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.approve;
+            const rec = records.find((x) => x.id === id);
+            if (rec) {
+              rec.status = 'Ready to PayOut';
+              rec.statusClass = 'bg-forest-obsidian text-champagne-gold';
+              rec.flagged = false;
+              btn.classList.add('approve-pop');
+              showToast(`Approved ${id}`);
+              setTimeout(renderCards, 240);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-reject]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.reject;
+            const rec = records.find((x) => x.id === id);
+            if (rec) {
+              rec.status = 'Canceled';
+              rec.statusClass = 'bg-terracotta-rose text-light-on-primary';
+              rec.flagged = false;
+              showToast(`Rejected ${id}`);
+              renderCards();
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeMode = tab.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-forest-obsidian', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-surface-card', !active);
+            t.classList.toggle('dark:bg-dark-surface-card', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline', !active);
+            t.classList.toggle('dark:border-dark-outline', !active);
+            t.classList.toggle('text-light-on-surface', !active);
+            t.classList.toggle('dark:text-dark-on-surface', !active);
+          });
+          renderCards();
+        });
+      });
+
+      document.querySelectorAll('.period-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.period-pill').forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('bg-forest-obsidian', active);
+            p.classList.toggle('text-champagne-gold', active);
+            p.classList.toggle('bg-light-surface-input', !active);
+            p.classList.toggle('dark:bg-dark-surface-input', !active);
+            p.classList.toggle('text-light-on-surface-muted', !active);
+            p.classList.toggle('dark:text-dark-on-surface-muted', !active);
+          });
+        });
+      });
+
+      document.getElementById('ops-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+
+      renderCards();
+    });
+  </script>
+
+
+</body></html>

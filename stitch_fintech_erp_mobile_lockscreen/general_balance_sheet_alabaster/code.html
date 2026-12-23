@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>General Balance Sheet (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .obsidian-hero {
+      background: linear-gradient(145deg, #0F2922 0%, #163B31 58%, #0B201A 100%);
+      box-shadow: 0 14px 32px rgba(15, 41, 34, 0.2);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .accordion-card[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-chevron { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-card[data-open="true"] .accordion-chevron { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-panel, .accordion-chevron { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-xl flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs min-w-0">
+          <button type="button" aria-label="Back to Reports" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Balance Sheet</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Assets vs. Liabilities &amp; Equity</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="filter-btn" type="button" aria-label="Filter balance sheet" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest-obsidian dark:text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <button id="export-btn" type="button" aria-label="Export PDF or Excel" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary inline-flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Time-Period Pills -->
+      <div role="tablist" aria-label="Time period" class="no-scrollbar flex items-center gap-xs overflow-x-auto pb-micro">
+        <button type="button" role="tab" aria-selected="false" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">Today</button>
+        <button type="button" role="tab" aria-selected="false" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">7 Days</button>
+        <button type="button" role="tab" aria-selected="true" class="period-pill min-h-[40px] px-sm rounded-pill bg-forest-obsidian border border-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0">This Month</button>
+        <button type="button" role="tab" aria-selected="false" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">60 Days</button>
+        <button type="button" role="tab" aria-selected="false" class="period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0">90 Days</button>
+      </div>
+    </header>
+
+    <!-- Accounting Equation Hero Card -->
+    <section aria-label="Balance sheet equation" class="obsidian-hero rounded-card p-md text-light-on-primary flex items-center justify-between gap-sm border border-champagne-gold/25">
+      <div class="flex flex-col gap-micro min-w-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-champagne-gold">Total Assets</span>
+        <span data-design-text-token="display-lg-mobile" class="font-mono text-display-lg-mobile tabular-nums text-light-on-primary">$484,200.00</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian shrink-0">Balanced ✓</span>
+    </section>
+
+    <!-- Expandable Tree Cards: Assets vs. Liabilities & Equity -->
+    <main class="flex flex-col gap-sm">
+      <!-- Assets Card -->
+      <article class="accordion-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline border-l-4 border-l-mint-emerald alabaster-card overflow-hidden" data-open="true">
+        <button type="button" aria-expanded="true" class="accordion-trigger w-full p-md flex flex-col gap-sm text-left">
+          <div class="flex items-center justify-between gap-sm w-full">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Assets</span>
+            <div class="flex items-center gap-xs">
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$484,200</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-xs w-full pt-xs border-t border-light-outline dark:border-dark-outline">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Opening</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">$420,000</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Movement</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">+$64,200</span>
+            </div>
+            <div class="flex flex-col min-w-0 text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Ending</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">$484,200</span>
+            </div>
+          </div>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-inner border-t border-light-outline dark:border-dark-outline divide-y divide-light-outline dark:divide-dark-outline">
+            <div class="px-md py-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">1010 • Cash &amp; Vaults</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums shrink-0">$375,200</span>
+            </div>
+            <div class="px-md py-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">1410 • Debtors &amp; Receivables</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums shrink-0">$109,000</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Liabilities & Equity Card -->
+      <article class="accordion-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline border-l-4 border-l-champagne-gold alabaster-card overflow-hidden" data-open="true">
+        <button type="button" aria-expanded="true" class="accordion-trigger w-full p-md flex flex-col gap-sm text-left">
+          <div class="flex items-center justify-between gap-sm w-full">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Liabilities &amp; Equity</span>
+            <div class="flex items-center gap-xs">
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$484,200</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-xs w-full pt-xs border-t border-light-outline dark:border-dark-outline">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Opening</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">$420,000</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Movement</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">+$64,200</span>
+            </div>
+            <div class="flex flex-col min-w-0 text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Ending</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">$484,200</span>
+            </div>
+          </div>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-inner border-t border-light-outline dark:border-dark-outline divide-y divide-light-outline dark:divide-dark-outline">
+            <div class="px-md py-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">2000 • Current Liabilities</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums shrink-0">$228,900</span>
+            </div>
+            <div class="px-md py-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">3000 • Capital &amp; Retained</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums shrink-0">$255,300</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <div id="action-toast" role="status" hidden class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm shadow-lg whitespace-nowrap">
+    Balance Sheet PDF / Excel ready
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const periodPills = Array.from(document.querySelectorAll('.period-pill'));
+      const toast = document.getElementById('action-toast');
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.accordion-card');
+          const open = card.getAttribute('data-open') === 'true';
+          card.setAttribute('data-open', open ? 'false' : 'true');
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+
+      periodPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          periodPills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+            p.className = active
+              ? 'period-pill min-h-[40px] px-sm rounded-pill bg-forest-obsidian border border-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0'
+              : 'period-pill min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm whitespace-nowrap shrink-0';
+          });
+        });
+      });
+
+      document.getElementById('export-btn').addEventListener('click', () => {
+        toast.textContent = 'Balance Sheet PDF / Excel ready';
+        toast.hidden = false;
+        setTimeout(() => (toast.hidden = true), 2200);
+      });
+
+      document.getElementById('filter-btn').addEventListener('click', () => {
+        toast.textContent = 'Filter: Consolidated • USD';
+        toast.hidden = false;
+        setTimeout(() => (toast.hidden = true), 2200);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

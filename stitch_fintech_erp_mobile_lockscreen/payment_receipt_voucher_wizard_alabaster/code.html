@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Payment &amp; Receipt Voucher Wizard (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06);
+    }
+
+    .seg-2-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seg-2-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 2);
+      border-radius: 999px;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+
+    .accordion-card[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-card[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    @keyframes flow-dash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .emerald-flow-line {
+      stroke-dasharray: 4 4;
+      animation: flow-dash 1.2s linear infinite;
+    }
+
+    .spring-toggle-knob {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill {
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seg-2-pill, .accordion-panel, .accordion-chevron, .emerald-flow-line, .spring-toggle-knob, .progress-fill {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 id="voucher-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Payment Voucher</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Accounting voucher • Aleppo HQ</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- 3-Step Progress Bar -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">1. Details</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2. Preview</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">3. Completed</span>
+        </div>
+        <div class="w-full h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline overflow-hidden">
+          <div id="progress-fill" class="progress-fill h-full rounded-pill bg-champagne-gold" style="width: 33.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Payment vs Mirrored Receipt Voucher Toggle -->
+      <div role="tablist" aria-label="Voucher direction" class="seg-2-track p-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card">
+        <div id="voucher-mode-pill" class="seg-2-pill bg-forest-obsidian"></div>
+        <button type="button" role="tab" aria-selected="true" data-vmode="0" class="vmode-btn relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-primary transition-colors">Payment Voucher</button>
+        <button type="button" role="tab" aria-selected="false" data-vmode="1" class="vmode-btn relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Receipt Voucher</button>
+      </div>
+    </header>
+
+    <!-- Validation State: Inline Rose Warning Banner -->
+    <div id="curr-warning-banner" role="alert" hidden class="rounded-input bg-terracotta-rose text-light-on-primary px-md py-sm flex items-center gap-xs shadow-sm">
+      <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected currency (EUR) is not enabled on both accounts</span>
+    </div>
+
+    <!-- STEP 1: DETAILS -->
+    <main id="step-details" class="flex flex-col gap-md">
+
+      <!-- Flow Card: From Account -> Animated Arrow -> To Payment Account -->
+      <section aria-label="Account flow" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-xs">
+          <div class="flex-1 min-w-0 flex flex-col gap-micro">
+            <span id="from-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">From (Cashbox)</span>
+            <span id="from-acct-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Aleppo Cashbox #01</span>
+          </div>
+
+          <svg viewBox="0 0 54 16" class="w-12 h-4 shrink-0" aria-hidden="true">
+            <line x1="2" y1="8" x2="46" y2="8" stroke="#059669" stroke-width="2" stroke-linecap="round" class="emerald-flow-line"></line>
+            <polygon points="46,4 53,8 46,12" fill="#059669"></polygon>
+          </svg>
+
+          <div class="flex-1 min-w-0 flex flex-col items-end text-right gap-micro">
+            <span id="to-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">To Payment Account</span>
+            <span id="to-acct-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Al-Noor Trading Co.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Amount & Method Card -->
+      <section aria-label="Amount and method" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Voucher Amount</span>
+          <div class="grid grid-cols-3 gap-xs">
+            <input id="voucher-amount" type="text" inputmode="decimal" value="3200.00" aria-label="Voucher Amount" class="col-span-2 min-h-[52px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+            <select id="voucher-curr" aria-label="Voucher Currency" class="min-h-[52px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <option value="USD" selected>USD</option>
+              <option value="TRY">TRY</option>
+              <option value="SYP">SYP</option>
+              <option value="EUR">EUR (Disabled)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Method</span>
+          <div class="grid grid-cols-3 gap-xs">
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">In Cash</button>
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Check</button>
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">ATM Deposit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Discount & Commission Accordion -->
+      <section aria-label="Discount and commission" data-open="true" class="accordion-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col">
+        <button id="accordion-btn" type="button" aria-expanded="true" class="w-full min-h-[40px] flex items-center justify-between gap-sm text-left">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Discount &amp; Commission</span>
+          <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-light-on-surface-muted dark:text-dark-on-surface-muted" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="pt-md flex flex-col gap-md">
+              <!-- Optional Discount -->
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Discount (Account + Value)</span>
+                <div class="grid grid-cols-3 gap-xs">
+                  <select aria-label="Discount Account" class="col-span-2 min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option selected>Allowed Discounts GL</option>
+                    <option>Trade Rebate GL</option>
+                  </select>
+                  <input type="text" inputmode="decimal" value="0.00" aria-label="Discount Value" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+                </div>
+              </div>
+
+              <!-- Commission -->
+              <div class="flex flex-col gap-xs pt-xs border-t border-light-outline dark:border-dark-outline">
+                <div class="grid grid-cols-2 gap-xs">
+                  <button type="button" class="comm-kind min-h-[40px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Collected</button>
+                  <button type="button" class="comm-kind min-h-[40px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">We Pay</button>
+                </div>
+
+                <!-- Smooth Spring Toggle for Commission from amount -->
+                <div class="flex items-center justify-between gap-sm py-micro">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Commission from amount</span>
+                  <button id="spring-toggle" type="button" role="switch" aria-checked="true" aria-label="Commission from amount" class="w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center transition-colors">
+                    <span class="spring-toggle-knob w-5 h-5 rounded-pill bg-champagne-gold translate-x-5"></span>
+                  </button>
+                </div>
+
+                <!-- Value with % | ‰ sliding pill & calculated Amount -->
+                <div class="grid grid-cols-3 gap-xs items-center">
+                  <input id="comm-rate-input" type="text" inputmode="decimal" value="1.5" aria-label="Commission rate" class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+
+                  <div class="seg-2-track p-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input">
+                    <div id="unit-pill" class="seg-2-pill bg-forest-obsidian"></div>
+                    <button type="button" data-unit="pct" class="unit-btn relative z-10 min-h-[36px] rounded-pill font-label text-label-sm text-light-on-primary">%</button>
+                    <button type="button" data-unit="permil" class="unit-btn relative z-10 min-h-[36px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">‰</button>
+                  </div>
+
+                  <div class="min-h-[44px] px-sm rounded-input bg-mint-tint border border-mint-emerald/30 flex items-center justify-end font-mono text-mono-md tabular-nums text-forest-obsidian">
+                    <span id="calc-comm-val">$48.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STEP 2: PREVIEW -->
+    <section id="step-preview" hidden class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col gap-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Confirm Voucher</h2>
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Net Posting</span>
+        <span id="preview-net" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-forest-obsidian dark:text-dark-primary">$3,200.00</span>
+      </div>
+      <button id="post-voucher-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">Post Voucher</button>
+    </section>
+
+    <!-- STEP 3: COMPLETED -->
+    <section id="step-completed" hidden class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col items-center text-center gap-md">
+      <span class="w-16 h-16 rounded-pill bg-mint-tint border border-mint-emerald/30 text-forest-obsidian flex items-center justify-center">
+        <i data-lucide="check" class="w-7 h-7" stroke-width="2.25" aria-hidden="true"></i>
+      </span>
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Voucher Posted</h2>
+      <button id="new-voucher-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">New Voucher</button>
+    </section>
+
+  </div>
+
+  <!-- Sticky Frosted Footer -->
+  <footer id="voucher-footer" class="frosted-bar fixed bottom-0 left-0 right-0 z-40 bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))] flex items-center justify-between gap-md">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Net Voucher</span>
+        <span id="footer-net" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">$3,200.00</span>
+      </div>
+
+      <button id="continue-btn" type="button" class="min-h-[48px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center gap-xs shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+        <span>Continue</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Payment vs Mirrored Receipt Voucher
+      const vModePill = document.getElementById('voucher-mode-pill');
+      const vModeBtns = Array.from(document.querySelectorAll('.vmode-btn'));
+      vModeBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          vModePill.style.transform = `translateX(${idx * 100}%)`;
+          vModeBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface-muted', !active);
+            b.classList.toggle('dark:text-dark-on-surface-muted', !active);
+          });
+          if (idx === 0) {
+            document.getElementById('voucher-heading').textContent = 'Payment Voucher';
+            document.getElementById('from-label').textContent = 'From (Cashbox)';
+            document.getElementById('from-acct-name').textContent = 'Aleppo Cashbox #01';
+            document.getElementById('to-label').textContent = 'To Payment Account';
+            document.getElementById('to-acct-name').textContent = 'Al-Noor Trading Co.';
+          } else {
+            document.getElementById('voucher-heading').textContent = 'Receipt Voucher';
+            document.getElementById('from-label').textContent = 'From Receipt Account';
+            document.getElementById('from-acct-name').textContent = 'Al-Noor Trading Co.';
+            document.getElementById('to-label').textContent = 'To (Cashbox)';
+            document.getElementById('to-acct-name').textContent = 'Aleppo Cashbox #01';
+          }
+        });
+      });
+
+      // Accordion
+      document.getElementById('accordion-btn').addEventListener('click', (e) => {
+        const card = e.currentTarget.closest('.accordion-card');
+        const open = card.dataset.open === 'true';
+        card.dataset.open = open ? 'false' : 'true';
+        e.currentTarget.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+
+      // Spring toggle
+      const springToggle = document.getElementById('spring-toggle');
+      const springKnob = springToggle.querySelector('.spring-toggle-knob');
+      springToggle.addEventListener('click', () => {
+        const checked = springToggle.getAttribute('aria-checked') === 'true';
+        springToggle.setAttribute('aria-checked', String(!checked));
+        springKnob.classList.toggle('translate-x-5', !checked);
+        springKnob.classList.toggle('translate-x-0', checked);
+      });
+
+      // % | permil sliding pill
+      const unitPill = document.getElementById('unit-pill');
+      const unitBtns = Array.from(document.querySelectorAll('.unit-btn'));
+      let unitDivisor = 100;
+      unitBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          unitPill.style.transform = `translateX(${idx * 100}%)`;
+          unitDivisor = idx === 0 ? 100 : 1000;
+          unitBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface-muted', !active);
+            b.classList.toggle('dark:text-dark-on-surface-muted', !active);
+          });
+          recalcComm();
+        });
+      });
+
+      function recalcComm() {
+        const amt = parseFloat(document.getElementById('voucher-amount').value.replace(/,/g, '')) || 0;
+        const rate = parseFloat(document.getElementById('comm-rate-input').value) || 0;
+        const comm = (amt * rate) / unitDivisor;
+        document.getElementById('calc-comm-val').textContent = `$${comm.toFixed(2)}`;
+        document.getElementById('footer-net').textContent = `$${amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('preview-net').textContent = `$${amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      document.getElementById('voucher-amount').addEventListener('input', recalcComm);
+      document.getElementById('comm-rate-input').addEventListener('input', recalcComm);
+
+      document.getElementById('voucher-curr').addEventListener('change', (e) => {
+        document.getElementById('curr-warning-banner').hidden = e.target.value !== 'EUR';
+      });
+
+      const stepDetails = document.getElementById('step-details');
+      const stepPreview = document.getElementById('step-preview');
+      const stepCompleted = document.getElementById('step-completed');
+      const footer = document.getElementById('voucher-footer');
+      const progressFill = document.getElementById('progress-fill');
+
+      document.getElementById('continue-btn').addEventListener('click', () => {
+        if (!document.getElementById('curr-warning-banner').hidden) return;
+        stepDetails.hidden = true;
+        stepPreview.hidden = false;
+        footer.hidden = true;
+        progressFill.style.width = '66.66%';
+      });
+
+      document.getElementById('post-voucher-btn').addEventListener('click', () => {
+        stepPreview.hidden = true;
+        stepCompleted.hidden = false;
+        progressFill.style.width = '100%';
+        progressFill.classList.remove('bg-champagne-gold');
+        progressFill.classList.add('bg-mint-emerald');
+      });
+
+      document.getElementById('new-voucher-btn').addEventListener('click', () => {
+        stepCompleted.hidden = true;
+        stepDetails.hidden = false;
+        footer.hidden = false;
+        progressFill.style.width = '33.33%';
+        progressFill.classList.remove('bg-mint-emerald');
+        progressFill.classList.add('bg-champagne-gold');
+      });
+    });
+  </script>
+
+
+</body></html>

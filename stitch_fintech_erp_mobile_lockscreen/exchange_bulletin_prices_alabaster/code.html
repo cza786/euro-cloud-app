@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exchange &amp; Bulletin Prices (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .obsidian-hero {
+      background: radial-gradient(circle at 85% 15%, #163B31 0%, #0F2922 65%);
+      box-shadow: 0 12px 32px rgba(15, 41, 34, 0.14);
+    }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-dock {
+      box-shadow: 0 14px 36px rgba(15, 41, 34, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .emerald-live-dot {
+      animation: pulse-soft 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes stagger-fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rate-card-enter {
+      animation: stagger-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes odometer-tick {
+      0% { opacity: 0.35; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .odometer-roll {
+      display: inline-block;
+      animation: odometer-tick 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sliding-pill-track {
+      position: relative;
+    }
+    .sliding-pill-thumb {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .emerald-live-dot, .rate-card-enter, .odometer-roll { animation: none; }
+      .sliding-pill-thumb { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Live Status -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Bulletin Prices</h1>
+          <div class="flex items-center gap-xs">
+            <span class="emerald-live-dot w-2 h-2 rounded-pill bg-mint-emerald shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">Live Rates • Updated 1m ago</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <!-- Mode Switcher: Public vs Branch -->
+          <div role="group" aria-label="Bulletin mode" class="sliding-pill-track p-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline grid grid-cols-2 w-[136px]">
+            <div id="mode-thumb" class="sliding-pill-thumb absolute top-micro bottom-micro left-micro w-[calc(50%-4px)] rounded-pill bg-light-surface-card dark:bg-dark-surface-card shadow-sm"></div>
+            <button type="button" data-view-mode="public" class="mode-btn relative z-10 min-h-[36px] rounded-pill font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">Public</button>
+            <button type="button" data-view-mode="branch" class="mode-btn relative z-10 min-h-[36px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Branch</button>
+          </div>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Deep Forest Obsidian Branch Strip (Visible in Branch mode) -->
+      <div id="branch-hero" hidden class="obsidian-hero rounded-card p-md text-light-on-primary flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <span dir="rtl" data-design-text-token="arabic-md" class="font-arabic text-arabic-md text-light-on-primary truncate">دلو شركة روهين</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Institutional Desk • Tier 1 Spread</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-champagne-gold text-forest-obsidian shrink-0">Active</span>
+      </div>
+
+      <!-- Sliding Pill Segmented Control: Public (Favorites | All) OR Branch (EXCHANGE | REMITTANCE) -->
+      <div class="sliding-pill-track p-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline grid grid-cols-2">
+        <div id="subtab-thumb" class="sliding-pill-thumb absolute top-micro bottom-micro left-micro w-[calc(50%-4px)] rounded-pill bg-light-surface-card dark:bg-dark-surface-card shadow-sm" style="transform: translateX(100%);"></div>
+        <button id="subtab-left" type="button" class="relative z-10 min-h-[48px] rounded-pill font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Favorites</button>
+        <button id="subtab-right" type="button" class="relative z-10 min-h-[48px] rounded-pill font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors">All</button>
+      </div>
+
+      <!-- Clean Search Pill -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+        <input id="pair-search" type="search" placeholder="Search pair (USD/TRY, USDT, AED)" aria-label="Search currency pair" class="w-full min-h-[48px] pl-2xl pr-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted border border-light-outline dark:border-dark-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+      </div>
+    </header>
+
+    <!-- Column Headers -->
+    <div class="grid grid-cols-[1fr_76px_76px_40px] items-center px-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pair</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-right">Buy</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-right">Sale</span>
+      <span class="sr-only">Favorite</span>
+    </div>
+
+    <!-- Modular White Rate Cards -->
+    <main id="rates-list" class="flex flex-col gap-sm">
+      <!-- Populated by script with staggered 40ms fade-ins -->
+    </main>
+
+    <!-- Empty Filter State -->
+    <div id="empty-rates" hidden class="py-xl flex flex-col items-center justify-center gap-xs text-center">
+      <i data-lucide="search-x" class="w-6 h-6 text-light-on-surface-muted dark:text-dark-on-surface-muted" stroke-width="1.5" aria-hidden="true"></i>
+      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No matching pairs</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Try another currency code or switch tabs.</p>
+    </div>
+
+  </div>
+
+  <!-- Floating Frosted-Glass Bottom Bar -->
+  <nav aria-label="Primary navigation" class="frosted-dock fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40 px-sm py-xs rounded-pill bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border border-light-outline dark:border-dark-outline">
+    <div class="grid grid-cols-5 items-end">
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="layout-grid" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="landmark" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Centers</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-end gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <span class="w-12 h-12 -mt-6 rounded-pill bg-forest-obsidian text-light-on-primary border-4 border-light-surface dark:border-dark-surface flex items-center justify-center shadow-md">
+          <i data-lucide="home" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="wallet" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Wallets</span>
+      </button>
+
+      <button type="button" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-primary dark:text-dark-primary transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="arrow-left-right" class="w-5 h-5 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exchange</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      function flagSvg(code) {
+        const flags = {
+          USD: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#B91C1C"/><rect y="4" width="24" height="3" fill="#FFFFFF"/><rect y="10" width="24" height="3" fill="#FFFFFF"/><rect y="16" width="24" height="3" fill="#FFFFFF"/><rect width="12" height="13" fill="#1E3A8A"/><circle cx="4" cy="4" r="1" fill="#FFFFFF"/><circle cx="8" cy="4" r="1" fill="#FFFFFF"/><circle cx="6" cy="7" r="1" fill="#FFFFFF"/><circle cx="4" cy="10" r="1" fill="#FFFFFF"/><circle cx="8" cy="10" r="1" fill="#FFFFFF"/></svg>`,
+          TRY: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#DC2626"/><circle cx="11" cy="12" r="5" fill="#FFFFFF"/><circle cx="12.5" cy="12" r="4" fill="#DC2626"/><polygon points="16,12 17.8,12.6 16.7,11 16.7,13 17.8,11.4" fill="#FFFFFF"/></svg>`,
+          USDT: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#059669"/><path d="M7 7.5H17V10H13.3V17.5H10.7V10H7V7.5Z" fill="#FFFFFF"/></svg>`,
+          AED: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="8" fill="#15803D"/><rect y="8" width="24" height="8" fill="#FFFFFF"/><rect y="16" width="24" height="8" fill="#0F2922"/><rect width="7" height="24" fill="#DC2626"/></svg>`,
+          EGP: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="8" fill="#DC2626"/><rect y="8" width="24" height="8" fill="#FFFFFF"/><rect y="16" width="24" height="8" fill="#0F2922"/><circle cx="12" cy="12" r="2" fill="#C6933A"/></svg>`,
+          EUR: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#0F2922"/><circle cx="12" cy="6" r="1.1" fill="#C6933A"/><circle cx="12" cy="18" r="1.1" fill="#C6933A"/><circle cx="6" cy="12" r="1.1" fill="#C6933A"/><circle cx="18" cy="12" r="1.1" fill="#C6933A"/><circle cx="8" cy="8" r="1.1" fill="#C6933A"/><circle cx="16" cy="8" r="1.1" fill="#C6933A"/><circle cx="8" cy="16" r="1.1" fill="#C6933A"/><circle cx="16" cy="16" r="1.1" fill="#C6933A"/></svg>`,
+          SAR: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#059669"/><rect x="6" y="14" width="12" height="1.8" rx="0.9" fill="#FFFFFF"/><rect x="7" y="9" width="10" height="2.2" rx="1" fill="#FFFFFF"/></svg>`
+        };
+        return flags[code] || flags.USD;
+      }
+
+      const ratesData = [
+        { id: 'usd-try', base: 'USD', quote: 'TRY', change: '+0.14%', trend: 'up', buyEx: 34.1850, saleEx: 34.2400, buyRem: 34.1200, saleRem: 34.3100, fav: true },
+        { id: 'usd-usdt', base: 'USD', quote: 'USDT', change: '0.00%', trend: 'flat', buyEx: 1.0005, saleEx: 1.0020, buyRem: 0.9990, saleRem: 1.0035, fav: true },
+        { id: 'usd-aed', base: 'USD', quote: 'AED', change: '0.00%', trend: 'flat', buyEx: 3.6720, saleEx: 3.6735, buyRem: 3.6700, saleRem: 3.6750, fav: true },
+        { id: 'usd-egp', base: 'USD', quote: 'EGP', change: '-0.08%', trend: 'down', buyEx: 48.4500, saleEx: 48.6200, buyRem: 48.3800, saleRem: 48.7500, fav: false },
+        { id: 'eur-usd', base: 'EUR', quote: 'USD', change: '+0.22%', trend: 'up', buyEx: 1.0842, saleEx: 1.0868, buyRem: 1.0825, saleRem: 1.0885, fav: false },
+        { id: 'sar-egp', base: 'SAR', quote: 'EGP', change: '+0.05%', trend: 'up', buyEx: 12.9120, saleEx: 12.9680, buyRem: 12.8900, saleRem: 12.9950, fav: false }
+      ];
+
+      let viewMode = 'public'; // 'public' | 'branch'
+      let subTabIndex = 1; // 0 = left (Favorites / EXCHANGE), 1 = right (All / REMITTANCE)
+      let searchQuery = '';
+
+      const ratesList = document.getElementById('rates-list');
+      const emptyState = document.getElementById('empty-rates');
+      const modeThumb = document.getElementById('mode-thumb');
+      const subtabThumb = document.getElementById('subtab-thumb');
+      const subtabLeft = document.getElementById('subtab-left');
+      const subtabRight = document.getElementById('subtab-right');
+      const branchHero = document.getElementById('branch-hero');
+
+      function updateSubtabLabels() {
+        if (viewMode === 'public') {
+          subtabLeft.textContent = 'Favorites';
+          subtabRight.textContent = 'All';
+        } else {
+          subtabLeft.textContent = 'EXCHANGE';
+          subtabRight.textContent = 'REMITTANCE';
+        }
+        subtabThumb.style.transform = subTabIndex === 0 ? 'translateX(0%)' : 'translateX(100%)';
+        subtabLeft.classList.toggle('text-light-on-surface', subTabIndex === 0);
+        subtabLeft.classList.toggle('dark:text-dark-on-surface', subTabIndex === 0);
+        subtabLeft.classList.toggle('text-light-on-surface-muted', subTabIndex !== 0);
+        subtabLeft.classList.toggle('dark:text-dark-on-surface-muted', subTabIndex !== 0);
+
+        subtabRight.classList.toggle('text-light-on-surface', subTabIndex === 1);
+        subtabRight.classList.toggle('dark:text-dark-on-surface', subTabIndex === 1);
+        subtabRight.classList.toggle('text-light-on-surface-muted', subTabIndex !== 1);
+        subtabRight.classList.toggle('dark:text-dark-on-surface-muted', subTabIndex !== 1);
+      }
+
+      function renderRates(animateStagger = true) {
+        const filtered = ratesData.filter((item) => {
+          if (viewMode === 'public' && subTabIndex === 0 && !item.fav) return false;
+          if (searchQuery) {
+            const pairStr = `${item.base}/${item.quote} ${item.base} ${item.quote}`.toLowerCase();
+            if (!pairStr.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          ratesList.innerHTML = '';
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+
+        ratesList.innerHTML = filtered.map((item, idx) => {
+          const isRemittance = viewMode === 'branch' && subTabIndex === 1;
+          const buy = (isRemittance ? item.buyRem : item.buyEx).toFixed(4);
+          const sale = (isRemittance ? item.saleRem : item.saleEx).toFixed(4);
+
+          const changeClass = item.trend === 'up'
+            ? 'text-forest-obsidian bg-mint-tint border border-mint-emerald/30'
+            : item.trend === 'down'
+              ? 'text-light-on-primary bg-terracotta-rose'
+              : 'text-light-on-surface-muted bg-light-surface-input';
+
+          const starColor = item.fav
+            ? 'text-champagne-gold'
+            : 'text-light-on-surface-muted dark:text-dark-on-surface-muted';
+
+          const delayStyle = animateStagger ? `style="animation-delay: ${idx * 40}ms"` : '';
+          const animClass = animateStagger ? 'rate-card-enter' : '';
+
+          return `
+            <article
+              data-rate-id="${item.id}"
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              ${delayStyle}
+              class="${animClass} alabaster-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-sm py-sm grid grid-cols-[1fr_76px_76px_40px] items-center gap-xs min-h-[72px] transition-transform duration-tap-press ease-tap-press active:scale-[0.98]"
+            >
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="flex items-center shrink-0" aria-hidden="true">
+                  <span class="w-7 h-7 rounded-pill overflow-hidden ring-2 ring-light-surface-card dark:ring-dark-surface-card shrink-0">${flagSvg(item.base)}</span>
+                  <span class="w-7 h-7 rounded-pill overflow-hidden ring-2 ring-light-surface-card dark:ring-dark-surface-card -ml-2.5 shrink-0">${flagSvg(item.quote)}</span>
+                </div>
+                <div class="flex flex-col gap-micro min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">${item.base}/${item.quote}</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-xs py-[2px] rounded-pill w-fit ${changeClass}">${item.change}</span>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <span data-buy-cell="${item.id}" data-design-text-token="mono-md" class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface dark:text-dark-on-surface">${buy}</span>
+              </div>
+
+              <div class="text-right">
+                <span data-sale-cell="${item.id}" data-design-text-token="mono-md" class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface dark:text-dark-on-surface">${sale}</span>
+              </div>
+
+              <button
+                type="button"
+                data-fav-toggle="${item.id}"
+                aria-label="Toggle ${item.base}/${item.quote} favorite"
+                aria-pressed="${item.fav}"
+                class="w-10 h-12 min-h-[48px] rounded-pill flex items-center justify-center hover:bg-light-surface-input dark:hover:bg-dark-surface-input transition-transform duration-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"
+              >
+                <svg class="w-4 h-4 ${starColor}" viewBox="0 0 24 24" fill="${item.fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-fav-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-fav-toggle');
+            const target = ratesData.find((r) => r.id === id);
+            if (target) {
+              target.fav = !target.fav;
+              renderRates(false);
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.getAttribute('data-view-mode');
+          modeThumb.style.transform = viewMode === 'public' ? 'translateX(0%)' : 'translateX(100%)';
+          document.querySelectorAll('[data-view-mode]').forEach((b) => {
+            const active = b.getAttribute('data-view-mode') === viewMode;
+            b.classList.toggle('text-light-on-surface', active);
+            b.classList.toggle('dark:text-dark-on-surface', active);
+            b.classList.toggle('text-light-on-surface-muted', !active);
+            b.classList.toggle('dark:text-dark-on-surface-muted', !active);
+          });
+          branchHero.hidden = viewMode !== 'branch';
+          subTabIndex = viewMode === 'public' ? 1 : 0;
+          updateSubtabLabels();
+          renderRates(true);
+        });
+      });
+
+      subtabLeft.addEventListener('click', () => {
+        subTabIndex = 0;
+        updateSubtabLabels();
+        renderRates(true);
+      });
+
+      subtabRight.addEventListener('click', () => {
+        subTabIndex = 1;
+        updateSubtabLabels();
+        renderRates(true);
+      });
+
+      document.getElementById('pair-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderRates(false);
+      });
+
+      // Live Odometer Tick Simulation
+      setInterval(() => {
+        const idx = Math.floor(Math.random() * 2); // tick USD/TRY or USD/USDT
+        const item = ratesData[idx];
+        const delta = (Math.random() > 0.5 ? 1 : -1) * 0.0005;
+        item.buyEx = +(item.buyEx + delta).toFixed(4);
+        item.saleEx = +(item.saleEx + delta).toFixed(4);
+        const buyEl = document.querySelector(`[data-buy-cell="${item.id}"]`);
+        const saleEl = document.querySelector(`[data-sale-cell="${item.id}"]`);
+        if (buyEl && saleEl) {
+          const isRem = viewMode === 'branch' && subTabIndex === 1;
+          buyEl.textContent = (isRem ? item.buyRem : item.buyEx).toFixed(4);
+          saleEl.textContent = (isRem ? item.saleRem : item.saleEx).toFixed(4);
+          buyEl.classList.remove('odometer-roll', 'text-mint-emerald', 'text-terracotta-rose');
+          void buyEl.offsetWidth;
+          buyEl.classList.add('odometer-roll', delta > 0 ? 'text-mint-emerald' : 'text-terracotta-rose');
+          setTimeout(() => {
+            buyEl.classList.remove('text-mint-emerald', 'text-terracotta-rose');
+          }, 600);
+        }
+      }, 3200);
+
+      updateSubtabLabels();
+      renderRates(true);
+    });
+  </script>
+
+
+</body></html>

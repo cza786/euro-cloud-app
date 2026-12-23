@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>App Settings (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .spring-knob { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes sub-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sub-view { animation: sub-in 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .spring-knob, .sub-view { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-xl flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button id="settings-back-btn" type="button" aria-label="Go back" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 id="settings-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Settings</h1>
+          <span id="settings-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Preferences, Security &amp; KYC</span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- MAIN SETTINGS LIST -->
+    <main id="view-main" class="sub-view flex flex-col gap-md">
+
+      <!-- Group 1: Identity & Account -->
+      <section aria-label="Identity and account" class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted px-micro">Identity &amp; Access</span>
+        <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card divide-y divide-light-outline dark:divide-dark-outline overflow-hidden">
+
+          <!-- KYC Verification -->
+          <button type="button" data-sub="kyc" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-mint-tint text-forest-obsidian inline-flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">KYC Verification</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Identity &amp; Branch License</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span id="kyc-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30">Verified</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <!-- Add Account -->
+          <button type="button" data-sub="add-acct" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-amber-tint text-forest-obsidian inline-flex items-center justify-center shrink-0">
+                <i data-lucide="user-plus" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">Add Account</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Link secondary branch profile</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+
+          <!-- Security Info -->
+          <button type="button" data-sub="security" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-rose-tint text-forest-obsidian inline-flex items-center justify-center shrink-0">
+                <i data-lucide="lock" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">Security Info</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">PIN, Password &amp; Biometrics</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Group 2: Preferences -->
+      <section aria-label="App preferences" class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted px-micro">Preferences</span>
+        <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card divide-y divide-light-outline dark:divide-dark-outline overflow-hidden">
+
+          <!-- Appearance -->
+          <button type="button" data-sub="appearance" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-light-surface-input dark:bg-dark-surface-input text-forest-obsidian dark:text-champagne-gold inline-flex items-center justify-center shrink-0">
+                <i data-lucide="palette" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">Appearance</span>
+                <span id="appearance-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Alabaster Light</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+
+          <!-- Languages -->
+          <button type="button" data-sub="languages" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-mint-tint text-forest-obsidian inline-flex items-center justify-center shrink-0">
+                <i data-lucide="languages" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">Languages</span>
+                <span id="lang-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">English (LTR)</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+
+          <!-- Default Time Periods -->
+          <button type="button" data-sub="defaults" class="nav-sub-btn w-full min-h-[60px] px-md py-sm flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-10 h-10 rounded-input bg-amber-tint text-forest-obsidian inline-flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-clock" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md truncate">Default Time Periods</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Per-module report windows</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Group 3: About App -->
+      <section aria-label="About application" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="w-10 h-10 rounded-input bg-forest-obsidian text-champagne-gold inline-flex items-center justify-center shrink-0">
+            <i data-lucide="info" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md truncate">About EuroCloud ERP</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">v4.2.0 • Build 2026.12</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30 shrink-0">Up to date</span>
+      </section>
+
+    </main>
+
+    <!-- SUB-SCREEN: APPEARANCE -->
+    <section id="sub-appearance" hidden class="sub-view flex flex-col gap-md">
+      <div class="grid grid-cols-3 gap-xs">
+        <button type="button" data-theme-choice="light" class="theme-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border-2 border-forest-obsidian p-sm flex flex-col items-center gap-xs">
+          <div class="w-full h-14 rounded-input bg-light-surface border border-light-outline flex flex-col p-1.5 gap-1">
+            <div class="w-8 h-2 rounded-pill bg-forest-obsidian"></div>
+            <div class="w-full h-6 rounded-sm bg-light-surface-card border border-light-outline"></div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">Alabaster Light</span>
+        </button>
+
+        <button type="button" data-theme-choice="dark" class="theme-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-sm flex flex-col items-center gap-xs">
+          <div class="w-full h-14 rounded-input bg-dark-surface border border-dark-outline flex flex-col p-1.5 gap-1">
+            <div class="w-8 h-2 rounded-pill bg-champagne-gold"></div>
+            <div class="w-full h-6 rounded-sm bg-dark-surface-card border border-dark-outline"></div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">Matte Obsidian</span>
+        </button>
+
+        <button type="button" data-theme-choice="system" class="theme-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-sm flex flex-col items-center gap-xs">
+          <div class="w-full h-14 rounded-input bg-gradient-to-r from-light-surface to-dark-surface border border-light-outline flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">System</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: SECURITY INFO -->
+    <section id="sub-security" hidden class="sub-view flex flex-col gap-sm">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card divide-y divide-light-outline dark:divide-dark-outline overflow-hidden">
+        <div class="px-md py-sm flex items-center justify-between min-h-[60px]">
+          <span data-design-text-token="title-md" class="font-title text-title-md">6-Digit Quick PIN</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Quick PIN" class="spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end">
+            <span class="spring-knob w-5 h-5 rounded-pill bg-light-on-primary"></span>
+          </button>
+        </div>
+        <div class="px-md py-sm flex items-center justify-between min-h-[60px]">
+          <span data-design-text-token="title-md" class="font-title text-title-md">Biometric Unlock</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Biometrics" class="spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end">
+            <span class="spring-knob w-5 h-5 rounded-pill bg-light-on-primary"></span>
+          </button>
+        </div>
+        <div class="px-md py-sm flex items-center justify-between min-h-[60px]">
+          <span data-design-text-token="title-md" class="font-title text-title-md">Password &amp; 2FA</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: LANGUAGES -->
+    <section id="sub-languages" hidden class="sub-view flex flex-col gap-sm">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card divide-y divide-light-outline dark:divide-dark-outline overflow-hidden">
+        <button type="button" data-lang="English (LTR)" data-rtl="false" class="lang-row w-full min-h-[60px] px-md py-sm flex items-center justify-between text-left">
+          <span data-design-text-token="title-md" class="font-title text-title-md">🇺🇸 English</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-forest-obsidian text-light-on-primary">Active</span>
+        </button>
+        <button type="button" data-lang="Türkçe (LTR)" data-rtl="false" class="lang-row w-full min-h-[60px] px-md py-sm flex items-center justify-between text-left">
+          <span data-design-text-token="title-md" class="font-title text-title-md">🇹🇷 Türkçe</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">LTR</span>
+        </button>
+        <button type="button" data-lang="عربي (RTL)" data-rtl="true" class="lang-row w-full min-h-[60px] px-md py-sm flex items-center justify-between text-left">
+          <span data-design-text-token="title-md" class="font-arabic text-title-md">🇸🇾 عربي</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill bg-amber-tint text-forest-obsidian border border-warm-amber/35">RTL</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: DEFAULT TIME PERIODS -->
+    <section id="sub-defaults" hidden class="sub-view flex flex-col gap-sm">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md">Remittance Monitor</span>
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Today</button>
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm">7 Days</button>
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm">This Month</button>
+        </div>
+      </div>
+
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md">Income Statement &amp; Reports</span>
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm">7 Days</button>
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">This Month</button>
+          <button type="button" class="def-chip min-h-[40px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm">90 Days</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: KYC VERIFICATION -->
+    <section id="sub-kyc" hidden class="sub-view flex flex-col gap-sm">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md">Branch Compliance</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30">Verified ✓</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Aleppo HQ • Tier-1 Remittance &amp; FX Treasury License</span>
+        <button id="toggle-kyc-demo" type="button" class="min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm">Toggle Verified / Pending Demo</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const backBtn = document.getElementById('settings-back-btn');
+      const titleEl = document.getElementById('settings-title');
+      const subEl = document.getElementById('settings-subtitle');
+      const mainView = document.getElementById('view-main');
+      const kycPill = document.getElementById('kyc-status-pill');
+      const appearanceSummary = document.getElementById('appearance-summary');
+      const langSummary = document.getElementById('lang-summary');
+
+      const SUB_VIEWS = {
+        appearance: { el: document.getElementById('sub-appearance'), title: 'Appearance', sub: 'Theme & Surface Style' },
+        security: { el: document.getElementById('sub-security'), title: 'Security Info', sub: 'PIN, Password & Biometrics' },
+        languages: { el: document.getElementById('sub-languages'), title: 'Languages', sub: 'Interface & RTL Support' },
+        defaults: { el: document.getElementById('sub-defaults'), title: 'Default Time Periods', sub: 'Per-module report windows' },
+        kyc: { el: document.getElementById('sub-kyc'), title: 'KYC Verification', sub: 'Identity & License Status' }
+      };
+
+      let activeSub = null;
+
+      function showView(key) {
+        activeSub = key;
+        mainView.hidden = Boolean(key);
+        Object.keys(SUB_VIEWS).forEach((k) => {
+          SUB_VIEWS[k].el.hidden = k !== key;
+        });
+
+        if (key && SUB_VIEWS[key]) {
+          titleEl.textContent = SUB_VIEWS[key].title;
+          subEl.textContent = SUB_VIEWS[key].sub;
+        } else {
+          titleEl.textContent = 'Settings';
+          subEl.textContent = 'Preferences, Security & KYC';
+        }
+      }
+
+      document.querySelectorAll('.nav-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.sub;
+          if (SUB_VIEWS[target]) showView(target);
+        });
+      });
+
+      backBtn.addEventListener('click', () => {
+        if (activeSub) showView(null);
+      });
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        appearanceSummary.textContent = htmlEl.classList.contains('dark') ? 'Matte Obsidian Dark' : 'Alabaster Light';
+      });
+
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const choice = card.dataset.themeChoice;
+          if (choice === 'dark') {
+            htmlEl.classList.add('dark');
+            appearanceSummary.textContent = 'Matte Obsidian Dark';
+          } else if (choice === 'light') {
+            htmlEl.classList.remove('dark');
+            appearanceSummary.textContent = 'Alabaster Light';
+          } else {
+            appearanceSummary.textContent = 'System Default';
+          }
+          document.querySelectorAll('.theme-card').forEach((c) => {
+            c.classList.toggle('border-2', c === card);
+            c.classList.toggle('border-forest-obsidian', c === card);
+          });
+        });
+      });
+
+      document.querySelectorAll('.spring-switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', checked ? 'false' : 'true');
+          sw.className = checked
+            ? 'spring-switch w-12 h-7 rounded-pill bg-light-outline dark:bg-dark-outline p-1 flex items-center justify-start'
+            : 'spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end';
+        });
+      });
+
+      document.querySelectorAll('.lang-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          langSummary.textContent = row.dataset.lang;
+          htmlEl.dir = row.dataset.rtl === 'true' ? 'rtl' : 'ltr';
+          showView(null);
+        });
+      });
+
+      document.querySelectorAll('.def-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const group = chip.parentElement.querySelectorAll('.def-chip');
+          group.forEach((c) => {
+            const active = c === chip;
+            c.className = active
+              ? 'def-chip min-h-[40px] px-sm rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm'
+              : 'def-chip min-h-[40px] px-sm rounded-pill bg-light-surface-input dark:bg-dark-surface-input font-label text-label-sm';
+          });
+        });
+      });
+
+      document.getElementById('toggle-kyc-demo').addEventListener('click', () => {
+        const isVer = kycPill.textContent === 'Verified';
+        kycPill.textContent = isVer ? 'Pending' : 'Verified';
+        kycPill.className = isVer
+          ? 'font-label text-label-sm px-xs py-micro rounded-pill bg-amber-tint text-forest-obsidian border border-warm-amber/35'
+          : 'font-label text-label-sm px-xs py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30';
+        showView(null);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

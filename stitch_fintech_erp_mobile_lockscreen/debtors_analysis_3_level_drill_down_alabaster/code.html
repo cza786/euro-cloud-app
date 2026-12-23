@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Debtors Analysis — 3-Level Drill-Down (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .obsidian-hero {
+      background: linear-gradient(145deg, #0F2922 0%, #163B31 58%, #0B201A 100%);
+      box-shadow: 0 14px 32px rgba(15, 41, 34, 0.2);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.07);
+    }
+
+    @keyframes drill-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .drill-view {
+      animation: drill-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drill-view {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[120px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button id="nav-back-btn" type="button" aria-label="Go back" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Debtors Analysis</h1>
+          <span id="page-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Analytical Reports • USD Base</span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- LEVEL 1: DEBTORS ANALYSIS -->
+    <main id="level-1" class="drill-view flex flex-col gap-md">
+
+      <!-- 3-Card Bento KPI Strip -->
+      <section aria-label="Debtors KPI summary" class="flex flex-col gap-sm">
+        <!-- Adjusting Balance in Forest Obsidian -->
+        <div class="obsidian-hero rounded-card p-md text-light-on-primary flex items-center justify-between gap-sm border border-champagne-gold/25">
+          <div class="flex flex-col gap-micro min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-champagne-gold">Adjusting Balance</span>
+            <span data-design-text-token="display-lg-mobile" class="font-mono text-display-lg-mobile tabular-nums text-light-on-primary">$64,820.00</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-light-on-primary/10 text-light-on-primary border border-light-on-primary/15 shrink-0">Net Debit</span>
+        </div>
+
+        <!-- Total Debtor (Soft Rose) & Total Creditor (Soft Emerald) -->
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="rounded-card bg-rose-tint border border-terracotta-rose/30 p-md flex flex-col gap-micro min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-forest-obsidian/80 truncate">Total Debtor</span>
+            <span data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-forest-obsidian truncate">$118,450.00</span>
+          </div>
+
+          <div class="rounded-card bg-mint-tint border border-mint-emerald/30 p-md flex flex-col gap-micro min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-forest-obsidian/80 truncate">Total Creditor</span>
+            <span data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-forest-obsidian truncate">$53,630.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-sm pointer-events-none" stroke-width="1.75" aria-hidden="true"></i>
+        <input id="counterparty-search" type="search" placeholder="Search name or account (e.g. 14101002)..." aria-label="Search counterparties" class="w-full min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 pl-10 pr-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted">
+      </div>
+
+      <!-- Searchable White Counterparty Cards -->
+      <section aria-label="Counterparty accounts" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm px-micro">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Counterparties</h2>
+          <span id="counterparty-count" data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted">4 Accounts</span>
+        </div>
+        <div id="counterparty-list" class="flex flex-col gap-sm"></div>
+      </section>
+
+    </main>
+
+    <!-- LEVEL 2: CURRENCY BREAKDOWN -->
+    <section id="level-2" hidden aria-label="Counterparty currency breakdown" class="drill-view flex flex-col gap-md">
+      <!-- Counterparty Total Header -->
+      <div class="obsidian-hero rounded-card p-lg text-light-on-primary flex flex-col gap-sm border border-champagne-gold/25">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-micro min-w-0">
+            <span id="l2-account-no" data-design-text-token="label-sm" class="font-mono text-label-sm text-champagne-gold">14101002-0055</span>
+            <h2 id="l2-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary truncate">Al-Noor Exchange Co.</h2>
+          </div>
+          <span id="l2-type-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-rose-tint text-forest-obsidian shrink-0">Debit</span>
+        </div>
+
+        <div class="pt-xs border-t border-light-on-primary/15 flex items-baseline justify-between gap-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75">Total Adjusting Balance</span>
+          <span id="l2-total-adj" data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-light-on-primary">$53,665.00</span>
+        </div>
+      </div>
+
+      <!-- Stacked Currency Cards -->
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm px-micro">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Currency Breakdown</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Tap for ledger</span>
+        </div>
+        <div id="l2-currency-list" class="flex flex-col gap-sm"></div>
+      </div>
+    </section>
+
+    <!-- LEVEL 3: LEDGER STATEMENT -->
+    <section id="level-3" hidden aria-label="Ledger statement" class="drill-view flex flex-col gap-md">
+      <!-- Opening Balance Card -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col gap-micro min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Opening Balance (01 Dec)</span>
+          <span id="l3-opening-bal" data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface">$31,200.00</span>
+        </div>
+        <span id="l3-curr-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-forest-obsidian text-light-on-primary shrink-0">🇺🇸 USD</span>
+      </div>
+
+      <!-- Chronological Debit/Credit Rows -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card overflow-hidden">
+        <div class="px-md py-sm border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Statement Entries</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 2026</span>
+        </div>
+        <div id="l3-rows-list" class="divide-y divide-light-outline dark:divide-dark-outline"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Level 3 Sticky Footer: Running Ending Balance + Export PDF -->
+  <footer id="l3-sticky-footer" hidden class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin pb-[max(14px,env(safe-area-inset-bottom))] pt-sm bg-light-surface-card/95 dark:bg-dark-surface-card/95 backdrop-blur-md border-t border-light-outline dark:border-dark-outline frosted-bar pointer-events-auto flex items-center justify-between gap-sm">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Ending Balance</span>
+        <span id="l3-ending-bal" data-design-text-token="title-md" class="font-mono text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">$42,500.00</span>
+      </div>
+
+      <button id="export-pdf-btn" type="button" class="min-h-[48px] px-md rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center gap-xs shrink-0 transition-transform duration-tap-press active:scale-[0.98]">
+        <i data-lucide="file-text" class="w-4 h-4 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+        <span>Export PDF</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Export Feedback Toast -->
+  <div id="export-toast" role="status" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-40 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm shadow-lg whitespace-nowrap">
+    Statement PDF prepared — use canvas Export
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const backBtn = document.getElementById('nav-back-btn');
+      const pageTitle = document.getElementById('page-title');
+      const pageSubtitle = document.getElementById('page-subtitle');
+      const level1 = document.getElementById('level-1');
+      const level2 = document.getElementById('level-2');
+      const level3 = document.getElementById('level-3');
+      const l3Footer = document.getElementById('l3-sticky-footer');
+      const searchInput = document.getElementById('counterparty-search');
+      const counterpartyList = document.getElementById('counterparty-list');
+      const counterpartyCount = document.getElementById('counterparty-count');
+      const l2AccountNo = document.getElementById('l2-account-no');
+      const l2Name = document.getElementById('l2-name');
+      const l2TypeBadge = document.getElementById('l2-type-badge');
+      const l2TotalAdj = document.getElementById('l2-total-adj');
+      const l2CurrencyList = document.getElementById('l2-currency-list');
+      const l3OpeningBal = document.getElementById('l3-opening-bal');
+      const l3CurrPill = document.getElementById('l3-curr-pill');
+      const l3RowsList = document.getElementById('l3-rows-list');
+      const l3EndingBal = document.getElementById('l3-ending-bal');
+      const exportPdfBtn = document.getElementById('export-pdf-btn');
+      const exportToast = document.getElementById('export-toast');
+
+      const COUNTERPARTIES = [
+        {
+          id: 'alnoor',
+          name: 'Al-Noor Exchange Co.',
+          accountNo: '14101002-0055',
+          balance: '$53,665.00',
+          side: 'Debit',
+          currencies: [
+            {
+              code: 'USD',
+              name: 'US Dollar',
+              flag: '🇺🇸',
+              native: '$42,500.00',
+              adjusting: '$42,500.00',
+              opening: '$31,200.00',
+              ending: '$42,500.00',
+              rows: [
+                { date: '04 Dec', ref: 'JV-0412', desc: 'Correspondent settlement #11', type: 'DR', amount: '+$18,400.00', running: '$49,600.00' },
+                { date: '11 Dec', ref: 'RV-1184', desc: 'Cash remittance collection', type: 'CR', amount: '-$12,100.00', running: '$37,500.00' },
+                { date: '19 Dec', ref: 'PV-0892', desc: 'USD liquidity top-up', type: 'DR', amount: '+$5,000.00', running: '$42,500.00' }
+              ]
+            },
+            {
+              code: 'TRY',
+              name: 'Turkish Lira',
+              flag: '🇹🇷',
+              native: '₺385,000.00',
+              adjusting: '$11,165.00',
+              opening: '₺240,000.00',
+              ending: '₺385,000.00',
+              rows: [
+                { date: '06 Dec', ref: 'FX-0219', desc: 'TRY corridor funding', type: 'DR', amount: '+₺210,000.00', running: '₺450,000.00' },
+                { date: '16 Dec', ref: 'RV-1204', desc: 'Gaziantep payout batch', type: 'CR', amount: '-₺65,000.00', running: '₺385,000.00' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'gaziantep',
+          name: 'Gaziantep Trade Desk',
+          accountNo: '14101002-0108',
+          balance: '$38,940.00',
+          side: 'Debit',
+          currencies: [
+            {
+              code: 'USD',
+              name: 'US Dollar',
+              flag: '🇺🇸',
+              native: '$28,400.00',
+              adjusting: '$28,400.00',
+              opening: '$20,000.00',
+              ending: '$28,400.00',
+              rows: [
+                { date: '08 Dec', ref: 'JV-0415', desc: 'Trade desk advance', type: 'DR', amount: '+$8,400.00', running: '$28,400.00' }
+              ]
+            },
+            {
+              code: 'TRY',
+              name: 'Turkish Lira',
+              flag: '🇹🇷',
+              native: '₺363,450.00',
+              adjusting: '$10,540.00',
+              opening: '₺300,000.00',
+              ending: '₺363,450.00',
+              rows: [
+                { date: '14 Dec', ref: 'FX-0225', desc: 'FX desk balancing', type: 'DR', amount: '+₺63,450.00', running: '₺363,450.00' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'alfurat',
+          name: 'Al-Furat Logistics',
+          accountNo: '14101002-0214',
+          balance: '$25,845.00',
+          side: 'Debit',
+          currencies: [
+            {
+              code: 'USD',
+              name: 'US Dollar',
+              flag: '🇺🇸',
+              native: '$25,845.00',
+              adjusting: '$25,845.00',
+              opening: '$15,000.00',
+              ending: '$25,845.00',
+              rows: [
+                { date: '10 Dec', ref: 'PV-0871', desc: 'Clearing facility draw', type: 'DR', amount: '+$10,845.00', running: '$25,845.00' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sham',
+          name: 'Sham Treasury Agent',
+          accountNo: '14101002-0309',
+          balance: '$53,630.00',
+          side: 'Credit',
+          currencies: [
+            {
+              code: 'USD',
+              name: 'US Dollar',
+              flag: '🇺🇸',
+              native: '$53,630.00',
+              adjusting: '$53,630.00',
+              opening: '$60,000.00',
+              ending: '$53,630.00',
+              rows: [
+                { date: '18 Dec', ref: 'RV-1211', desc: 'Agent deposit settlement', type: 'CR', amount: '-$6,370.00', running: '$53,630.00' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      let currentLevel = 1;
+      let selectedParty = COUNTERPARTIES[0];
+      let selectedCurr = selectedParty.currencies[0];
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+      });
+
+      function setLevel(lvl) {
+        currentLevel = lvl;
+        level1.hidden = lvl !== 1;
+        level2.hidden = lvl !== 2;
+        level3.hidden = lvl !== 3;
+        l3Footer.hidden = lvl !== 3;
+
+        if (lvl === 1) {
+          pageTitle.textContent = 'Debtors Analysis';
+          pageSubtitle.textContent = 'Analytical Reports • USD Base';
+        } else if (lvl === 2) {
+          pageTitle.textContent = selectedParty.name;
+          pageSubtitle.textContent = selectedParty.accountNo;
+        } else if (lvl === 3) {
+          pageTitle.textContent = `${selectedCurr.code} Statement`;
+          pageSubtitle.textContent = `${selectedParty.name} • ${selectedParty.accountNo}`;
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderLevel1() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = COUNTERPARTIES.filter(
+          (c) => !q || c.name.toLowerCase().includes(q) || c.accountNo.toLowerCase().includes(q)
+        );
+        counterpartyCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'Account' : 'Accounts'}`;
+        counterpartyList.innerHTML = '';
+
+        filtered.forEach((party) => {
+          const isDebit = party.side === 'Debit';
+          const badgeCls = isDebit
+            ? 'bg-rose-tint text-forest-obsidian border border-terracotta-rose/35'
+            : 'bg-mint-tint text-forest-obsidian border border-mint-emerald/35';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex items-center justify-between gap-sm transition-transform duration-tap-press active:scale-[0.98]';
+          btn.innerHTML = `
+            <div class="flex flex-col gap-micro min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">${party.name}</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${party.accountNo}</span>
+            </div>
+            <div class="flex flex-col items-end gap-micro shrink-0">
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">${party.balance}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill ${badgeCls}">${party.side}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            selectedParty = party;
+            renderLevel2();
+            setLevel(2);
+          });
+          counterpartyList.appendChild(btn);
+        });
+      }
+
+      function renderLevel2() {
+        l2AccountNo.textContent = selectedParty.accountNo;
+        l2Name.textContent = selectedParty.name;
+        l2TotalAdj.textContent = selectedParty.balance;
+        l2TypeBadge.textContent = selectedParty.side;
+        l2TypeBadge.className = selectedParty.side === 'Debit'
+          ? 'font-label text-label-sm px-sm py-micro rounded-pill bg-rose-tint text-forest-obsidian shrink-0'
+          : 'font-label text-label-sm px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian shrink-0';
+
+        l2CurrencyList.innerHTML = '';
+        selectedParty.currencies.forEach((curr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm transition-transform duration-tap-press active:scale-[0.98]';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs min-w-0">
+                <span class="w-9 h-9 rounded-pill bg-light-surface-input dark:bg-dark-surface-input inline-flex items-center justify-center text-base shrink-0" aria-hidden="true">${curr.flag}</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${curr.code}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${curr.name}</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm pt-xs border-t border-light-outline dark:border-dark-outline">
+              <div class="flex flex-col gap-micro min-w-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Native Balance</span>
+                <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">${curr.native}</span>
+              </div>
+              <div class="flex flex-col gap-micro min-w-0 text-right">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Adjusting Balance</span>
+                <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">${curr.adjusting}</span>
+              </div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            selectedCurr = curr;
+            renderLevel3();
+            setLevel(3);
+          });
+          l2CurrencyList.appendChild(btn);
+        });
+      }
+
+      function renderLevel3() {
+        l3OpeningBal.textContent = selectedCurr.opening;
+        l3CurrPill.textContent = `${selectedCurr.flag} ${selectedCurr.code}`;
+        l3EndingBal.textContent = selectedCurr.ending;
+
+        l3RowsList.innerHTML = selectedCurr.rows.map((row) => {
+          const isDr = row.type === 'DR';
+          const pillCls = isDr
+            ? 'bg-rose-tint text-forest-obsidian border border-terracotta-rose/35'
+            : 'bg-mint-tint text-forest-obsidian border border-mint-emerald/35';
+          return `
+            <div class="px-md py-sm flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-micro min-w-0">
+                <div class="flex items-center gap-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${row.date}</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill ${pillCls}">${row.type} • ${row.ref}</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">${row.desc}</span>
+              </div>
+
+              <div class="flex flex-col items-end gap-micro shrink-0">
+                <span data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">${row.amount}</span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">Bal ${row.running}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      backBtn.addEventListener('click', () => {
+        if (currentLevel === 3) {
+          setLevel(2);
+        } else if (currentLevel === 2) {
+          setLevel(1);
+        }
+      });
+
+      searchInput.addEventListener('input', renderLevel1);
+
+      exportPdfBtn.addEventListener('click', () => {
+        exportToast.hidden = false;
+        clearTimeout(exportPdfBtn._t);
+        exportPdfBtn._t = setTimeout(() => {
+          exportToast.hidden = true;
+        }, 2400);
+      });
+
+      renderLevel1();
+      setLevel(1);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chart of Accounts — Tree View (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .fab-shadow { box-shadow: 0 12px 28px rgba(15, 41, 34, 0.28); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[104px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button type="button" aria-label="Back to Admin" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Chart of Accounts</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Master Hierarchy • 4 Levels</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-sm pointer-events-none" stroke-width="1.75" aria-hidden="true"></i>
+        <input id="coa-search" type="search" placeholder="Search account code (10101) or name..." aria-label="Search chart of accounts" class="w-full min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 pl-10 pr-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted">
+      </div>
+    </header>
+
+    <!-- Tree Hierarchy Cards -->
+    <main id="coa-tree" class="flex flex-col gap-xs"></main>
+  </div>
+
+  <!-- Floating Forest Obsidian + Button -->
+  <div class="fixed bottom-6 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin flex justify-end">
+      <button id="add-account-fab" type="button" aria-label="Add new account" class="fab-shadow pointer-events-auto w-14 h-14 min-w-[56px] min-h-[56px] rounded-pill bg-forest-obsidian text-light-on-primary inline-flex items-center justify-center transition-transform duration-tap-press active:scale-[0.95]">
+        <i data-lucide="plus" class="w-6 h-6 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="fab-toast" role="status" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm shadow-lg whitespace-nowrap">
+    Opening 3-Step Add Account Wizard...
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const searchInput = document.getElementById('coa-search');
+      const treeEl = document.getElementById('coa-tree');
+      const fabBtn = document.getElementById('add-account-fab');
+      const fabToast = document.getElementById('fab-toast');
+
+      const NODES = [
+        { id: '10', code: '10', name: 'Assets', level: 1, parent: null, hasChildren: true },
+        { id: '101', code: '101', name: 'Current Assets', level: 2, parent: '10', hasChildren: true },
+        { id: '10101', code: '10101', name: 'Cash & Vaults', level: 3, parent: '101', hasChildren: true },
+        { id: '10101001', code: '10101001', name: 'Aleppo Cashbox USD', level: 4, parent: '10101', hasChildren: false },
+        { id: '10101002', code: '10101002', name: 'Damascus Vault USD', level: 4, parent: '10101', hasChildren: false },
+        { id: '10102', code: '10102', name: 'Debtors & Agents', level: 3, parent: '101', hasChildren: true },
+        { id: '10102001', code: '10102001', name: 'Al-Noor Exchange Co.', level: 4, parent: '10102', hasChildren: false },
+        { id: '20', code: '20', name: 'Liabilities', level: 1, parent: null, hasChildren: true },
+        { id: '201', code: '201', name: 'Payables & Settlements', level: 2, parent: '20', hasChildren: true },
+        { id: '20101', code: '20101', name: 'Agent Payables', level: 3, parent: '201', hasChildren: false },
+        { id: '40', code: '40', name: 'Revenues & Commissions', level: 1, parent: null, hasChildren: true },
+        { id: '413', code: '413', name: 'Remittance Commissions', level: 2, parent: '40', hasChildren: false }
+      ];
+
+      const collapsed = new Set(['20']);
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      function levelPillClass(lvl) {
+        if (lvl === 1) return 'bg-forest-obsidian text-light-on-primary';
+        if (lvl === 2) return 'bg-emerald-moss text-light-on-primary';
+        if (lvl === 3) return 'bg-mint-tint text-forest-obsidian border border-mint-emerald/30';
+        return 'bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline';
+      }
+
+      function isHiddenByCollapse(node) {
+        let p = node.parent;
+        while (p) {
+          if (collapsed.has(p)) return true;
+          const parentNode = NODES.find((n) => n.id === p);
+          p = parentNode ? parentNode.parent : null;
+        }
+        return false;
+      }
+
+      function renderTree() {
+        const q = searchInput.value.trim().toLowerCase();
+        const visible = NODES.filter((n) => {
+          if (q) return n.code.toLowerCase().includes(q) || n.name.toLowerCase().includes(q);
+          return !isHiddenByCollapse(n);
+        });
+
+        treeEl.innerHTML = '';
+        visible.forEach((n) => {
+          const indentPx = q ? 0 : (n.level - 1) * 16;
+          const row = document.createElement('div');
+          row.className = 'flex items-stretch';
+          if (indentPx > 0) {
+            row.style.paddingLeft = indentPx + 'px';
+          }
+
+          const isCollapsed = collapsed.has(n.id);
+          row.innerHTML = `
+            ${indentPx > 0 ? '<div class="w-3 border-l-2 border-light-outline dark:border-dark-outline mr-xs shrink-0"></div>' : ''}
+            <button type="button" class="flex-1 min-w-0 text-left rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card px-md py-sm flex items-center justify-between gap-sm min-h-[56px]">
+              <div class="flex items-center gap-xs min-w-0">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill ${levelPillClass(n.level)} shrink-0">L${n.level}</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">${n.name}</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${n.code}</span>
+                </div>
+              </div>
+              ${n.hasChildren && !q ? `<i data-lucide="${isCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>` : ''}
+            </button>
+          `;
+
+          if (n.hasChildren && !q) {
+            row.querySelector('button').addEventListener('click', () => {
+              if (collapsed.has(n.id)) collapsed.delete(n.id);
+              else collapsed.add(n.id);
+              renderTree();
+            });
+          }
+
+          treeEl.appendChild(row);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      searchInput.addEventListener('input', renderTree);
+      fabBtn.addEventListener('click', () => {
+        fabToast.hidden = false;
+        setTimeout(() => (fabToast.hidden = true), 2200);
+      });
+
+      renderTree();
+    })();
+  </script>
+
+
+</body></html>

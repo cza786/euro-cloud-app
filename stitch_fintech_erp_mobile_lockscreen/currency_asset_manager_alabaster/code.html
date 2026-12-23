@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Currency &amp; Asset Manager (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-xl flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header with + Button -->
+    <header class="flex items-center justify-between gap-xs pt-xs">
+      <div class="flex items-center gap-xs min-w-0">
+        <button type="button" aria-label="Back to Settings" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Currency Manager</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Organization Settings • 7 Assets</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <button id="add-currency-btn" type="button" aria-label="Add currency" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary inline-flex items-center justify-center transition-transform duration-tap-press active:scale-[0.96]">
+          <i data-lucide="plus" class="w-5 h-5 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Crisp White Currency & Asset Rows -->
+    <main id="currency-rows" class="flex flex-col gap-sm"></main>
+  </div>
+
+  <div id="add-toast" role="status" hidden class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm shadow-lg whitespace-nowrap">
+    Opening Add Currency screen...
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const rowsEl = document.getElementById('currency-rows');
+      const addBtn = document.getElementById('add-currency-btn');
+      const addToast = document.getElementById('add-toast');
+
+      const ASSETS = [
+        { icon: '🇺🇸', name: 'US Dollar', code: 'USD', type: 'Cash' },
+        { icon: '🇸🇾', name: 'Syrian Pound', code: 'SYP', type: 'Cash' },
+        { icon: '🇹🇷', name: 'Turkish Lira', code: 'TRY', type: 'Cash' },
+        { icon: '🇪🇺', name: 'Euro', code: 'EUR', type: 'Cash' },
+        { icon: '₮', name: 'Tether', code: 'USDT', type: 'Crypto currency' },
+        { icon: '₿', name: 'Bitcoin', code: 'BTC', type: 'Crypto currency' },
+        { icon: '🥇', name: 'Gold 24K Bullion', code: 'XAU', type: 'Metal' }
+      ];
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      function typeBadgeClass(type) {
+        if (type === 'Cash') return 'bg-mint-tint text-forest-obsidian border border-mint-emerald/30';
+        if (type === 'Crypto currency') return 'bg-indigo-50 text-forest-obsidian border border-indigo-300';
+        return 'bg-champagne-gold text-forest-obsidian';
+      }
+
+      rowsEl.innerHTML = ASSETS.map((item) => `
+        <article class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-11 h-11 rounded-pill bg-light-surface-input dark:bg-dark-surface-input inline-flex items-center justify-center text-lg shrink-0" aria-hidden="true">${item.icon}</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">${item.name}</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${item.code}</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill ${typeBadgeClass(item.type)} shrink-0">${item.type}</span>
+        </article>
+      `).join('');
+
+      addBtn.addEventListener('click', () => {
+        addToast.hidden = false;
+        setTimeout(() => (addToast.hidden = true), 2200);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

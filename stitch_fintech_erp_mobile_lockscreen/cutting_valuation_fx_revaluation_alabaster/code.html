@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cutting Valuation — FX Revaluation (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .obsidian-hero {
+      background: linear-gradient(145deg, #0F2922 0%, #163B31 58%, #0B201A 100%);
+      box-shadow: 0 16px 36px rgba(15, 41, 34, 0.22);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.07);
+    }
+
+    .glow-emerald {
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .glow-rose {
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.38);
+    }
+
+    .stacked-segment {
+      transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheet-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-animate {
+      animation: sheet-up 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stacked-segment, .sheet-animate {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Cutting Valuation</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">FX Revaluation • Treasury</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Header Controls: Date Pill + Valuation Currency (SYP) + Filter Button -->
+      <div class="flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-xs min-w-0 flex-wrap">
+          <div class="min-h-[40px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center gap-micro">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-champagne-gold shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span id="header-date-pill" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">22 Dec 2026</span>
+          </div>
+
+          <div class="min-h-[40px] px-sm rounded-pill bg-forest-obsidian text-light-on-primary inline-flex items-center gap-micro">
+            <span aria-hidden="true">🇸🇾</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">SYP</span>
+          </div>
+        </div>
+
+        <button id="open-filter-btn" type="button" aria-label="Open valuation filters" class="min-h-[44px] px-sm rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-micro shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest-obsidian dark:text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Filter</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Posted Revaluation Confirmation Banner -->
+    <div id="posted-banner" role="status" hidden class="rounded-card bg-mint-tint border border-mint-emerald/30 text-forest-obsidian px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs min-w-0">
+        <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 text-forest-obsidian" stroke-width="1.75" aria-hidden="true"></i>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">FX Revaluation Posted</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-forest-obsidian/80 truncate">Adjusting voucher generated for SYP ledger</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill bg-light-surface-card text-forest-obsidian border border-mint-emerald/25 shrink-0">Posted</span>
+    </div>
+
+    <!-- Hero Revaluation Card (Forest Obsidian) -->
+    <section aria-label="Revaluation summary" class="obsidian-hero rounded-card p-lg text-light-on-primary flex flex-col gap-md border border-champagne-gold/25">
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex flex-col gap-micro min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-champagne-gold">Total Revalued Equity</span>
+          <div class="flex items-baseline gap-xs flex-wrap">
+            <span id="hero-total-syp" data-design-text-token="display-lg-mobile" class="font-mono text-display-lg-mobile tabular-nums text-light-on-primary">4,820,450,000</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/75">SYP</span>
+          </div>
+        </div>
+
+        <span id="hero-scope-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-light-on-primary/10 text-light-on-primary/90 border border-light-on-primary/15 shrink-0">All Branches</span>
+      </div>
+
+      <!-- Animated Horizontal Stacked Bar -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75">Portfolio Composition</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-champagne-gold">100.0%</span>
+        </div>
+
+        <div class="w-full h-4 rounded-pill bg-light-on-primary/15 overflow-hidden flex p-1 gap-1" role="img" aria-label="Main balance versus foreign currencies balance bar">
+          <div id="bar-main" class="stacked-segment h-full rounded-l-pill bg-champagne-gold" style="width: 62.4%;"></div>
+          <div id="bar-fx" class="stacked-segment h-full rounded-r-pill bg-mint-emerald" style="width: 37.6%;"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm pt-micro">
+          <div class="flex items-center gap-xs min-w-0">
+            <span class="w-2.5 h-2.5 rounded-pill bg-champagne-gold shrink-0" aria-hidden="true"></span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75 truncate">Main (SYP)</span>
+              <span id="legend-main-pct" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-primary">62.4%</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-xs min-w-0 justify-end text-right">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75 truncate">Foreign FX</span>
+              <span id="legend-fx-pct" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-primary">37.6%</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-pill bg-mint-emerald shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glowing Unrealized Profit / Loss Metric Badge -->
+      <div class="pt-xs border-t border-light-on-primary/15 flex items-center justify-between gap-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Unrealized Profit / Loss</span>
+        <div id="pnl-glow-badge" class="glow-emerald px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian inline-flex items-center gap-micro shrink-0">
+          <i id="pnl-icon" data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0" stroke-width="2" aria-hidden="true"></i>
+          <span id="pnl-value" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">+14,820,500 SYP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Currency Breakdown Cards -->
+    <section aria-label="Currency breakdown" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm px-micro">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Currency Breakdown</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted">3 Currencies</span>
+      </div>
+
+      <div id="currency-cards-list" class="flex flex-col gap-sm"></div>
+    </section>
+
+  </div>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin pb-[max(14px,env(safe-area-inset-bottom))] pt-sm bg-light-surface-card/90 dark:bg-dark-surface-card/90 backdrop-blur-md border-t border-light-outline dark:border-dark-outline frosted-bar pointer-events-auto">
+      <button id="post-reval-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs transition-transform duration-tap-press active:scale-[0.98]">
+        <i data-lucide="sparkles" class="w-4 h-4 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+        <span>Post Cutting Valuation Entry</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Filter Bottom Sheet -->
+  <div id="filter-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-forest-obsidian/45 backdrop-blur-xs flex items-end justify-center">
+    <div role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" class="sheet-animate w-full max-w-[390px] rounded-t-card bg-light-surface-card dark:bg-dark-surface-card border-t border-light-outline dark:border-dark-outline p-lg pb-[max(20px,env(safe-area-inset-bottom))] flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <h3 id="filter-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Valuation Filters</h3>
+        <button id="close-filter-btn" type="button" aria-label="Close filters" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Date To</span>
+          <input id="filter-date-to" type="date" value="2026-12-22" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-mono text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Branches</span>
+          <select id="filter-branch" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="all" selected>All Branches</option>
+            <option value="aleppo">Aleppo HQ</option>
+            <option value="damascus">Damascus Main</option>
+            <option value="gaziantep">Gaziantep Desk (Loss Scenario)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Cost Center</span>
+          <select id="filter-cost-center" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="all" selected>All Cost Centers</option>
+            <option value="treasury">CC-01 • General Treasury</option>
+            <option value="remittance">CC-02 • Remittance Ops</option>
+            <option value="fx">CC-03 • FX Desk</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="apply-filter-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center">
+        Apply Valuation Filters
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const openFilterBtn = document.getElementById('open-filter-btn');
+      const closeFilterBtn = document.getElementById('close-filter-btn');
+      const applyFilterBtn = document.getElementById('apply-filter-btn');
+      const filterBackdrop = document.getElementById('filter-sheet-backdrop');
+      const filterDateTo = document.getElementById('filter-date-to');
+      const filterBranch = document.getElementById('filter-branch');
+      const headerDatePill = document.getElementById('header-date-pill');
+      const heroTotalSyp = document.getElementById('hero-total-syp');
+      const heroScopePill = document.getElementById('hero-scope-pill');
+      const barMain = document.getElementById('bar-main');
+      const barFx = document.getElementById('bar-fx');
+      const legendMainPct = document.getElementById('legend-main-pct');
+      const legendFxPct = document.getElementById('legend-fx-pct');
+      const pnlGlowBadge = document.getElementById('pnl-glow-badge');
+      const pnlIcon = document.getElementById('pnl-icon');
+      const pnlValue = document.getElementById('pnl-value');
+      const cardsList = document.getElementById('currency-cards-list');
+      const postBtn = document.getElementById('post-reval-btn');
+      const postedBanner = document.getElementById('posted-banner');
+
+      const SCENARIOS = {
+        all: {
+          scopeLabel: 'All Branches',
+          totalSyp: '4,820,450,000',
+          mainPct: 62.4,
+          fxPct: 37.6,
+          pnl: 14820500,
+          currencies: [
+            { code: 'USD', name: 'US Dollar', flag: '🇺🇸', native: '$128,450.00', rate: '14,650.00', adj: 9450000 },
+            { code: 'TRY', name: 'Turkish Lira', flag: '🇹🇷', native: '₺1,840,200.00', rate: '425.50', adj: -1120000 },
+            { code: 'EUR', name: 'Euro', flag: '🇪🇺', native: '€42,600.00', rate: '15,890.00', adj: 6490500 }
+          ]
+        },
+        aleppo: {
+          scopeLabel: 'Aleppo HQ',
+          totalSyp: '2,640,120,000',
+          mainPct: 58.2,
+          fxPct: 41.8,
+          pnl: 8940000,
+          currencies: [
+            { code: 'USD', name: 'US Dollar', flag: '🇺🇸', native: '$74,200.00', rate: '14,650.00', adj: 5620000 },
+            { code: 'TRY', name: 'Turkish Lira', flag: '🇹🇷', native: '₺620,000.00', rate: '425.50', adj: 410000 },
+            { code: 'EUR', name: 'Euro', flag: '🇪🇺', native: '€18,500.00', rate: '15,890.00', adj: 2910000 }
+          ]
+        },
+        damascus: {
+          scopeLabel: 'Damascus Main',
+          totalSyp: '1,510,800,000',
+          mainPct: 71.0,
+          fxPct: 29.0,
+          pnl: 5180500,
+          currencies: [
+            { code: 'USD', name: 'US Dollar', flag: '🇺🇸', native: '$36,100.00', rate: '14,650.00', adj: 3120500 },
+            { code: 'TRY', name: 'Turkish Lira', flag: '🇹🇷', native: '₺180,000.00', rate: '425.50', adj: -180000 },
+            { code: 'EUR', name: 'Euro', flag: '🇪🇺', native: '€14,100.00', rate: '15,890.00', adj: 2240000 }
+          ]
+        },
+        gaziantep: {
+          scopeLabel: 'Gaziantep Desk',
+          totalSyp: '669,530,000',
+          mainPct: 34.5,
+          fxPct: 65.5,
+          pnl: -3410200,
+          currencies: [
+            { code: 'USD', name: 'US Dollar', flag: '🇺🇸', native: '$18,150.00', rate: '14,650.00', adj: -1240000 },
+            { code: 'TRY', name: 'Turkish Lira', flag: '🇹🇷', native: '₺1,040,200.00', rate: '425.50', adj: -2580200 },
+            { code: 'EUR', name: 'Euro', flag: '🇪🇺', native: '€10,000.00', rate: '15,890.00', adj: 410000 }
+          ]
+        }
+      };
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+      });
+
+      function formatSignedSyp(val) {
+        const sign = val >= 0 ? '+' : '-';
+        return sign + Math.abs(val).toLocaleString('en-US') + ' SYP';
+      }
+
+      function renderScenario(key) {
+        const data = SCENARIOS[key] || SCENARIOS.all;
+
+        heroScopePill.textContent = data.scopeLabel;
+        heroTotalSyp.textContent = data.totalSyp;
+        barMain.style.width = data.mainPct + '%';
+        barFx.style.width = data.fxPct + '%';
+        legendMainPct.textContent = data.mainPct.toFixed(1) + '%';
+        legendFxPct.textContent = data.fxPct.toFixed(1) + '%';
+
+        const isProfit = data.pnl >= 0;
+        if (isProfit) {
+          pnlGlowBadge.className = 'glow-emerald px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian inline-flex items-center gap-micro shrink-0';
+          pnlIcon.setAttribute('data-lucide', 'trending-up');
+        } else {
+          pnlGlowBadge.className = 'glow-rose px-sm py-micro rounded-pill bg-terracotta-rose text-light-on-primary inline-flex items-center gap-micro shrink-0';
+          pnlIcon.setAttribute('data-lucide', 'trending-down');
+        }
+        pnlValue.textContent = formatSignedSyp(data.pnl);
+
+        cardsList.innerHTML = '';
+        data.currencies.forEach((curr) => {
+          const pos = curr.adj >= 0;
+          const badgeClass = pos
+            ? 'bg-mint-tint text-forest-obsidian border border-mint-emerald/30'
+            : 'bg-terracotta-rose text-light-on-primary';
+
+          const card = document.createElement('article');
+          card.className = 'rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs min-w-0">
+                <span class="w-9 h-9 rounded-pill bg-light-surface-input dark:bg-dark-surface-input inline-flex items-center justify-center text-base shrink-0" aria-hidden="true">${curr.flag}</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">${curr.code}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${curr.name}</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-xs py-micro rounded-pill ${badgeClass} shrink-0">
+                ${pos ? '+' : '-'}${Math.abs(curr.adj).toLocaleString('en-US')}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-xs pt-xs border-t border-light-outline dark:border-dark-outline">
+              <div class="flex flex-col gap-micro min-w-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Native Bal.</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">${curr.native}</span>
+              </div>
+
+              <div class="flex flex-col gap-micro min-w-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Val. Rate</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-surface dark:text-champagne-gold truncate">${curr.rate}</span>
+              </div>
+
+              <div class="flex flex-col gap-micro min-w-0 text-right">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Adj. Bal.</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">${pos ? '+' : '-'}${Math.abs(curr.adj).toLocaleString('en-US')}</span>
+              </div>
+            </div>
+          `;
+          cardsList.appendChild(card);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      openFilterBtn.addEventListener('click', () => {
+        filterBackdrop.hidden = false;
+      });
+
+      closeFilterBtn.addEventListener('click', () => {
+        filterBackdrop.hidden = true;
+      });
+
+      filterBackdrop.addEventListener('click', (e) => {
+        if (e.target === filterBackdrop) filterBackdrop.hidden = true;
+      });
+
+      applyFilterBtn.addEventListener('click', () => {
+        const dt = new Date(filterDateTo.value + 'T00:00:00');
+        if (!isNaN(dt.getTime())) {
+          headerDatePill.textContent = dt.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        }
+        postedBanner.hidden = true;
+        renderScenario(filterBranch.value);
+        filterBackdrop.hidden = true;
+      });
+
+      postBtn.addEventListener('click', () => {
+        postedBanner.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderScenario('all');
+    })();
+  </script>
+
+
+</body></html>

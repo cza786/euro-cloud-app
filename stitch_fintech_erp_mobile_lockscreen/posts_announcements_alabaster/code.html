@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Posts &amp; Announcements — Alabaster &amp; Forest Obsidian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-dock {
+      box-shadow: 0 14px 36px rgba(15, 41, 34, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[116px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <div class="w-10 h-10 rounded-input bg-forest-obsidian text-champagne-gold flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(15,41,34,0.14)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="#C6933A"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.3"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.3"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="#10B981"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">
+            Posts &amp; Updates
+          </h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
+            EuroCloud Public Hub
+          </span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center alabaster-card transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold shrink-0">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Announcements Feed -->
+    <main class="flex flex-col gap-md">
+
+      <!-- Announcement Card 1 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface-card dark:text-dark-on-surface-card border border-light-outline dark:border-dark-outline alabaster-card overflow-hidden flex flex-col">
+        <div class="w-full aspect-video bg-light-surface-input dark:bg-dark-surface-input overflow-hidden">
+          <img src="images/image_1.png" alt="Modern treasury settlement operations desk" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian">
+              Treasury &amp; FX
+            </span>
+            <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              2h ago
+            </span>
+          </div>
+
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Instant SEPA &amp; GCC Cross-Border Settlement
+          </h2>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Treasury teams can now settle EUR and SAR corridor transfers in under 45 seconds with automated FX rate locking.
+          </p>
+        </div>
+
+        <footer class="px-md py-xs border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-sm">
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            v4.12 Release
+          </span>
+          <button type="button" data-share-title="Instant SEPA &amp; GCC Cross-Border Settlement" class="share-btn min-h-[48px] px-sm rounded-pill text-forest-obsidian dark:text-dark-primary hover:bg-light-surface-input dark:hover:bg-dark-surface-input font-label text-label-lg inline-flex items-center gap-xs transition-colors duration-tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            <i data-lucide="share-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Share</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Announcement Card 2 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface-card dark:text-dark-on-surface-card border border-light-outline dark:border-dark-outline alabaster-card overflow-hidden flex flex-col">
+        <div class="w-full aspect-video bg-light-surface-input dark:bg-dark-surface-input overflow-hidden">
+          <img src="images/image_2.png" alt="Minimalist executive fintech workspace with sleek laptop" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-amber-tint text-forest-obsidian">
+              Ledger &amp; Compliance
+            </span>
+            <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              1d ago
+            </span>
+          </div>
+
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Q4 Multi-Branch Reconciliation &amp; Bilingual Statements
+          </h2>
+
+          <p dir="rtl" data-design-text-token="arabic-sm" class="font-arabic text-arabic-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            تحديث نظام الخزينة وإصدار كشوف الحسابات باللغتين العربية والإنجليزية
+          </p>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Export audit-ready Arabic/English PDF ledgers with aligned tabular balances across all active cost centers.
+          </p>
+        </div>
+
+        <footer class="px-md py-xs border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-sm">
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Audit Ready
+          </span>
+          <button type="button" data-share-title="Q4 Multi-Branch Reconciliation" class="share-btn min-h-[48px] px-sm rounded-pill text-forest-obsidian dark:text-dark-primary hover:bg-light-surface-input dark:hover:bg-dark-surface-input font-label text-label-lg inline-flex items-center gap-xs transition-colors duration-tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            <i data-lucide="share-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Share</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Subtle "All caught up" Footer -->
+      <div class="py-lg flex flex-col items-center justify-center gap-xs text-center">
+        <div class="w-10 h-10 rounded-pill bg-mint-tint text-forest-obsidian flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </div>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+          All caught up
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          You have viewed all recent EuroCloud announcements.
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Share Feedback Toast -->
+  <div id="share-toast" role="status" aria-live="polite" hidden class="fixed bottom-[104px] left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="check" class="w-4 h-4 text-champagne-gold" aria-hidden="true"></i>
+    <span id="share-toast-text">Announcement link copied</span>
+  </div>
+
+  <!-- Floating Frosted-Glass 5-Tab Bottom Bar -->
+  <nav aria-label="Primary navigation" class="frosted-dock fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40 px-sm py-xs rounded-pill bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border border-light-outline dark:border-dark-outline">
+    <div class="grid grid-cols-5 items-end">
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="layout-grid" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="landmark" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Centers</span>
+      </button>
+
+      <button type="button" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-end gap-micro text-light-primary dark:text-dark-primary transition-transform duration-tap-press active:scale-[0.97]">
+        <span class="w-12 h-12 -mt-6 rounded-pill bg-forest-obsidian text-champagne-gold border-4 border-light-surface dark:border-dark-surface ring-2 ring-champagne-gold/40 flex items-center justify-center shadow-md">
+          <i data-lucide="home" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="wallet" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Wallets</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="arrow-left-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exchange</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const toast = document.getElementById('share-toast');
+      const toastText = document.getElementById('share-toast-text');
+      let toastTimer = null;
+
+      document.querySelectorAll('.share-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.dataset.shareTitle || 'Announcement';
+          toastText.textContent = `Copied link: ${title}`;
+          toast.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.hidden = true;
+          }, 2200);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

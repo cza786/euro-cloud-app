@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Add Account Wizard (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .frosted-bar { box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06); }
+    .progress-fill { transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .spring-knob { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill, .spring-knob { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header + 3-Step Progress -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Add Account</h1>
+            <span id="step-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Step 1 of 3 • Account Info</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <button type="button" data-goto="1" class="step-tab font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">1. Info</button>
+          <button type="button" data-goto="2" class="step-tab font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2. Security</button>
+          <button type="button" data-goto="3" class="step-tab font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">3. Limits</button>
+        </div>
+        <div class="w-full h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline overflow-hidden">
+          <div id="progress-fill" class="progress-fill h-full rounded-pill bg-champagne-gold" style="width: 33.33%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Saved Confirmation -->
+    <div id="saved-banner" role="status" hidden class="rounded-card bg-mint-tint border border-mint-emerald/30 text-forest-obsidian px-md py-sm flex items-center gap-xs">
+      <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Account 10101003 added to Chart of Accounts</span>
+    </div>
+
+    <!-- STEP 1: INFO -->
+    <main id="wizard-step-1" class="flex flex-col gap-md">
+      <section class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Parent Account</span>
+          <select id="parent-acct" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+            <option value="10101|L4|10101003" selected>10101 • Cash &amp; Vaults</option>
+            <option value="10102|L4|10102002">10102 • Debtors &amp; Agents</option>
+            <option value="201|L3|20102">201 • Payables &amp; Settlements</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Level</span>
+            <div class="min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input px-sm flex items-center">
+              <span id="auto-level" data-design-text-token="label-lg" class="font-mono text-label-lg">L4</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Account No.</span>
+            <div class="min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input px-sm flex items-center">
+              <span id="auto-no" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums">10101003</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Account Name</span>
+          <input type="text" value="Gaziantep Treasury Box" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Description</span>
+          <input type="text" placeholder="Optional ledger description..." class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+        </label>
+
+        <div class="flex items-center justify-between pt-xs border-t border-light-outline dark:border-dark-outline">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Active Account</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle active account" class="spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end">
+            <span class="spring-knob w-5 h-5 rounded-pill bg-light-on-primary"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- STEP 2: BRANCHES & SECURITY -->
+    <section id="wizard-step-2" hidden class="flex flex-col gap-md">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Branch</span>
+          <select class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+            <option selected>Aleppo HQ</option>
+            <option>Damascus Main</option>
+            <option>Gaziantep Desk</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-between py-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Branch</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle main branch" class="spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end">
+            <span class="spring-knob w-5 h-5 rounded-pill bg-light-on-primary"></span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Secret Degree</span>
+          <div class="grid grid-cols-3 gap-xs">
+            <button type="button" class="secret-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Normal</button>
+            <button type="button" class="secret-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Middle</button>
+            <button type="button" class="secret-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">High</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Specialized To</span>
+          <select class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+            <option selected>Treasury Manager</option>
+            <option>Branch Accountant</option>
+            <option>All Authorized Tellers</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Closing Account</span>
+          <select class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+            <option selected>Balance Sheet (Assets)</option>
+            <option>Income Statement (P&amp;L)</option>
+            <option>3200 • Retained Earnings</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 3: CURRENCIES & LIMITS -->
+    <section id="wizard-step-3" hidden class="flex flex-col gap-md">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Valuation Currency</span>
+          <select class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-label text-label-lg">
+            <option selected>🇺🇸 USD • US Dollar</option>
+            <option>🇸🇾 SYP • Syrian Pound</option>
+            <option>🇹🇷 TRY • Turkish Lira</option>
+          </select>
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Allowed Currencies</span>
+            <button id="select-all-curr" type="button" class="font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">Select All</button>
+          </div>
+          <div class="grid grid-cols-2 gap-xs">
+            <label class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center gap-xs">
+              <input type="checkbox" checked class="curr-cb rounded text-forest-obsidian focus:ring-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">🇺🇸 USD</span>
+            </label>
+            <label class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center gap-xs">
+              <input type="checkbox" checked class="curr-cb rounded text-forest-obsidian focus:ring-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">🇸🇾 SYP</span>
+            </label>
+            <label class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center gap-xs">
+              <input type="checkbox" class="curr-cb rounded text-forest-obsidian focus:ring-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">🇹🇷 TRY</span>
+            </label>
+            <label class="min-h-[44px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center gap-xs">
+              <input type="checkbox" class="curr-cb rounded text-forest-obsidian focus:ring-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">🇪🇺 EUR</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Balance Limit (USD)</span>
+          <input type="number" value="250000" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-mono text-title-md tabular-nums">
+        </label>
+
+        <div class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Execute On</span>
+          <div class="grid grid-cols-2 gap-xs">
+            <button type="button" class="exec-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Debit</button>
+            <button type="button" class="exec-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Credit</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-xs border-t border-light-outline dark:border-dark-outline">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Allow Limit Exception</span>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle limit exception" class="spring-switch w-12 h-7 rounded-pill bg-light-outline dark:bg-dark-outline p-1 flex items-center justify-start">
+            <span class="spring-knob w-5 h-5 rounded-pill bg-light-surface-card"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Sticky Footer -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin pb-[max(14px,env(safe-area-inset-bottom))] pt-sm bg-light-surface-card/95 dark:bg-dark-surface-card/95 backdrop-blur-md border-t border-light-outline dark:border-dark-outline frosted-bar pointer-events-auto">
+      <button id="next-save-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs">
+        <span id="next-save-label">Continue to Security</span>
+        <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const backBtn = document.getElementById('back-btn');
+      const stepSub = document.getElementById('step-subtitle');
+      const progressFill = document.getElementById('progress-fill');
+      const nextSaveBtn = document.getElementById('next-save-btn');
+      const nextSaveLabel = document.getElementById('next-save-label');
+      const savedBanner = document.getElementById('saved-banner');
+      const parentAcct = document.getElementById('parent-acct');
+      const autoLevel = document.getElementById('auto-level');
+      const autoNo = document.getElementById('auto-no');
+
+      const steps = [
+        document.getElementById('wizard-step-1'),
+        document.getElementById('wizard-step-2'),
+        document.getElementById('wizard-step-3')
+      ];
+      const tabs = Array.from(document.querySelectorAll('.step-tab'));
+      let currentStep = 1;
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      function setStep(s) {
+        currentStep = s;
+        steps.forEach((el, i) => (el.hidden = i + 1 !== s));
+        progressFill.style.width = `${(s / 3) * 100}%`;
+        tabs.forEach((t, i) => {
+          t.className = i + 1 <= s
+            ? 'step-tab font-label text-label-sm text-forest-obsidian dark:text-champagne-gold'
+            : 'step-tab font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+        });
+
+        if (s === 1) {
+          stepSub.textContent = 'Step 1 of 3 • Account Info';
+          nextSaveLabel.textContent = 'Continue to Security';
+        } else if (s === 2) {
+          stepSub.textContent = 'Step 2 of 3 • Branches & Security';
+          nextSaveLabel.textContent = 'Continue to Currencies';
+        } else {
+          stepSub.textContent = 'Step 3 of 3 • Currencies & Limits';
+          nextSaveLabel.textContent = 'Save Account';
+        }
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => setStep(Number(t.dataset.goto))));
+
+      nextSaveBtn.addEventListener('click', () => {
+        if (currentStep < 3) setStep(currentStep + 1);
+        else {
+          savedBanner.hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      backBtn.addEventListener('click', () => {
+        if (currentStep > 1) setStep(currentStep - 1);
+      });
+
+      parentAcct.addEventListener('change', () => {
+        const [, lvl, no] = parentAcct.value.split('|');
+        autoLevel.textContent = lvl;
+        autoNo.textContent = no;
+      });
+
+      document.querySelectorAll('.spring-switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', checked ? 'false' : 'true');
+          sw.className = checked
+            ? 'spring-switch w-12 h-7 rounded-pill bg-light-outline dark:bg-dark-outline p-1 flex items-center justify-start'
+            : 'spring-switch w-12 h-7 rounded-pill bg-forest-obsidian p-1 flex items-center justify-end';
+        });
+      });
+
+      function bindPillGroup(selector) {
+        const btns = Array.from(document.querySelectorAll(selector));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? `${selector.slice(1)} min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm`
+                : `${selector.slice(1)} min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm`;
+            });
+          });
+        });
+      }
+
+      bindPillGroup('.secret-pill');
+      bindPillGroup('.exec-pill');
+
+      document.getElementById('select-all-curr').addEventListener('click', () => {
+        const cbs = Array.from(document.querySelectorAll('.curr-cb'));
+        const allChecked = cbs.every((c) => c.checked);
+        cbs.forEach((c) => (c.checked = !allChecked));
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Receipt Remittance (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06);
+    }
+
+    .subnav-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .subnav-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      border-radius: 999px;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .progress-fill {
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheet-slide-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-enter {
+      animation: sheet-slide-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .subnav-pill, .progress-fill, .sheet-enter { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Receipt Remittance</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Outbound Transfer • Aleppo HQ</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Animated 3-Step Progress Bar -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-step-label="1" data-design-text-token="label-sm" class="font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">1. Details</span>
+          <span data-step-label="2" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2. Preview</span>
+          <span data-step-label="3" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">3. Completed</span>
+        </div>
+        <div class="w-full h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline overflow-hidden">
+          <div id="progress-bar-fill" class="progress-fill h-full rounded-pill bg-champagne-gold" style="width: 33.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Sliding 4-Pill Sub-Navigation -->
+      <div id="subnav" role="tablist" aria-label="Remittance sections" class="subnav-track p-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card">
+        <div id="subnav-pill" class="subnav-pill bg-forest-obsidian"></div>
+        <button type="button" role="tab" aria-selected="true" data-tab="0" class="subnav-tab relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-primary transition-colors">Info</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="1" class="subnav-tab relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">People</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="2" class="subnav-tab relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Pay-In</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="3" class="subnav-tab relative z-10 min-h-[40px] rounded-pill font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Routing</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: INFO -->
+    <main id="panel-0" class="tab-panel flex flex-col gap-md">
+      <!-- Hero Centered Amount Card -->
+      <section class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col items-center text-center gap-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Send Amount</span>
+
+        <div class="flex items-center justify-center gap-xs w-full">
+          <input id="hero-amount-input" type="text" inputmode="decimal" value="2500.00" aria-label="Send Amount" class="w-48 text-center bg-transparent border-0 border-b-2 border-light-outline dark:border-dark-outline focus:border-champagne-gold focus:ring-0 font-display text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface p-xs">
+        </div>
+
+        <!-- Inline Flag Currency Selector -->
+        <div class="flex items-center justify-center gap-xs" role="group" aria-label="Select send currency">
+          <button type="button" data-curr="SYP" class="curr-pill min-h-[40px] px-sm rounded-pill border border-light-outline dark:border-dark-outline bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm inline-flex items-center gap-xs">
+            <span class="w-4 h-4 rounded-pill overflow-hidden shrink-0 inline-flex" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="8" y="0" fill="#CE1126"></rect><rect width="24" height="8" y="8" fill="#FFFFFF"></rect><rect width="24" height="8" y="16" fill="#000000"></rect><circle cx="8.5" cy="12" r="1.4" fill="#007A3D"></circle><circle cx="15.5" cy="12" r="1.4" fill="#007A3D"></circle></svg>
+            </span>
+            <span>SYP</span>
+          </button>
+
+          <button type="button" data-curr="USD" class="curr-pill min-h-[40px] px-sm rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm inline-flex items-center gap-xs">
+            <span class="w-4 h-4 rounded-pill overflow-hidden shrink-0 inline-flex" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#B22234"></rect><rect y="3" width="24" height="2.2" fill="#FFFFFF"></rect><rect y="7.4" width="24" height="2.2" fill="#FFFFFF"></rect><rect y="11.8" width="24" height="2.2" fill="#FFFFFF"></rect><rect y="16.2" width="24" height="2.2" fill="#FFFFFF"></rect><rect y="20.6" width="24" height="2.2" fill="#FFFFFF"></rect><rect width="11" height="12.5" fill="#3C3B6E"></rect></svg>
+            </span>
+            <span>USD</span>
+          </button>
+
+          <button type="button" data-curr="TRY" class="curr-pill min-h-[40px] px-sm rounded-pill border border-light-outline dark:border-dark-outline bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm inline-flex items-center gap-xs">
+            <span class="w-4 h-4 rounded-pill overflow-hidden shrink-0 inline-flex" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" fill="#E30A17"></rect><circle cx="10" cy="12" r="5" fill="#FFFFFF"></circle><circle cx="11.5" cy="12" r="4" fill="#E30A17"></circle></svg>
+            </span>
+            <span>TRY</span>
+          </button>
+        </div>
+
+        <!-- Auto-filled Source Branch Pill -->
+        <div class="px-md py-xs rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm inline-flex items-center gap-xs">
+          <i data-lucide="landmark" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+          <span>Source: Aleppo HQ • Main Cashbox</span>
+        </div>
+      </section>
+
+      <!-- Searchable Destination Country / City Card -->
+      <section class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface min-w-0">Destination Country / City</h2>
+          <span id="selected-dest-badge" data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-amber-tint text-forest-obsidian font-label text-label-sm shrink-0 whitespace-nowrap">Istanbul, TR</span>
+        </div>
+
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+          <input id="dest-search" type="search" placeholder="Search country or city" aria-label="Search destination country or city" class="w-full min-h-[48px] pl-2xl pr-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        </div>
+
+        <div id="dest-list" class="flex flex-col gap-xs">
+          <button type="button" data-dest="Istanbul, TR" class="dest-opt min-h-[48px] px-sm rounded-input bg-forest-obsidian text-light-on-primary flex items-center justify-between font-label text-label-lg">
+            <span>Turkey — Istanbul (Fatih)</span>
+            <i data-lucide="check" class="w-4 h-4 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-dest="Damascus, SY" class="dest-opt min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface flex items-center justify-between font-body text-body-md">
+            <span>Syria — Damascus (Al-Hariqa)</span>
+          </button>
+          <button type="button" data-dest="Dubai, AE" class="dest-opt min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface flex items-center justify-between font-body text-body-md">
+            <span>UAE — Dubai (Deira Desk)</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: PEOPLE -->
+    <section id="panel-1" hidden class="tab-panel flex flex-col gap-md">
+      <!-- Sender Card -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sender</h2>
+          <button type="button" data-create-role="Sender" class="open-create-modal min-h-[48px] px-sm rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm inline-flex items-center gap-micro">
+            <i data-lucide="plus" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+            <span>Create New</span>
+          </button>
+        </div>
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+          <input type="search" value="Khaled Omar Al-Halabi • +963 944 210 882" aria-label="Search Sender" class="w-full min-h-[48px] pl-2xl pr-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        </div>
+      </div>
+
+      <!-- Beneficiary Card -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Beneficiary</h2>
+          <button type="button" data-create-role="Beneficiary" class="open-create-modal min-h-[48px] px-sm rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm inline-flex items-center gap-micro">
+            <i data-lucide="plus" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+            <span>Create New</span>
+          </button>
+        </div>
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+          <input type="search" value="Nourhan Sami Darwish • +90 532 881 4092" aria-label="Search Beneficiary" class="w-full min-h-[48px] pl-2xl pr-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        </div>
+      </div>
+
+      <!-- Purpose of Remittance -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-xs">
+        <label for="purpose-select" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Purpose of Remittance</label>
+        <select id="purpose-select" class="w-full min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+          <option selected>Trade Settlement</option>
+          <option>Family Support</option>
+          <option>Medical Expense</option>
+          <option>Education Tuition</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAY-IN (Receipt Info) -->
+    <section id="panel-2" hidden class="tab-panel flex flex-col gap-md">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Receipt Currency</span>
+          <span id="payin-curr-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">USD</span>
+        </div>
+
+        <!-- Segmented Method Pills -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Pay-In Method</span>
+          <div class="grid grid-cols-3 gap-xs">
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">In Cash</button>
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Check</button>
+            <button type="button" class="method-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">ATM Deposit</button>
+          </div>
+        </div>
+
+        <!-- Receipt Account -->
+        <div class="flex flex-col gap-xs">
+          <label for="receipt-account" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Receipt Account (Cashbox)</label>
+          <select id="receipt-account" class="w-full min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+            <option selected>Aleppo HQ — USD Cashbox #01</option>
+            <option>Aleppo HQ — SYP Vault #02</option>
+          </select>
+        </div>
+
+        <!-- Live Exchange Rate Box -->
+        <div class="p-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input flex items-center justify-between gap-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Exchange Rate</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">1.0000</span>
+          </div>
+          <span class="px-sm py-micro rounded-pill bg-forest-obsidian text-champagne-gold font-mono text-label-sm tabular-nums">1 SY = 1 SY</span>
+        </div>
+
+        <!-- Receipt Amount -->
+        <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline dark:border-dark-outline">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Receipt Amount</span>
+          <span id="receipt-amount-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$2,500.00</span>
+        </div>
+      </div>
+
+      <!-- Receipt Commission Card -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Receipt Commission</span>
+        <div class="grid grid-cols-3 gap-xs">
+          <button type="button" class="comm-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Unknown</button>
+          <button type="button" class="comm-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Collected</button>
+          <button type="button" class="comm-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">We Pay</button>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <input id="comm-amount-input" type="text" inputmode="decimal" value="15.00" aria-label="Commission Amount" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+          <select aria-label="Commission Currency" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            <option selected>USD</option>
+            <option>SYP</option>
+            <option>TRY</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ROUTING (Sent Info) -->
+    <section id="panel-3" hidden class="tab-panel flex flex-col gap-md">
+      <!-- Corridor Mechanism Cards -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Corridor Mechanism</span>
+        <div class="grid grid-cols-2 gap-xs">
+          <button type="button" class="mech-card min-h-[56px] p-sm rounded-input bg-forest-obsidian text-light-on-primary font-label text-label-sm text-left">Internal</button>
+          <button type="button" class="mech-card min-h-[56px] p-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm text-left">Internal - Agent</button>
+          <button type="button" class="mech-card min-h-[56px] p-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm text-left">External Account</button>
+          <button type="button" class="mech-card min-h-[56px] p-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm text-left">External Platform</button>
+        </div>
+
+        <!-- Delivery Speed Pills -->
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted pt-xs">Delivery Speed</span>
+        <div class="grid grid-cols-3 gap-xs">
+          <button type="button" class="speed-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Minutes</button>
+          <button type="button" class="speed-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Hours</button>
+          <button type="button" class="speed-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Days</button>
+        </div>
+      </div>
+
+      <!-- Payment Point Center & Correspondent Amount -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <label for="payment-center" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Payment Point Center</label>
+        <input id="payment-center" type="search" value="BOSPHORUS DESK — Istanbul Fatih" class="w-full min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <div class="flex items-center justify-between pt-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Correspondent Amount</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">$2,500.00</span>
+        </div>
+      </div>
+
+      <!-- 2FA Security Toggle Card -->
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2FA Security</span>
+        <div class="grid grid-cols-3 gap-xs">
+          <button type="button" class="sec-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Inactive</button>
+          <button type="button" class="sec-pill min-h-[44px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Question</button>
+          <button type="button" class="sec-pill min-h-[44px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">OTP Code</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- + Create New Person Slide-Up Modal -->
+  <div id="create-person-modal" hidden class="fixed inset-0 z-50 bg-forest-obsidian/40 backdrop-blur-sm flex items-end justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="modal-person-title">
+    <div class="sheet-enter w-full max-w-[370px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-lg flex flex-col gap-md shadow-2xl">
+      <div class="flex items-center justify-between gap-sm">
+        <h3 id="modal-person-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">New Sender</h3>
+        <button id="close-person-modal" type="button" aria-label="Close modal" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <input type="text" placeholder="First Name" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="text" placeholder="Father Name" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="text" placeholder="Last Name" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <input type="tel" placeholder="Phone Number" class="min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+      </div>
+      <button id="save-person-btn" type="button" class="min-h-[48px] w-full rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg">Save Contact</button>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Glass Footer -->
+  <footer class="frosted-bar fixed bottom-0 left-0 right-0 z-40 bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))] flex items-center justify-between gap-md">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Net Total</span>
+        <span id="net-total-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">$2,515.00</span>
+      </div>
+
+      <button id="continue-btn" type="button" class="min-h-[48px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center gap-xs shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+        <span>Continue</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const tabs = Array.from(document.querySelectorAll('.subnav-tab'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+      const pill = document.getElementById('subnav-pill');
+      const progressFill = document.getElementById('progress-bar-fill');
+      let currentTab = 0;
+
+      function switchTab(idx) {
+        currentTab = idx;
+        pill.style.transform = `translateX(${idx * 100}%)`;
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute('aria-selected', String(active));
+          if (active) {
+            t.classList.remove('text-light-on-surface-muted', 'dark:text-dark-on-surface-muted');
+            t.classList.add('text-light-on-primary');
+          } else {
+            t.classList.remove('text-light-on-primary');
+            t.classList.add('text-light-on-surface-muted', 'dark:text-dark-on-surface-muted');
+          }
+        });
+        panels.forEach((p, i) => {
+          p.hidden = i !== idx;
+        });
+        progressFill.style.width = `${33.33 + idx * 11}%`;
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchTab(idx));
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', () => {
+        if (currentTab < 3) {
+          switchTab(currentTab + 1);
+        } else {
+          progressFill.style.width = '66.66%';
+        }
+      });
+
+      // Live Net Total Calculation
+      const amountInput = document.getElementById('hero-amount-input');
+      const commInput = document.getElementById('comm-amount-input');
+      const netDisplay = document.getElementById('net-total-display');
+      const receiptVal = document.getElementById('receipt-amount-val');
+      let activeCurr = 'USD';
+
+      function updateTotals() {
+        const amt = parseFloat(amountInput.value.replace(/,/g, '')) || 0;
+        const comm = parseFloat(commInput.value.replace(/,/g, '')) || 0;
+        const sym = activeCurr === 'USD' ? '$' : activeCurr === 'TRY' ? '₺' : '£S ';
+        receiptVal.textContent = `${sym}${amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        netDisplay.textContent = `${sym}${(amt + comm).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      amountInput.addEventListener('input', updateTotals);
+      commInput.addEventListener('input', updateTotals);
+
+      document.querySelectorAll('.curr-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCurr = btn.dataset.curr;
+          document.getElementById('payin-curr-label').textContent = activeCurr;
+          document.querySelectorAll('.curr-pill').forEach((b) => {
+            b.classList.remove('bg-forest-obsidian', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-input', 'dark:bg-dark-surface-input', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border', 'border-light-outline', 'dark:border-dark-outline');
+          });
+          btn.classList.remove('bg-light-surface-input', 'dark:bg-dark-surface-input', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border', 'border-light-outline', 'dark:border-dark-outline');
+          btn.classList.add('bg-forest-obsidian', 'text-light-on-primary');
+          updateTotals();
+        });
+      });
+
+      // Create New Person Modal
+      const modal = document.getElementById('create-person-modal');
+      const modalTitle = document.getElementById('modal-person-title');
+      document.querySelectorAll('.open-create-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalTitle.textContent = `New ${btn.dataset.createRole}`;
+          modal.hidden = false;
+        });
+      });
+      document.getElementById('close-person-modal').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('save-person-btn').addEventListener('click', () => { modal.hidden = true; });
+    });
+  </script>
+
+
+</body></html>

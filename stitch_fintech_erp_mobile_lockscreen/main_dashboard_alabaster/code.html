@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Main Dashboard (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-dock {
+      box-shadow: 0 14px 36px rgba(15, 41, 34, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .vault-metallic-card {
+      background-color: #0F2922;
+      background-image:
+        radial-gradient(120% 90% at 15% 10%, rgba(22, 59, 49, 0.95) 0%, rgba(15, 41, 34, 0.92) 55%, rgba(10, 29, 24, 1) 100%);
+      box-shadow: 0 16px 36px rgba(15, 41, 34, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .vault-carousel {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .vault-slide {
+      scroll-snap-align: center;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .vault-slide[data-active="false"] {
+      transform: scale(0.93);
+      opacity: 0.82;
+    }
+
+    .vault-slide[data-active="true"] {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    @keyframes odometer-roll-in {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .odometer-animate {
+      animation: odometer-roll-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes sheet-slide-up {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-enter {
+      animation: sheet-slide-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vault-slide, .odometer-animate, .sheet-enter { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[116px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-xs pt-xs">
+      <!-- Menu Trigger -->
+      <button id="menu-btn" type="button" aria-label="Open executive menu" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="menu" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+
+      <!-- Interactive Branch & Valuation Currency Pill -->
+      <button id="branch-pill-btn" type="button" aria-haspopup="dialog" aria-label="Switch branch and valuation currency" class="min-h-[48px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-xs alabaster-card transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <span class="w-2 h-2 rounded-pill bg-mint-emerald shrink-0" aria-hidden="true"></span>
+        <span id="active-branch-label" data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Aleppo HQ • USD</span>
+        <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+
+      <!-- Notification Bell with Amber Dot -->
+      <button id="notif-btn" type="button" aria-label="Notifications (2 pending approvals)" class="relative w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="bell" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span class="absolute top-3 right-3 w-2.5 h-2.5 rounded-pill bg-warm-amber ring-2 ring-light-surface-card dark:ring-dark-surface-card" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Hero Vault Carousel -->
+    <section aria-label="Treasury Currency Vaults" class="flex flex-col gap-xs -mx-page-margin">
+      <div id="vault-carousel" class="vault-carousel flex items-stretch gap-sm overflow-x-auto no-scrollbar px-page-margin py-micro">
+        <!-- Slide 1: USD -->
+        <article data-vault-index="0" data-active="true" class="vault-slide vault-metallic-card shrink-0 w-[334px] rounded-card p-lg text-light-on-primary flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-7 h-7 rounded-pill overflow-hidden border border-light-on-primary/20 shrink-0 inline-flex items-center justify-center bg-light-on-primary/10" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full">
+                  <rect width="24" height="24" fill="#B22234"></rect>
+                  <rect y="3" width="24" height="2.2" fill="#FFFFFF"></rect>
+                  <rect y="7.4" width="24" height="2.2" fill="#FFFFFF"></rect>
+                  <rect y="11.8" width="24" height="2.2" fill="#FFFFFF"></rect>
+                  <rect y="16.2" width="24" height="2.2" fill="#FFFFFF"></rect>
+                  <rect y="20.6" width="24" height="2.2" fill="#FFFFFF"></rect>
+                  <rect width="11" height="12.5" fill="#3C3B6E"></rect>
+                </svg>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold uppercase tracking-wider">Cash Fund</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">USD Primary Vault</span>
+              </div>
+            </div>
+
+            <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm whitespace-nowrap">
+              Credit • +2.4%
+            </span>
+          </div>
+
+          <div class="flex items-end justify-between gap-sm">
+            <div class="flex flex-col gap-micro min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/70">Available Liquidity</span>
+              <p data-design-text-token="display-lg-mobile" class="odometer-value font-display text-display-lg-mobile tabular-nums text-light-on-primary tracking-tight">
+                $482,910.45
+              </p>
+            </div>
+
+            <!-- Sparkline Trend Curve -->
+            <svg viewBox="0 0 88 34" class="w-14 h-8 shrink-0" aria-label="7-day upward liquidity trend">
+              <defs>
+                <linearGradient id="spark-usd" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C6933A" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#C6933A" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M2 27 C14 25, 20 18, 32 20 C44 22, 52 12, 64 13 C74 14, 80 6, 86 4 L86 34 L2 34 Z" fill="url(#spark-usd)"></path>
+              <path d="M2 27 C14 25, 20 18, 32 20 C44 22, 52 12, 64 13 C74 14, 80 6, 86 4" fill="none" stroke="#C6933A" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Slide 2: SYP -->
+        <article data-vault-index="1" data-active="false" class="vault-slide vault-metallic-card shrink-0 w-[334px] rounded-card p-lg text-light-on-primary flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-7 h-7 rounded-pill overflow-hidden border border-light-on-primary/20 shrink-0 inline-flex items-center justify-center bg-light-on-primary/10" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full">
+                  <rect width="24" height="8" y="0" fill="#CE1126"></rect>
+                  <rect width="24" height="8" y="8" fill="#FFFFFF"></rect>
+                  <rect width="24" height="8" y="16" fill="#000000"></rect>
+                  <circle cx="8.5" cy="12" r="1.4" fill="#007A3D"></circle>
+                  <circle cx="15.5" cy="12" r="1.4" fill="#007A3D"></circle>
+                </svg>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold uppercase tracking-wider">Cash Fund</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">SYP Local Reserve</span>
+              </div>
+            </div>
+
+            <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm whitespace-nowrap">
+              Credit • +1.1%
+            </span>
+          </div>
+
+          <div class="flex items-end justify-between gap-sm">
+            <div class="flex flex-col gap-micro min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/70">Available Liquidity</span>
+              <p data-design-text-token="display-lg-mobile" class="odometer-value font-display text-display-lg-mobile tabular-nums text-light-on-primary tracking-tight">
+                £S 184,320,000
+              </p>
+            </div>
+
+            <svg viewBox="0 0 88 34" class="w-14 h-8 shrink-0" aria-label="7-day stable liquidity trend">
+              <path d="M2 22 C16 20, 28 24, 42 18 C56 12, 70 15, 86 9" fill="none" stroke="#C6933A" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Slide 3: TRY -->
+        <article data-vault-index="2" data-active="false" class="vault-slide vault-metallic-card shrink-0 w-[334px] rounded-card p-lg text-light-on-primary flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-7 h-7 rounded-pill overflow-hidden border border-light-on-primary/20 shrink-0 inline-flex items-center justify-center bg-light-on-primary/10" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full">
+                  <rect width="24" height="24" fill="#E30A17"></rect>
+                  <circle cx="10" cy="12" r="5" fill="#FFFFFF"></circle>
+                  <circle cx="11.5" cy="12" r="4" fill="#E30A17"></circle>
+                  <polygon points="15.5,12 17.5,11.2 16.8,13.2 18.2,14.5 16.1,14.2 15.5,16 14.9,14.2 12.8,14.5 14.2,13.2 13.5,11.2" fill="#FFFFFF" transform="translate(0 -1.5) scale(0.9)"></polygon>
+                </svg>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold uppercase tracking-wider">Cash Fund</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">TRY Istanbul Desk</span>
+              </div>
+            </div>
+
+            <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-rose-tint text-terracotta-rose font-label text-label-sm whitespace-nowrap">
+              Debit • -0.6%
+            </span>
+          </div>
+
+          <div class="flex items-end justify-between gap-sm">
+            <div class="flex flex-col gap-micro min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/70">Available Liquidity</span>
+              <p data-design-text-token="display-lg-mobile" class="odometer-value font-display text-display-lg-mobile tabular-nums text-light-on-primary tracking-tight">
+                ₺1,845,200.00
+              </p>
+            </div>
+
+            <svg viewBox="0 0 88 34" class="w-14 h-8 shrink-0" aria-label="7-day slight dip liquidity trend">
+              <path d="M2 12 C18 14, 30 10, 44 17 C58 24, 72 20, 86 25" fill="none" stroke="#C6933A" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Slide 4: EUR -->
+        <article data-vault-index="3" data-active="false" class="vault-slide vault-metallic-card shrink-0 w-[334px] rounded-card p-lg text-light-on-primary flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-7 h-7 rounded-pill overflow-hidden border border-light-on-primary/20 shrink-0 inline-flex items-center justify-center bg-light-on-primary/10" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full">
+                  <rect width="24" height="24" fill="#003399"></rect>
+                  <circle cx="12" cy="12" r="6" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="1.5 2.4"></circle>
+                </svg>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold uppercase tracking-wider">Cash Fund</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">EUR Settlement</span>
+              </div>
+            </div>
+
+            <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm whitespace-nowrap">
+              Credit • +1.8%
+            </span>
+          </div>
+
+          <div class="flex items-end justify-between gap-sm">
+            <div class="flex flex-col gap-micro min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/70">Available Liquidity</span>
+              <p data-design-text-token="display-lg-mobile" class="odometer-value font-display text-display-lg-mobile tabular-nums text-light-on-primary tracking-tight">
+                €310,490.80
+              </p>
+            </div>
+
+            <svg viewBox="0 0 88 34" class="w-14 h-8 shrink-0" aria-label="7-day upward liquidity trend">
+              <path d="M2 24 C16 22, 26 16, 42 15 C58 14, 70 9, 86 6" fill="none" stroke="#C6933A" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- Carousel Dots -->
+      <div class="flex items-center justify-center gap-xs px-page-margin" role="tablist" aria-label="Currency vault selector">
+        <button type="button" data-dot="0" aria-label="USD Vault" class="vault-dot w-5 h-1.5 rounded-pill bg-forest-obsidian dark:bg-dark-primary transition-all duration-spring"></button>
+        <button type="button" data-dot="1" aria-label="SYP Vault" class="vault-dot w-1.5 h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline transition-all duration-spring"></button>
+        <button type="button" data-dot="2" aria-label="TRY Vault" class="vault-dot w-1.5 h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline transition-all duration-spring"></button>
+        <button type="button" data-dot="3" aria-label="EUR Vault" class="vault-dot w-1.5 h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline transition-all duration-spring"></button>
+      </div>
+    </section>
+
+    <!-- Bento Quick Actions -->
+    <section aria-label="Quick Actions" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quick Actions</h2>
+        <button id="customize-btn" type="button" class="min-h-[48px] px-sm rounded-pill text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm inline-flex items-center gap-micro transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+          <span>Customize</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm items-stretch">
+        <!-- Tile 1: Send Remit -->
+        <button type="button" data-quick-action="Send Remit" data-action-desc="Dispatch cross-border remittance from Aleppo HQ" class="quick-action-tile min-h-[104px] p-md rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card flex flex-col items-start justify-between gap-sm text-left transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span class="w-10 h-10 rounded-input bg-mint-tint text-forest-obsidian inline-flex items-center justify-center">
+            <i data-lucide="send" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Send Remit</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Instant wire</span>
+          </div>
+        </button>
+
+        <!-- Tile 2: Pay Out -->
+        <button type="button" data-quick-action="Pay Out" data-action-desc="Release branch cash payout or agent settlement" class="quick-action-tile min-h-[104px] p-md rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card flex flex-col items-start justify-between gap-sm text-left transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span class="w-10 h-10 rounded-input bg-rose-tint text-terracotta-rose inline-flex items-center justify-center">
+            <i data-lucide="arrow-up-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Pay Out</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Cash &amp; agent</span>
+          </div>
+        </button>
+
+        <!-- Tile 3: FX Adjust -->
+        <button type="button" data-quick-action="FX Adjust" data-action-desc="Rebalance multi-currency vault spreads &amp; rates" class="quick-action-tile min-h-[104px] p-md rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card flex flex-col items-start justify-between gap-sm text-left transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span class="w-10 h-10 rounded-input bg-amber-tint text-forest-obsidian inline-flex items-center justify-center">
+            <i data-lucide="refresh-cw" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">FX Adjust</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Treasury swap</span>
+          </div>
+        </button>
+
+        <!-- Tile 4: Income P&L -->
+        <button type="button" data-quick-action="Income P&amp;L" data-action-desc="Inspect daily commission and spread profit ledger" class="quick-action-tile min-h-[104px] p-md rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card flex flex-col items-start justify-between gap-sm text-left transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span class="w-10 h-10 rounded-input bg-light-surface-input dark:bg-dark-surface-input text-forest-obsidian dark:text-dark-on-surface inline-flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Income P&amp;L</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Daily margin</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Recent Activity Feed -->
+    <section aria-label="Recent Transactions" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Transactions</h2>
+        <button id="see-all-btn" type="button" class="min-h-[48px] px-xs font-label text-label-sm text-forest-obsidian dark:text-dark-primary inline-flex items-center gap-micro transition-opacity hover:opacity-80">
+          <span>See All</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+        <!-- Row 1: Incoming -->
+        <div class="py-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-input bg-mint-tint text-forest-obsidian shrink-0 inline-flex items-center justify-center">
+              <i data-lucide="arrow-down-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">SWIFT Settlement</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Istanbul Desk → Aleppo HQ</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-forest-obsidian dark:text-dark-primary">+$24,500.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">10:42 AM</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Outgoing -->
+        <div class="py-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-input bg-rose-tint text-terracotta-rose shrink-0 inline-flex items-center justify-center">
+              <i data-lucide="arrow-up-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Branch Payout</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Aleppo HQ → MAS Center</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-terracotta-rose">-$8,200.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">09:15 AM</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Incoming -->
+        <div class="py-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-input bg-mint-tint text-forest-obsidian shrink-0 inline-flex items-center justify-center">
+              <i data-lucide="arrow-down-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">FX Desk Conversion</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">TRY Vault → USD Vault</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-forest-obsidian dark:text-dark-primary">+$12,480.50</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">Yesterday</span>
+          </div>
+        </div>
+
+        <!-- Row 4: Outgoing -->
+        <div class="pt-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-10 h-10 rounded-input bg-rose-tint text-terracotta-rose shrink-0 inline-flex items-center justify-center">
+              <i data-lucide="arrow-up-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Agent Settlement</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Aleppo HQ → Gaziantep Hub</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-terracotta-rose">-$3,150.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 20</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Upward Sheet Modal (Quick Actions & Branch Switcher) -->
+  <div id="action-sheet-backdrop" hidden class="fixed inset-0 z-50 bg-forest-obsidian/40 backdrop-blur-sm flex items-end justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-enter w-full max-w-[370px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-lg flex flex-col gap-md shadow-2xl">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold uppercase tracking-wider">Executive Action</span>
+          <h3 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Send Remit</h3>
+        </div>
+        <button id="close-sheet-btn" type="button" aria-label="Close action sheet" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p id="sheet-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        Dispatch cross-border remittance from Aleppo HQ.
+      </p>
+
+      <div id="branch-options" hidden class="flex flex-col gap-xs">
+        <button type="button" data-branch-opt="Aleppo HQ • USD" class="branch-opt min-h-[48px] px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input text-left font-label text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-between">
+          <span>Aleppo HQ • USD</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">Active</span>
+        </button>
+        <button type="button" data-branch-opt="Istanbul Desk • TRY" class="branch-opt min-h-[48px] px-md rounded-input bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-left font-label text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-between">
+          <span>Istanbul Desk • TRY</span>
+        </button>
+        <button type="button" data-branch-opt="Damascus Hub • SYP" class="branch-opt min-h-[48px] px-md rounded-input bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-left font-label text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-between">
+          <span>Damascus Hub • SYP</span>
+        </button>
+      </div>
+
+      <button id="sheet-confirm-btn" type="button" class="min-h-[48px] w-full rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg transition-transform duration-tap-press active:scale-[0.97]">
+        Proceed
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Frosted-Glass Bottom Bar (Home active) -->
+  <nav aria-label="Primary navigation" class="frosted-dock fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40 px-sm py-xs rounded-pill bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border border-light-outline dark:border-dark-outline">
+    <div class="grid grid-cols-5 items-end">
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="layout-grid" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="landmark" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Centers</span>
+      </button>
+
+      <button type="button" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-end gap-micro text-light-primary dark:text-dark-primary transition-transform duration-tap-press active:scale-[0.97]">
+        <span class="w-12 h-12 -mt-6 rounded-pill bg-forest-obsidian text-champagne-gold border-4 border-light-surface dark:border-dark-surface ring-2 ring-champagne-gold/40 flex items-center justify-center shadow-md">
+          <i data-lucide="home" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="wallet" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Wallets</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="arrow-left-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exchange</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const carousel = document.getElementById('vault-carousel');
+      const slides = Array.from(document.querySelectorAll('.vault-slide'));
+      const dots = Array.from(document.querySelectorAll('.vault-dot'));
+
+      function setActiveSlide(index) {
+        slides.forEach((slide, idx) => {
+          const isActive = idx === index;
+          if (slide.dataset.active !== String(isActive)) {
+            slide.dataset.active = String(isActive);
+            if (isActive) {
+              const odometer = slide.querySelector('.odometer-value');
+              if (odometer) {
+                odometer.classList.remove('odometer-animate');
+                void odometer.offsetWidth;
+                odometer.classList.add('odometer-animate');
+              }
+            }
+          }
+        });
+        dots.forEach((dot, idx) => {
+          if (idx === index) {
+            dot.classList.remove('w-1.5', 'bg-light-outline', 'dark:bg-dark-outline');
+            dot.classList.add('w-5', 'bg-forest-obsidian', 'dark:bg-dark-primary');
+          } else {
+            dot.classList.remove('w-5', 'bg-forest-obsidian', 'dark:bg-dark-primary');
+            dot.classList.add('w-1.5', 'bg-light-outline', 'dark:bg-dark-outline');
+          }
+        });
+      }
+
+      carousel.addEventListener('scroll', () => {
+        const center = carousel.scrollLeft + carousel.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const dist = Math.abs(center - slideCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+        });
+        setActiveSlide(closestIdx);
+      }, { passive: true });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          const target = slides[idx];
+          if (target) {
+            carousel.scrollTo({
+              left: target.offsetLeft - (carousel.clientWidth - target.offsetWidth) / 2,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Upward Sheet Logic
+      const backdrop = document.getElementById('action-sheet-backdrop');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetDesc = document.getElementById('sheet-desc');
+      const branchOptions = document.getElementById('branch-options');
+      const sheetConfirmBtn = document.getElementById('sheet-confirm-btn');
+      const closeSheetBtn = document.getElementById('close-sheet-btn');
+
+      function openSheet(title, desc, showBranches = false) {
+        sheetTitle.textContent = title;
+        sheetDesc.textContent = desc;
+        branchOptions.hidden = !showBranches;
+        sheetConfirmBtn.hidden = showBranches;
+        backdrop.hidden = false;
+      }
+
+      function closeSheet() {
+        backdrop.hidden = true;
+      }
+
+      document.querySelectorAll('.quick-action-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          openSheet(tile.dataset.quickAction, tile.dataset.actionDesc, false);
+        });
+      });
+
+      document.getElementById('branch-pill-btn').addEventListener('click', () => {
+        openSheet('Branch & Valuation', 'Select the active treasury branch and reporting currency.', true);
+      });
+
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        openSheet('Pending Approvals (2)', '2 outgoing remittance batches await executive sign-off.', false);
+      });
+
+      document.getElementById('menu-btn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      document.querySelectorAll('.branch-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          document.getElementById('active-branch-label').textContent = opt.dataset.branchOpt;
+          closeSheet();
+        });
+      });
+
+      closeSheetBtn.addEventListener('click', closeSheet);
+      sheetConfirmBtn.addEventListener('click', closeSheet);
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSheet();
+      });
+    });
+  </script>
+
+
+</body></html>

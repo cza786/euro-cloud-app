@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>User Profile (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .floating-field {
+      position: relative;
+    }
+
+    .floating-input:focus ~ .floating-label,
+    .floating-input:not(:placeholder-shown) ~ .floating-label {
+      transform: translateY(-11px) scale(0.84);
+      color: #0F2922;
+    }
+
+    .dark .floating-input:focus ~ .floating-label,
+    .dark .floating-input:not(:placeholder-shown) ~ .floating-label {
+      color: #10B981;
+    }
+
+    .floating-label {
+      position: absolute;
+      left: 16px;
+      top: 18px;
+      transform-origin: left top;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[108px] flex flex-col gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button id="back-btn" type="button" aria-label="Back to navigation" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Profile</h1>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Centered Avatar Card -->
+    <section aria-label="Executive identity" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-lg flex flex-col items-center text-center gap-sm">
+      <div class="relative inline-flex">
+        <div class="w-20 h-20 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center font-headline text-headline-lg tracking-tight ring-4 ring-champagne-gold/25">
+          TM
+        </div>
+        <button id="avatar-upload-btn" type="button" aria-label="Change profile photo" class="absolute -bottom-1 -right-1 w-9 h-9 rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shadow-sm transition-transform duration-tap-press active:scale-[0.95]">
+          <i data-lucide="camera" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Tariq Al-Mansour</h2>
+        <div class="flex flex-wrap items-center justify-center gap-xs">
+          <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-forest-obsidian text-champagne-gold font-label text-label-sm">
+            Branch Manager
+          </span>
+          <span data-design-text-token="body-sm" class="px-sm py-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-body text-body-sm tabular-nums">
+            Joined since Mar 2021
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating-Label Form Card -->
+    <form id="profile-form" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-md">
+      <!-- Full Name -->
+      <div class="floating-field">
+        <input id="full-name" type="text" value="Tariq Al-Mansour" placeholder=" " required class="floating-input w-full min-h-[56px] pt-lg pb-xs px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        <label for="full-name" data-design-text-token="label-sm" class="floating-label font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Full Name
+        </label>
+      </div>
+
+      <!-- Gender -->
+      <div class="floating-field">
+        <select id="gender" aria-label="Gender" class="floating-input w-full min-h-[56px] pt-lg pb-xs px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+          <option value="male" selected>Male</option>
+          <option value="female">Female</option>
+          <option value="other">Prefer not to say</option>
+        </select>
+        <label for="gender" data-design-text-token="label-sm" class="floating-label font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Gender
+        </label>
+      </div>
+
+      <!-- Email -->
+      <div class="floating-field">
+        <input id="email" type="email" value="t.almansour@eurocloud.app" placeholder=" " required class="floating-input w-full min-h-[56px] pt-lg pb-xs px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        <label for="email" data-design-text-token="label-sm" class="floating-label font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Email
+        </label>
+      </div>
+
+      <!-- Phone No -->
+      <div class="floating-field">
+        <input id="phone" type="tel" value="+90 538 412 8890" placeholder=" " required class="floating-input w-full min-h-[56px] pt-lg pb-xs px-md rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+        <label for="phone" data-design-text-token="label-sm" class="floating-label font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Phone No
+        </label>
+      </div>
+    </form>
+
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="profile-toast" role="status" aria-live="polite" hidden class="fixed bottom-[96px] left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-gold shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+    <span>Profile updated</span>
+  </div>
+
+  <!-- Sticky Forest Obsidian Update Profile Footer -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))]">
+      <button id="update-profile-btn" type="submit" form="profile-form" class="w-full min-h-[48px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs shadow-md transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="check" class="w-4 h-4 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+        <span>Update Profile</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const toastEl = document.getElementById('profile-toast');
+      let toastTimer = null;
+
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 2200);
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Centers Directory (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-dock {
+      box-shadow: 0 14px 36px rgba(15, 41, 34, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .emerald-live-dot {
+      animation: pulse-soft 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes stagger-fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .branch-card-enter {
+      animation: stagger-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .emerald-live-dot, .branch-card-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Centers Directory</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">4 regional desks • Syria &amp; Turkey</span>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+        <input id="branch-search" type="search" placeholder="Search branch, city, or phone" aria-label="Search branch, city, or phone" class="w-full min-h-[48px] pl-2xl pr-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted border border-light-outline dark:border-dark-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-champagne-gold">
+      </div>
+
+      <!-- Horizontal Filter Chips -->
+      <div class="flex items-center gap-xs overflow-x-auto no-scrollbar py-micro" role="group" aria-label="Branch filters">
+        <button type="button" data-filter="all" class="filter-chip min-h-[48px] px-md rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0 transition-transform duration-tap-press active:scale-[0.97]">All Branches</button>
+
+        <button type="button" data-filter="online" class="filter-chip min-h-[48px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-sm whitespace-nowrap shrink-0 inline-flex items-center gap-xs transition-transform duration-tap-press active:scale-[0.97]">
+          <span class="emerald-live-dot w-2 h-2 rounded-pill bg-mint-emerald" aria-hidden="true"></span>
+          <span>Online Now</span>
+        </button>
+
+        <button type="button" data-filter="syria" class="filter-chip min-h-[48px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-sm whitespace-nowrap shrink-0 transition-transform duration-tap-press active:scale-[0.97]">Syria</button>
+
+        <button type="button" data-filter="turkey" class="filter-chip min-h-[48px] px-md rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-sm whitespace-nowrap shrink-0 transition-transform duration-tap-press active:scale-[0.97]">Turkey</button>
+      </div>
+    </header>
+
+    <!-- Branch Cards List -->
+    <main id="branches-list" class="flex flex-col gap-sm">
+      <!-- Populated by script -->
+    </main>
+
+    <!-- Empty Filter State -->
+    <div id="empty-branches" hidden class="py-xl flex flex-col items-center justify-center gap-xs text-center">
+      <i data-lucide="map-pin-off" class="w-6 h-6 text-light-on-surface-muted dark:text-dark-on-surface-muted" stroke-width="1.5" aria-hidden="true"></i>
+      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No branches found</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Try clearing your search or selecting All Branches.</p>
+    </div>
+
+  </div>
+
+  <!-- Action Feedback Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden class="fixed bottom-[104px] left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-gold" stroke-width="1.5" aria-hidden="true"></i>
+    <span id="action-toast-text">Opening maps</span>
+  </div>
+
+  <!-- Floating Frosted-Glass Bottom Bar (Centers active) -->
+  <nav aria-label="Primary navigation" class="frosted-dock fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40 px-sm py-xs rounded-pill bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border border-light-outline dark:border-dark-outline">
+    <div class="grid grid-cols-5 items-end">
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="layout-grid" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+      </button>
+
+      <button type="button" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-primary dark:text-dark-primary transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="landmark" class="w-5 h-5 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Centers</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-end gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <span class="w-12 h-12 -mt-6 rounded-pill bg-forest-obsidian text-light-on-primary border-4 border-light-surface dark:border-dark-surface flex items-center justify-center shadow-md">
+          <i data-lucide="home" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="wallet" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Wallets</span>
+      </button>
+
+      <button type="button" class="min-h-[48px] flex flex-col items-center justify-center gap-micro text-light-on-surface-muted dark:text-dark-on-surface-muted transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="arrow-left-right" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exchange</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const branches = [
+        {
+          id: 'mas-idlib',
+          name: 'MAS CENTER',
+          arabicName: 'الشام ادلب',
+          country: 'syria',
+          location: 'Idlib • Al-Thawra St.',
+          phone: '+90 538 412 8890',
+          online: true
+        },
+        {
+          id: 'alnoor-damascus',
+          name: 'AL-NOOR EXCHANGE',
+          arabicName: 'دمشق - الحريقة',
+          country: 'syria',
+          location: 'Damascus • Al-Hariqa Souq',
+          phone: '+963 11 224 9104',
+          online: true
+        },
+        {
+          id: 'bosphorus-istanbul',
+          name: 'BOSPHORUS DESK',
+          arabicName: 'إسطنبول - الفاتح',
+          country: 'turkey',
+          location: 'Istanbul • Fatih District',
+          phone: '+90 212 534 7721',
+          online: true
+        },
+        {
+          id: 'gaziantep-hub',
+          name: 'GAZIANTEP HUB',
+          arabicName: 'غازي عنتاب - المركز',
+          country: 'turkey',
+          location: 'Gaziantep • Şahinbey',
+          phone: '+90 342 218 4409',
+          online: false
+        }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      const listEl = document.getElementById('branches-list');
+      const emptyEl = document.getElementById('empty-branches');
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 2000);
+      }
+
+      function renderBranches() {
+        const filtered = branches.filter((b) => {
+          if (activeFilter === 'online' && !b.online) return false;
+          if (activeFilter === 'syria' && b.country !== 'syria') return false;
+          if (activeFilter === 'turkey' && b.country !== 'turkey') return false;
+          if (searchQuery) {
+            const hay = `${b.name} ${b.arabicName} ${b.location} ${b.phone}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        listEl.innerHTML = filtered.map((b, idx) => {
+          const accentBar = b.online ? 'bg-mint-emerald' : 'bg-light-outline dark:bg-dark-outline';
+          const statusBadge = b.online
+            ? `<span class="inline-flex items-center gap-micro px-xs py-[2px] rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm">
+                 <span class="emerald-live-dot w-2 h-2 rounded-pill bg-mint-emerald" aria-hidden="true"></span>
+                 <span>Online</span>
+               </span>`
+            : `<span class="inline-flex items-center gap-micro px-xs py-[2px] rounded-pill bg-amber-tint text-forest-obsidian font-label text-label-sm">
+                 <span class="w-2 h-2 rounded-pill bg-warm-amber" aria-hidden="true"></span>
+                 <span>After Hours</span>
+               </span>`;
+
+          return `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              style="animation-delay: ${idx * 40}ms"
+              class="branch-card-enter alabaster-card rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-md flex items-stretch gap-sm"
+            >
+              <!-- Left-side Status Accent Bar -->
+              <div class="w-1 rounded-pill ${accentBar} shrink-0" aria-hidden="true"></div>
+
+              <div class="flex-1 flex flex-col gap-sm min-w-0">
+                <div class="flex items-start justify-between gap-xs">
+                  <div class="flex flex-col min-w-0">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">${b.name}</h2>
+                    <span dir="rtl" data-design-text-token="arabic-md" class="font-arabic text-arabic-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${b.arabicName}</span>
+                  </div>
+                  <div class="shrink-0">${statusBadge}</div>
+                </div>
+
+                <div class="flex flex-col gap-micro">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${b.location}</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">${b.phone}</span>
+                </div>
+
+                <footer class="flex items-center justify-end gap-xs pt-micro">
+                  <button
+                    type="button"
+                    data-call-branch="${b.name}"
+                    aria-label="Call ${b.name}"
+                    class="call-btn w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-nav-branch="${b.name}"
+                    class="nav-btn min-h-[48px] px-md rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center gap-xs transition-transform duration-tap-press active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"
+                  >
+                    <svg class="w-4 h-4 text-champagne-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span data-design-text-token="label-lg">Navigate</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.call-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showToast(`Calling ${btn.getAttribute('data-call-branch')}...`);
+          });
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showToast(`Opening route to ${btn.getAttribute('data-nav-branch')}`);
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            const active = c.getAttribute('data-filter') === activeFilter;
+            c.classList.toggle('bg-forest-obsidian', active);
+            c.classList.toggle('text-light-on-primary', active);
+            c.classList.toggle('bg-light-surface-card', !active);
+            c.classList.toggle('dark:bg-dark-surface-card', !active);
+            c.classList.toggle('text-light-on-surface', !active);
+            c.classList.toggle('dark:text-dark-on-surface', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-light-outline', !active);
+            c.classList.toggle('dark:border-dark-outline', !active);
+          });
+          renderBranches();
+        });
+      });
+
+      document.getElementById('branch-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderBranches();
+      });
+
+      renderBranches();
+    });
+  </script>
+
+
+</body></html>

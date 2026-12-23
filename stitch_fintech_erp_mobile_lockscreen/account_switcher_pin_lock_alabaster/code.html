@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Account Switcher &amp; PIN Lock — Alabaster &amp; Forest Obsidian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    @keyframes pin-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-pin-shake {
+      animation: pin-shake 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pin-dot-cobalt {
+      background-color: #2563EB;
+      border-color: #2563EB;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+      transform: scale(1.12);
+    }
+
+    .pin-dot-error {
+      background-color: #DC2626;
+      border-color: #DC2626;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.5);
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 41, 34, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pin-shake {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-forest-obsidian/15">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(20px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top: Centered Company Emblem & Pill Account Selector -->
+    <header class="flex flex-col items-center gap-md pt-xs">
+      <div class="w-full flex items-center justify-between">
+        <div class="w-12 h-12" aria-hidden="true"></div>
+
+        <!-- Centered Company Emblem -->
+        <div class="flex items-center gap-xs">
+          <div class="w-10 h-10 rounded-input bg-forest-obsidian text-champagne-gold flex items-center justify-center shadow-[0_8px_20px_rgba(15,41,34,0.14)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="#C6933A"></rect>
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.3"></rect>
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.3"></rect>
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="#10B981"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface leading-none">EuroCloud</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted leading-tight">ERP Treasury</span>
+          </div>
+        </div>
+
+        <!-- Theme Polarity Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center shadow-[0_4px_14px_rgba(15,41,34,0.04)] transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Sleek Pill-Shaped Account Selector Card -->
+      <button id="account-selector-btn" type="button" aria-haspopup="dialog" aria-controls="accounts-sheet" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[64px] px-sm py-xs rounded-pill bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface-card dark:text-dark-on-surface-card border border-light-outline dark:border-dark-outline shadow-[0_8px_28px_rgba(15,41,34,0.05)] flex items-center justify-between gap-sm hover:border-forest-obsidian/30 dark:hover:border-dark-primary/40 transition-all duration-tap-press ease-tap-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold text-left">
+        <div class="flex items-center gap-sm min-w-0">
+          <div id="active-avatar" class="w-11 h-11 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center shrink-0 font-label text-label-lg">
+            DR
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-xs min-w-0">
+              <span id="active-company-name" dir="rtl" data-design-text-token="arabic-md" class="font-arabic text-arabic-md text-light-on-surface dark:text-dark-on-surface truncate">دلو شركة روهين</span>
+              <span class="w-2 h-2 rounded-pill bg-mint-emerald shrink-0" aria-hidden="true"></span>
+            </div>
+            <span id="active-company-email" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">testd@freetrial.eurocloud.app</span>
+          </div>
+        </div>
+        <div class="w-9 h-9 rounded-pill bg-light-surface-input dark:bg-dark-surface-input flex items-center justify-center shrink-0">
+          <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+        </div>
+      </button>
+    </header>
+
+    <!-- Center: PIN Entry Title & Animated Dot Indicators -->
+    <main class="flex flex-col items-center justify-center gap-lg py-sm">
+      <div class="flex flex-col items-center gap-xs text-center">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          Enter PIN Code
+        </h1>
+        <p id="pin-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Unlock your active treasury workspace
+        </p>
+      </div>
+
+      <!-- 4-to-6 Animated Circular Dot Indicators (Cobalt Glow / Error Shake) -->
+      <div id="pin-dots-row" class="flex items-center justify-center gap-md py-xs" role="status" aria-live="polite" aria-label="PIN entry progress: 0 of 4 digits entered">
+        <span class="pin-dot w-4 h-4 rounded-pill border-2 border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card transition-all duration-tap-press ease-tap-press"></span>
+        <span class="pin-dot w-4 h-4 rounded-pill border-2 border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card transition-all duration-tap-press ease-tap-press"></span>
+        <span class="pin-dot w-4 h-4 rounded-pill border-2 border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card transition-all duration-tap-press ease-tap-press"></span>
+        <span class="pin-dot w-4 h-4 rounded-pill border-2 border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card transition-all duration-tap-press ease-tap-press"></span>
+      </div>
+
+      <!-- Status Pill (Error / Biometric / Unlocked feedback) -->
+      <div class="min-h-[28px] flex items-center justify-center">
+        <span id="pin-feedback" hidden data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill"></span>
+      </div>
+    </main>
+
+    <!-- Bottom: Minimalist 3x4 Numeric Keypad -->
+    <section aria-label="PIN Numeric Keypad" class="flex flex-col gap-md pb-xs">
+      <div class="grid grid-cols-3 gap-sm">
+        <button type="button" data-pin-digit="1" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">1</span>
+        </button>
+        <button type="button" data-pin-digit="2" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">2</span>
+        </button>
+        <button type="button" data-pin-digit="3" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">3</span>
+        </button>
+
+        <button type="button" data-pin-digit="4" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">4</span>
+        </button>
+        <button type="button" data-pin-digit="5" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">5</span>
+        </button>
+        <button type="button" data-pin-digit="6" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">6</span>
+        </button>
+
+        <button type="button" data-pin-digit="7" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">7</span>
+        </button>
+        <button type="button" data-pin-digit="8" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">8</span>
+        </button>
+        <button type="button" data-pin-digit="9" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">9</span>
+        </button>
+
+        <!-- Bottom-left: Biometric (FaceID / Fingerprint) -->
+        <button id="biometric-btn" type="button" aria-label="Unlock with Biometrics" class="min-h-[64px] rounded-card bg-light-surface-input/70 dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-forest-obsidian dark:text-dark-primary flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="scan-face" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+
+        <!-- Bottom-center: 0 -->
+        <button type="button" data-pin-digit="0" class="pin-key min-h-[64px] rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-[0_4px_14px_rgba(15,41,34,0.04)] font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg">0</span>
+        </button>
+
+        <!-- Bottom-right: Backspace -->
+        <button id="backspace-btn" type="button" aria-label="Backspace" class="min-h-[64px] rounded-card bg-light-surface-input/70 dark:bg-dark-surface-input border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center justify-center transition-transform duration-tap-press ease-tap-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <i data-lucide="delete" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Subtle PIN Length & Demo Helper -->
+      <div class="flex items-center justify-between px-xs">
+        <button id="pin-length-toggle" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted min-h-[48px] px-xs inline-flex items-center gap-xs hover:text-forest-obsidian dark:hover:text-dark-on-surface transition-colors">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span id="pin-length-label">4-Digit PIN (Demo: 1234)</span>
+        </button>
+        <button id="forgot-pin-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-forest-obsidian dark:text-dark-primary min-h-[48px] px-xs inline-flex items-center">
+          Forgot PIN?
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Accounts Bottom Sheet -->
+  <dialog id="accounts-sheet" aria-labelledby="accounts-sheet-title" class="m-0 mt-auto w-full max-w-[390px] mx-auto rounded-t-card bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border-t border-light-outline dark:border-dark-outline p-0 shadow-[0_-12px_40px_rgba(15,41,34,0.16)]">
+    <div class="px-page-margin pt-sm pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col gap-md">
+      <!-- Drag Pill -->
+      <div class="w-10 h-1 rounded-pill bg-light-outline dark:bg-dark-outline mx-auto" aria-hidden="true"></div>
+
+      <!-- Sheet Header -->
+      <div class="flex items-center justify-between gap-sm">
+        <div>
+          <h2 id="accounts-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md">Saved Accounts</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Switch branch or company workspace</p>
+        </div>
+        <button id="close-sheet-btn" type="button" aria-label="Close accounts sheet" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center transition-transform duration-tap-press active:scale-95">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Saved Accounts List -->
+      <div id="accounts-list" class="flex flex-col gap-xs">
+        <button type="button" data-account-id="rohin-main" data-initials="DR" data-name="دلو شركة روهين" data-email="testd@freetrial.eurocloud.app" data-rtl="true" class="account-option w-full min-h-[64px] p-sm rounded-input bg-mint-tint/60 dark:bg-dark-surface-input border border-forest-obsidian/20 dark:border-dark-primary/40 flex items-center justify-between gap-sm text-left transition-transform duration-tap-press active:scale-[0.99]">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center shrink-0 font-label text-label-lg">DR</div>
+            <div class="flex flex-col min-w-0">
+              <span dir="rtl" data-design-text-token="arabic-md" class="font-arabic text-arabic-md text-light-on-surface dark:text-dark-on-surface truncate">دلو شركة روهين</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">testd@freetrial.eurocloud.app</span>
+            </div>
+          </div>
+          <span class="account-check w-6 h-6 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" data-account-id="rohin-ist" data-initials="RI" data-name="Rohin Treasury — Istanbul" data-email="istanbul@rohin.eurocloud.app" data-rtl="false" class="account-option w-full min-h-[64px] p-sm rounded-input bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-sm text-left transition-transform duration-tap-press active:scale-[0.99]">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 font-label text-label-lg">RI</div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Rohin Treasury — Istanbul</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">istanbul@rohin.eurocloud.app</span>
+            </div>
+          </div>
+          <span class="account-check hidden w-6 h-6 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" data-account-id="alnoor-dam" data-initials="AN" data-name="شركة النور للصرافة — دمشق" data-email="damascus@alnoor.eurocloud.app" data-rtl="true" class="account-option w-full min-h-[64px] p-sm rounded-input bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-sm text-left transition-transform duration-tap-press active:scale-[0.99]">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 font-label text-label-lg">AN</div>
+            <div class="flex flex-col min-w-0">
+              <span dir="rtl" data-design-text-token="arabic-md" class="font-arabic text-arabic-md text-light-on-surface dark:text-dark-on-surface truncate">شركة النور للصرافة — دمشق</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">damascus@alnoor.eurocloud.app</span>
+            </div>
+          </div>
+          <span class="account-check hidden w-6 h-6 rounded-pill bg-forest-obsidian text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </span>
+        </button>
+      </div>
+
+      <!-- + Add Account CTA -->
+      <button id="add-account-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] px-lg py-sm rounded-pill bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs transition-transform duration-tap-press ease-tap-press active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+        <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg">Add Account</span>
+      </button>
+    </div>
+  </dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Theme toggle
+      const htmlEl = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+      });
+
+      // PIN state
+      let pinLength = 4;
+      let currentPin = '';
+      const validPins = { 4: '1234', 6: '123456' };
+
+      const dotsRow = document.getElementById('pin-dots-row');
+      const feedbackEl = document.getElementById('pin-feedback');
+      const lengthToggle = document.getElementById('pin-length-toggle');
+      const lengthLabel = document.getElementById('pin-length-label');
+
+      function renderDots(state = 'normal') {
+        dotsRow.innerHTML = '';
+        for (let i = 0; i < pinLength; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'pin-dot w-4 h-4 rounded-pill border-2 border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card transition-all duration-tap-press ease-tap-press';
+          if (state === 'error') {
+            dot.classList.add('pin-dot-error');
+          } else if (i < currentPin.length) {
+            dot.classList.add('pin-dot-cobalt');
+          }
+          dotsRow.appendChild(dot);
+        }
+        dotsRow.setAttribute('aria-label', `PIN entry progress: ${currentPin.length} of ${pinLength} digits entered`);
+      }
+
+      function showFeedback(text, tone) {
+        feedbackEl.textContent = text;
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'font-label text-label-sm px-sm py-micro rounded-pill ';
+        if (tone === 'error') {
+          feedbackEl.className += 'bg-rose-tint text-forest-obsidian border border-terracotta-rose/35';
+        } else {
+          feedbackEl.className += 'bg-mint-tint text-forest-obsidian';
+        }
+      }
+
+      function clearFeedback() {
+        feedbackEl.hidden = true;
+      }
+
+      function verifyPin() {
+        if (currentPin === validPins[pinLength]) {
+          showFeedback('PIN Verified • Unlocking workspace', 'success');
+          setTimeout(() => {
+            currentPin = '';
+            renderDots();
+          }, 900);
+        } else {
+          renderDots('error');
+          dotsRow.classList.remove('animate-pin-shake');
+          void dotsRow.offsetWidth;
+          dotsRow.classList.add('animate-pin-shake');
+          showFeedback('Incorrect PIN • Try again', 'error');
+          setTimeout(() => {
+            currentPin = '';
+            renderDots();
+          }, 420);
+        }
+      }
+
+      document.querySelectorAll('[data-pin-digit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (currentPin.length >= pinLength) return;
+          clearFeedback();
+          currentPin += btn.dataset.pinDigit;
+          renderDots();
+          if (currentPin.length === pinLength) {
+            setTimeout(verifyPin, 140);
+          }
+        });
+      });
+
+      document.getElementById('backspace-btn').addEventListener('click', () => {
+        if (currentPin.length === 0) return;
+        clearFeedback();
+        currentPin = currentPin.slice(0, -1);
+        renderDots();
+      });
+
+      document.getElementById('biometric-btn').addEventListener('click', () => {
+        currentPin = validPins[pinLength];
+        renderDots();
+        showFeedback('Face ID Verified • Unlocking workspace', 'success');
+        setTimeout(() => {
+          currentPin = '';
+          renderDots();
+        }, 950);
+      });
+
+      lengthToggle.addEventListener('click', () => {
+        pinLength = pinLength === 4 ? 6 : 4;
+        currentPin = '';
+        clearFeedback();
+        lengthLabel.textContent = pinLength === 4 ? '4-Digit PIN (Demo: 1234)' : '6-Digit PIN (Demo: 123456)';
+        renderDots();
+      });
+
+      document.getElementById('forgot-pin-btn').addEventListener('click', () => {
+        showFeedback('PIN reset link sent to active email', 'success');
+      });
+
+      // Accounts Bottom Sheet
+      const sheet = document.getElementById('accounts-sheet');
+      const selectorBtn = document.getElementById('account-selector-btn');
+      const closeSheetBtn = document.getElementById('close-sheet-btn');
+      const activeAvatar = document.getElementById('active-avatar');
+      const activeName = document.getElementById('active-company-name');
+      const activeEmail = document.getElementById('active-company-email');
+
+      selectorBtn.addEventListener('click', () => {
+        sheet.showModal();
+      });
+
+      closeSheetBtn.addEventListener('click', () => {
+        sheet.close();
+      });
+
+      sheet.addEventListener('click', (e) => {
+        if (e.target === sheet) sheet.close();
+      });
+
+      document.querySelectorAll('.account-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.account-option').forEach((el) => {
+            el.classList.remove('bg-mint-tint/60', 'dark:bg-dark-surface-input', 'border-forest-obsidian/20', 'dark:border-dark-primary/40');
+            el.classList.add('bg-light-surface', 'dark:bg-dark-surface', 'border-light-outline', 'dark:border-dark-outline');
+            el.querySelector('.account-check').classList.add('hidden');
+          });
+          opt.classList.remove('bg-light-surface', 'dark:bg-dark-surface', 'border-light-outline', 'dark:border-dark-outline');
+          opt.classList.add('bg-mint-tint/60', 'dark:bg-dark-surface-input', 'border-forest-obsidian/20', 'dark:border-dark-primary/40');
+          opt.querySelector('.account-check').classList.remove('hidden');
+
+          activeAvatar.textContent = opt.dataset.initials;
+          activeName.textContent = opt.dataset.name;
+          activeEmail.textContent = opt.dataset.email;
+          if (opt.dataset.rtl === 'true') {
+            activeName.setAttribute('dir', 'rtl');
+            activeName.classList.add('font-arabic', 'text-arabic-md');
+            activeName.classList.remove('font-title', 'text-title-md');
+            activeName.dataset.designTextToken = 'arabic-md';
+          } else {
+            activeName.removeAttribute('dir');
+            activeName.classList.remove('font-arabic', 'text-arabic-md');
+            activeName.classList.add('font-title', 'text-title-md');
+            activeName.dataset.designTextToken = 'title-md';
+          }
+          currentPin = '';
+          clearFeedback();
+          renderDots();
+          sheet.close();
+        });
+      });
+
+      document.getElementById('add-account-btn').addEventListener('click', () => {
+        sheet.close();
+        showFeedback('Add Account flow ready', 'success');
+      });
+    });
+  </script>
+
+
+</body></html>

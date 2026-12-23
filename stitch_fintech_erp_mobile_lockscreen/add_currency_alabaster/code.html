@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Add Currency (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .alabaster-card { box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05); }
+    .frosted-bar { box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button type="button" aria-label="Back to Currency Manager" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Add Currency</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Global Catalog &amp; Asset Type</span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline inline-flex items-center justify-center shrink-0">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Saved Banner -->
+    <div id="saved-banner" role="status" hidden class="rounded-card bg-mint-tint border border-mint-emerald/30 text-forest-obsidian px-md py-sm flex items-center gap-xs">
+      <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+      <span id="saved-text" data-design-text-token="label-lg" class="font-label text-label-lg">Pakistan Rupee (PKR) saved</span>
+    </div>
+
+    <!-- Searchable Global Currency Selector -->
+    <section aria-label="Global currency selector" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Global Currency</span>
+
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted absolute left-sm pointer-events-none" stroke-width="1.75" aria-hidden="true"></i>
+        <input id="global-curr-search" type="search" placeholder="Search country or currency..." aria-label="Search global currencies" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 pl-10 pr-md font-body text-body-md">
+      </div>
+
+      <div id="global-curr-list" class="flex flex-col gap-xs max-h-[210px] overflow-y-auto"></div>
+    </section>
+
+    <!-- Editable Display Name & Asset Type Pills -->
+    <section aria-label="Currency configuration" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+      <label class="flex flex-col gap-micro">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Display Name</span>
+        <input id="display-name-input" type="text" value="Pakistan Rupee" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian focus:ring-0 px-sm font-body text-body-md">
+      </label>
+
+      <div class="flex flex-col gap-micro">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Asset Type</span>
+        <div class="grid grid-cols-3 gap-xs">
+          <button type="button" data-type="Cash" class="asset-pill min-h-[44px] px-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm">Cash</button>
+          <button type="button" data-type="Crypto currency" class="asset-pill min-h-[44px] px-xs rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Crypto</button>
+          <button type="button" data-type="Metal" class="asset-pill min-h-[44px] px-xs rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Metal</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Sticky Footer: Full-Width Forest Obsidian Save Button -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin pb-[max(14px,env(safe-area-inset-bottom))] pt-sm bg-light-surface-card/95 dark:bg-dark-surface-card/95 backdrop-blur-md border-t border-light-outline dark:border-dark-outline frosted-bar pointer-events-auto">
+      <button id="save-curr-btn" type="button" class="w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs transition-transform duration-tap-press active:scale-[0.98]">
+        <i data-lucide="check" class="w-4 h-4 text-champagne-gold" stroke-width="2" aria-hidden="true"></i>
+        <span>Save Currency</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const searchEl = document.getElementById('global-curr-search');
+      const listEl = document.getElementById('global-curr-list');
+      const displayInput = document.getElementById('display-name-input');
+      const assetPills = Array.from(document.querySelectorAll('.asset-pill'));
+      const saveBtn = document.getElementById('save-curr-btn');
+      const savedBanner = document.getElementById('saved-banner');
+      const savedText = document.getElementById('saved-text');
+
+      const CATALOG = [
+        { flag: '🇵🇰', label: 'PAKISTAN-Pakistan Rupee', name: 'Pakistan Rupee', code: 'PKR', type: 'Cash' },
+        { flag: '🇦🇪', label: 'UAE-UAE Dirham', name: 'UAE Dirham', code: 'AED', type: 'Cash' },
+        { flag: '🇸🇦', label: 'SAUDI ARABIA-Saudi Riyal', name: 'Saudi Riyal', code: 'SAR', type: 'Cash' },
+        { flag: '🇬🇧', label: 'UK-British Pound', name: 'British Pound', code: 'GBP', type: 'Cash' },
+        { flag: '₮', label: 'CRYPTO-Tether USDt', name: 'Tether USDt', code: 'USDT', type: 'Crypto currency' },
+        { flag: '🥇', label: 'METAL-Gold 24K Bullion', name: 'Gold 24K Bullion', code: 'XAU', type: 'Metal' }
+      ];
+
+      let selectedCode = 'PKR';
+
+      themeToggle.addEventListener('click', () => htmlEl.classList.toggle('dark'));
+
+      function selectAssetType(type) {
+        assetPills.forEach((p) => {
+          const active = p.dataset.type === type;
+          p.className = active
+            ? 'asset-pill min-h-[44px] px-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm'
+            : 'asset-pill min-h-[44px] px-xs rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+        });
+      }
+
+      function renderCatalog() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = CATALOG.filter((c) => !q || c.label.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+        listEl.innerHTML = '';
+
+        items.forEach((item) => {
+          const isSel = item.code === selectedCode;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSel
+            ? 'w-full min-h-[48px] px-sm rounded-input bg-mint-tint text-forest-obsidian border border-mint-emerald/40 flex items-center justify-between gap-sm text-left'
+            : 'w-full min-h-[48px] px-sm rounded-input bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface dark:text-dark-on-surface flex items-center justify-between gap-sm text-left';
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-xs min-w-0">
+              <span class="text-base shrink-0" aria-hidden="true">${item.flag}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">${item.label}</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm shrink-0">${item.code}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            selectedCode = item.code;
+            displayInput.value = item.name;
+            selectAssetType(item.type);
+            savedBanner.hidden = true;
+            renderCatalog();
+          });
+
+          listEl.appendChild(btn);
+        });
+      }
+
+      assetPills.forEach((p) => {
+        p.addEventListener('click', () => {
+          selectAssetType(p.dataset.type);
+          savedBanner.hidden = true;
+        });
+      });
+
+      searchEl.addEventListener('input', renderCatalog);
+
+      saveBtn.addEventListener('click', () => {
+        savedText.textContent = `${displayInput.value || selectedCode} (${selectedCode}) saved`;
+        savedBanner.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderCatalog();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

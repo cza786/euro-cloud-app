@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Remittance Review — Step 2 (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.06);
+    }
+
+    @keyframes flow-dash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .emerald-flow-line {
+      stroke-dasharray: 4 4;
+      animation: flow-dash 1.2s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .emerald-flow-line { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[112px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Step 2 Progress -->
+    <header class="flex flex-col gap-sm pt-xs">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="back-btn" type="button" aria-label="Back to Details" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+            <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Review Transfer</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Verify amounts &amp; routing before lock</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Progress Bar (Step 2 Active) -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">1. Details</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-forest-obsidian dark:text-champagne-gold">2. Preview</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">3. Completed</span>
+        </div>
+        <div class="w-full h-1.5 rounded-pill bg-light-outline dark:bg-dark-outline overflow-hidden">
+          <div class="h-full rounded-pill bg-champagne-gold" style="width: 66.66%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Clean White Summary Sheet (3 Bold Financial Rows) -->
+    <section aria-label="Financial summary" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+      <div class="pb-sm flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Net Send</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Principal amount</span>
+        </div>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$2,500.00</span>
+      </div>
+
+      <div class="py-sm flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Net Receipt + Commission</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Includes $15.00 collected fee</span>
+        </div>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-forest-obsidian dark:text-dark-primary shrink-0">$2,515.00</span>
+      </div>
+
+      <div class="pt-sm flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Net Correspondent + Commission</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Settlement at Istanbul desk</span>
+        </div>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$2,500.00</span>
+      </div>
+    </section>
+
+    <!-- Animated Transfer Flow Card -->
+    <section aria-label="Transfer participants" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Transfer Flow</span>
+        <span data-design-text-token="label-sm" class="px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian font-label text-label-sm">Trade Settlement</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-xs">
+        <!-- Sender -->
+        <div class="flex flex-col items-center text-center gap-micro w-[108px]">
+          <div class="relative">
+            <span class="w-12 h-12 rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center">KO</span>
+            <button type="button" aria-label="Edit sender" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+              <i data-lucide="pencil" class="w-3 h-3" stroke-width="1.75" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate w-full">Khaled Omar</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Aleppo HQ</span>
+        </div>
+
+        <!-- Animated Dotted Emerald Flow Line -->
+        <div class="flex-1 flex flex-col items-center gap-micro px-micro">
+          <svg viewBox="0 0 96 16" class="w-full h-4" aria-hidden="true">
+            <line x1="4" y1="8" x2="88" y2="8" stroke="#059669" stroke-width="2" stroke-linecap="round" class="emerald-flow-line"></line>
+            <polygon points="88,4 95,8 88,12" fill="#059669"></polygon>
+          </svg>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">1 SY = 1 SY</span>
+        </div>
+
+        <!-- Beneficiary -->
+        <div class="flex flex-col items-center text-center gap-micro w-[108px]">
+          <div class="relative">
+            <span class="w-12 h-12 rounded-pill bg-amber-tint text-forest-obsidian border border-champagne-gold/40 font-label text-label-lg inline-flex items-center justify-center">ND</span>
+            <button type="button" aria-label="Edit beneficiary" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+              <i data-lucide="pencil" class="w-3 h-3" stroke-width="1.75" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate w-full">Nourhan Darwish</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Istanbul, TR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Routing & 2FA Grid -->
+    <section aria-label="Routing and security details" class="grid grid-cols-2 gap-sm">
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-micro">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Corridor</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Internal</span>
+      </div>
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-micro">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Delivery Speed</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Minutes</span>
+      </div>
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-micro">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Payment Point</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Bosphorus Desk</span>
+      </div>
+      <div class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-sm flex flex-col gap-micro">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2FA Security</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-forest-obsidian dark:text-champagne-gold">OTP Code</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="confirm-toast" role="status" aria-live="polite" hidden class="fixed bottom-[96px] left-1/2 -translate-x-1/2 z-50 px-md py-xs rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-sm flex items-center gap-xs shadow-lg whitespace-nowrap">
+    <i data-lucide="shield-check" class="w-4 h-4 text-champagne-gold" stroke-width="1.75" aria-hidden="true"></i>
+    <span>Remittance confirmed &amp; saved</span>
+  </div>
+
+  <!-- Sticky Forest Obsidian Confirm & Save CTA -->
+  <footer class="frosted-bar fixed bottom-0 left-0 right-0 z-40 bg-light-surface-card/85 dark:bg-dark-surface-card/85 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin py-sm pb-[max(14px,env(safe-area-inset-bottom))]">
+      <button id="confirm-save-btn" type="button" class="w-full min-h-[52px] px-lg rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-between gap-sm shadow-md transition-transform duration-tap-press active:scale-[0.98]">
+        <span class="w-9 h-9 rounded-pill bg-champagne-gold text-forest-obsidian inline-flex items-center justify-center shrink-0">
+          <i data-lucide="chevrons-right" class="w-5 h-5" stroke-width="2" aria-hidden="true"></i>
+        </span>
+        <span>Confirm &amp; Save Transfer</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-champagne-gold">$2,515.00</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const toast = document.getElementById('confirm-toast');
+      let timer = null;
+      document.getElementById('confirm-save-btn').addEventListener('click', () => {
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => { toast.hidden = true; }, 2200);
+      });
+    });
+  </script>
+
+
+</body></html>

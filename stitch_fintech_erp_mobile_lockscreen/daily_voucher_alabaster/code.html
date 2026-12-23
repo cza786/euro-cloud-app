@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Daily Voucher (Alabaster) — EuroCloud ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-obsidian': '#0F2922',
+        'emerald-moss': '#163B31',
+        'champagne-gold': '#C6933A',
+        'mint-emerald': '#059669',
+        'mint-tint': '#ECFDF5',
+        'terracotta-rose': '#DC2626',
+        'rose-tint': '#FEF2F2',
+        'warm-amber': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F7F5',
+        'light-on-surface': '#0F2922',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F2922',
+        'light-surface-input': '#EEF1EF',
+        'light-on-surface-input': '#0F2922',
+        'light-on-surface-muted': '#52635D',
+        'light-outline': '#E5E9E7',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#0D1110',
+        'dark-surface': '#0D1110',
+        'dark-on-surface': '#F2F4F3',
+        'dark-surface-card': '#151C1A',
+        'dark-on-surface-card': '#F2F4F3',
+        'dark-surface-input': '#1E2724',
+        'dark-on-surface-input': '#F2F4F3',
+        'dark-on-surface-muted': '#95A39E',
+        'dark-outline': '#26302D',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'input': '14px',
+        'card': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'page-margin': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'arabic-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'spring': '320ms',
+        'tap-press': '120ms',
+        'odometer-roll': '280ms',
+      },
+      transitionDelay: {
+        'spring': '0ms',
+        'tap-press': '0ms',
+        'odometer-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tap-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'odometer-roll': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    .alabaster-card {
+      box-shadow: 0 8px 28px rgba(15, 41, 34, 0.05);
+    }
+
+    .frosted-bar {
+      box-shadow: 0 -10px 30px rgba(15, 41, 34, 0.07);
+    }
+
+    .swipe-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .swipe-content {
+      position: relative;
+      z-index: 1;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
+    }
+
+    .swipe-content.is-dragging {
+      transition: none;
+    }
+
+    @keyframes line-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .line-enter {
+      animation: line-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .swipe-content, .line-enter {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold/20">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-[176px] flex flex-col gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-sm pt-xs">
+      <div class="flex items-center gap-sm min-w-0">
+        <button id="back-btn" type="button" aria-label="Back to Dashboard" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+          <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Daily Voucher</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">General Journal • <span class="font-mono">JV-2026-0418</span></span>
+        </div>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0 transition-transform duration-tap-press active:scale-[0.97]">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" stroke-width="1.5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Saved Confirmation Banner -->
+    <div id="saved-banner" role="status" hidden class="rounded-card bg-mint-tint border border-mint-emerald/30 text-forest-obsidian px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs min-w-0">
+        <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 text-forest-obsidian" stroke-width="1.75" aria-hidden="true"></i>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Journal Entry Posted</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-forest-obsidian/80 truncate">Voucher JV-2026-0418 saved to ledger</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm font-mono shrink-0 px-xs py-micro rounded-pill bg-light-surface-card text-forest-obsidian border border-mint-emerald/25">Posted</span>
+    </div>
+
+    <!-- Header Card: Voucher Date, Branch, Cost Center, Reference Note -->
+    <section aria-label="Voucher metadata" class="rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Voucher Details</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted">Base: USD</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <!-- Voucher Date -->
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Voucher Date</span>
+          <div class="relative flex items-center">
+            <input id="voucher-date" type="date" value="2026-12-22" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-mono text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">
+          </div>
+        </label>
+
+        <!-- Branch -->
+        <label class="flex flex-col gap-micro">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Branch</span>
+          <select id="voucher-branch" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <option value="aleppo" selected>Aleppo HQ</option>
+            <option value="damascus">Damascus Main</option>
+            <option value="gaziantep">Gaziantep Desk</option>
+            <option value="istanbul">Istanbul Hub</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Cost Center -->
+      <label class="flex flex-col gap-micro">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Cost Center</span>
+        <select id="voucher-cost-center" class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          <option value="treasury" selected>CC-01 • General Treasury</option>
+          <option value="remittance">CC-02 • Remittance Operations</option>
+          <option value="fx">CC-03 • FX &amp; Arbitrage Desk</option>
+          <option value="admin">CC-04 • Branch Administration</option>
+        </select>
+      </label>
+
+      <!-- Reference Note -->
+      <label class="flex flex-col gap-micro">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Reference Note</span>
+        <input id="voucher-note" type="text" value="End-of-day vault settlement &amp; correspondent charges" placeholder="Enter journal reference..." class="w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted">
+      </label>
+    </section>
+
+    <!-- Entry Lines Section -->
+    <section aria-label="Journal entry lines" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm px-micro">
+        <div class="flex items-center gap-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Entry Lines</h2>
+          <span id="lines-count-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-pill bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">2 Lines</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Swipe left to remove</span>
+      </div>
+
+      <!-- Entry Cards Stack -->
+      <div id="entry-lines-list" class="flex flex-col gap-sm"></div>
+
+      <!-- Dashed + Add Entry Line Button -->
+      <button id="add-line-btn" type="button" class="w-full min-h-14 rounded-card border-2 border-dashed border-light-outline dark:border-dark-outline bg-light-surface-card/60 dark:bg-dark-surface-card/60 hover:border-forest-obsidian dark:hover:border-champagne-gold text-forest-obsidian dark:text-champagne-gold font-label text-label-lg inline-flex items-center justify-center gap-xs transition-all duration-tap-press active:scale-[0.98]">
+        <i data-lucide="plus" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+        <span>Add Entry Line</span>
+      </button>
+    </section>
+
+  </div>
+
+  <!-- Sticky Balance Bar: Frosted Glass Footer -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+    <div class="w-full max-w-[390px] mx-auto px-page-margin pb-[max(14px,env(safe-area-inset-bottom))] pt-sm bg-light-surface-card/90 dark:bg-dark-surface-card/90 backdrop-blur-md border-t border-light-outline dark:border-dark-outline frosted-bar pointer-events-auto flex flex-col gap-sm">
+      <!-- Totals & Live Balance Pill -->
+      <div class="flex items-center justify-between gap-xs">
+        <div class="flex items-center gap-md min-w-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Total Debit</span>
+            <span id="total-debit" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$1,500.00</span>
+          </div>
+          <div class="w-px h-7 bg-light-outline dark:bg-dark-outline shrink-0"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Total Credit</span>
+            <span id="total-credit" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$1,250.00</span>
+          </div>
+        </div>
+
+        <!-- Live Balance Pill -->
+        <div id="balance-pill" class="px-sm py-micro rounded-pill bg-terracotta-rose text-light-on-primary inline-flex items-center gap-micro shrink-0">
+          <span id="balance-pill-text" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">Diff: 250.00</span>
+        </div>
+      </div>
+
+      <!-- Save Action -->
+      <button id="save-voucher-btn" type="button" disabled class="w-full min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-lg inline-flex items-center justify-center gap-xs transition-all duration-tap-press cursor-not-allowed">
+        <i id="save-lock-icon" data-lucide="lock" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        <span id="save-btn-label">Balance Entries to Save</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const linesList = document.getElementById('entry-lines-list');
+      const linesCountPill = document.getElementById('lines-count-pill');
+      const addLineBtn = document.getElementById('add-line-btn');
+      const totalDebitEl = document.getElementById('total-debit');
+      const totalCreditEl = document.getElementById('total-credit');
+      const balancePill = document.getElementById('balance-pill');
+      const balancePillText = document.getElementById('balance-pill-text');
+      const saveBtn = document.getElementById('save-voucher-btn');
+      const saveLockIcon = document.getElementById('save-lock-icon');
+      const saveBtnLabel = document.getElementById('save-btn-label');
+      const savedBanner = document.getElementById('saved-banner');
+
+      const ACCOUNTS = [
+        '1010 • Aleppo Cashbox USD',
+        '1020 • Damascus Vault USD',
+        '1015 • Main Treasury SYP',
+        '2040 • Agent Payable — Gaziantep',
+        '4100 • Remittance Fee Revenue',
+        '5120 • Correspondent Bank Charges'
+      ];
+
+      const CURRENCIES = {
+        USD: { flag: '🇺🇸', rate: 1.0000 },
+        EUR: { flag: '🇪🇺', rate: 1.0850 },
+        TRY: { flag: '🇹🇷', rate: 0.0290 },
+        SYP: { flag: '🇸🇾', rate: 0.00007 }
+      };
+
+      let nextId = 3;
+      let entryLines = [
+        {
+          id: 1,
+          account: '1010 • Aleppo Cashbox USD',
+          currency: 'USD',
+          rate: 1.0000,
+          debit: 1500.00,
+          credit: 0,
+          note: 'Daily cashbox inflow settlement'
+        },
+        {
+          id: 2,
+          account: '2040 • Agent Payable — Gaziantep',
+          currency: 'USD',
+          rate: 1.0000,
+          debit: 0,
+          credit: 1250.00,
+          note: 'Correspondent payout batch #14'
+        }
+      ];
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+      });
+
+      function fmtMoney(n) {
+        return Number(n || 0).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updateBalanceBar() {
+        let totalDr = 0;
+        let totalCr = 0;
+
+        entryLines.forEach((line) => {
+          const rate = parseFloat(line.rate) || 0;
+          totalDr += (parseFloat(line.debit) || 0) * rate;
+          totalCr += (parseFloat(line.credit) || 0) * rate;
+        });
+
+        totalDebitEl.textContent = '$' + fmtMoney(totalDr);
+        totalCreditEl.textContent = '$' + fmtMoney(totalCr);
+        linesCountPill.textContent = `${entryLines.length} ${entryLines.length === 1 ? 'Line' : 'Lines'}`;
+
+        const diff = Math.abs(totalDr - totalCr);
+        const isBalanced = diff < 0.005 && totalDr > 0;
+
+        if (isBalanced) {
+          balancePill.className = 'px-sm py-micro rounded-pill bg-mint-tint text-forest-obsidian border border-mint-emerald/30 inline-flex items-center gap-micro shrink-0';
+          balancePillText.textContent = 'Balanced ✓';
+
+          saveBtn.disabled = false;
+          saveBtn.className = 'w-full min-h-[48px] rounded-pill bg-forest-obsidian text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs transition-all duration-tap-press active:scale-[0.98]';
+          saveLockIcon.setAttribute('data-lucide', 'check');
+          saveBtnLabel.textContent = 'Save Daily Voucher';
+        } else {
+          balancePill.className = 'px-sm py-micro rounded-pill bg-terracotta-rose text-light-on-primary inline-flex items-center gap-micro shrink-0';
+          balancePillText.textContent = totalDr === 0 && totalCr === 0 ? 'Diff: 0.00' : 'Diff: ' + fmtMoney(diff);
+
+          saveBtn.disabled = true;
+          saveBtn.className = 'w-full min-h-[48px] rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-lg inline-flex items-center justify-center gap-xs transition-all duration-tap-press cursor-not-allowed';
+          saveLockIcon.setAttribute('data-lucide', 'lock');
+          saveBtnLabel.textContent = 'Balance Entries to Save';
+        }
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function removeLine(id) {
+        if (entryLines.length <= 1) return;
+        entryLines = entryLines.filter((l) => l.id !== id);
+        savedBanner.hidden = true;
+        renderLines();
+        updateBalanceBar();
+      }
+
+      function attachSwipe(wrapper, content, id) {
+        let startX = 0;
+        let currentX = 0;
+        let dragging = false;
+
+        content.addEventListener('pointerdown', (e) => {
+          if (['INPUT', 'SELECT', 'BUTTON', 'OPTION'].includes(e.target.tagName)) return;
+          startX = e.clientX;
+          currentX = 0;
+          dragging = true;
+          content.classList.add('is-dragging');
+        });
+
+        content.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          if (dx < 0) {
+            currentX = Math.max(dx, -92);
+            content.style.transform = `translateX(${currentX}px)`;
+          }
+        });
+
+        function endSwipe() {
+          if (!dragging) return;
+          dragging = false;
+          content.classList.remove('is-dragging');
+          if (currentX <= -64) {
+            content.style.transform = 'translateX(-84px)';
+          } else {
+            content.style.transform = 'translateX(0px)';
+          }
+        }
+
+        content.addEventListener('pointerup', endSwipe);
+        content.addEventListener('pointercancel', endSwipe);
+      }
+
+      function renderLines(animateLast = false) {
+        linesList.innerHTML = '';
+
+        entryLines.forEach((line, index) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'swipe-wrapper' + (animateLast && index === entryLines.length - 1 ? ' line-enter' : '');
+
+          // Behind-card Swipe Delete Action
+          const deleteAction = document.createElement('button');
+          deleteAction.type = 'button';
+          deleteAction.ariaLabel = `Delete line ${index + 1}`;
+          deleteAction.className = 'absolute inset-y-0 right-0 w-[84px] bg-terracotta-rose text-light-on-primary flex flex-col items-center justify-center gap-micro font-label text-label-sm';
+          deleteAction.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i><span>Delete</span>';
+          deleteAction.addEventListener('click', () => removeLine(line.id));
+
+          // Foreground Card
+          const card = document.createElement('article');
+          card.className = 'swipe-content rounded-card bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline alabaster-card p-md flex flex-col gap-sm';
+
+          const accountOptions = ACCOUNTS.map((acct) =>
+            `<option value="${acct}" ${acct === line.account ? 'selected' : ''}>${acct}</option>`
+          ).join('');
+
+          const currencyOptions = Object.keys(CURRENCIES).map((code) =>
+            `<option value="${code}" ${code === line.currency ? 'selected' : ''}>${CURRENCIES[code].flag} ${code}</option>`
+          ).join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-xs min-w-0 flex-1">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-xs py-micro rounded-pill bg-light-surface-input dark:bg-dark-surface-input text-forest-obsidian dark:text-champagne-gold shrink-0">#${String(index + 1).padStart(2, '0')}</span>
+                <select aria-label="Account for line ${index + 1}" class="line-account w-full min-h-[44px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">
+                  ${accountOptions}
+                </select>
+              </div>
+              <button type="button" aria-label="Remove line ${index + 1}" class="line-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] rounded-pill text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-terracotta-rose inline-flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-micro">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Currency</span>
+                <select class="line-currency w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                  ${currencyOptions}
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-micro">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Rate (to USD)</span>
+                <input
+                  type="number"
+                  step="0.0001"
+                  min="0"
+                  value="${line.rate.toFixed(4)}"
+                  class="line-rate w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-mono text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface"
+                >
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-micro">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Debit (DR)</span>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                  value="${line.debit ? line.debit.toFixed(2) : ''}"
+                  class="line-debit w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-mono text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted"
+                >
+              </label>
+
+              <label class="flex flex-col gap-micro">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Credit (CR)</span>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                  value="${line.credit ? line.credit.toFixed(2) : ''}"
+                  class="line-credit w-full min-h-[48px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-mono text-title-sm tabular-nums text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted"
+                >
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-micro">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Line Note</span>
+              <input
+                type="text"
+                value="${line.note}"
+                placeholder="Add line description..."
+                class="line-note w-full min-h-[44px] rounded-input bg-light-surface-input dark:bg-dark-surface-input border border-transparent focus:border-forest-obsidian dark:focus:border-champagne-gold focus:ring-0 px-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted"
+              >
+            </label>
+          `;
+
+          const acctEl = card.querySelector('.line-account');
+          const currEl = card.querySelector('.line-currency');
+          const rateEl = card.querySelector('.line-rate');
+          const debitEl = card.querySelector('.line-debit');
+          const creditEl = card.querySelector('.line-credit');
+          const noteEl = card.querySelector('.line-note');
+          const removeBtn = card.querySelector('.line-remove-btn');
+
+          acctEl.addEventListener('change', () => {
+            line.account = acctEl.value;
+            savedBanner.hidden = true;
+          });
+
+          currEl.addEventListener('change', () => {
+            line.currency = currEl.value;
+            line.rate = CURRENCIES[currEl.value].rate;
+            rateEl.value = line.rate.toFixed(4);
+            savedBanner.hidden = true;
+            updateBalanceBar();
+          });
+
+          rateEl.addEventListener('input', () => {
+            line.rate = parseFloat(rateEl.value) || 0;
+            savedBanner.hidden = true;
+            updateBalanceBar();
+          });
+
+          debitEl.addEventListener('input', () => {
+            const val = parseFloat(debitEl.value) || 0;
+            line.debit = val;
+            if (val > 0) {
+              line.credit = 0;
+              creditEl.value = '';
+            }
+            savedBanner.hidden = true;
+            updateBalanceBar();
+          });
+
+          creditEl.addEventListener('input', () => {
+            const val = parseFloat(creditEl.value) || 0;
+            line.credit = val;
+            if (val > 0) {
+              line.debit = 0;
+              debitEl.value = '';
+            }
+            savedBanner.hidden = true;
+            updateBalanceBar();
+          });
+
+          noteEl.addEventListener('input', () => {
+            line.note = noteEl.value;
+            savedBanner.hidden = true;
+          });
+
+          removeBtn.addEventListener('click', () => removeLine(line.id));
+
+          attachSwipe(wrapper, card, line.id);
+          wrapper.appendChild(deleteAction);
+          wrapper.appendChild(card);
+          linesList.appendChild(wrapper);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      addLineBtn.addEventListener('click', () => {
+        entryLines.push({
+          id: nextId++,
+          account: '5120 • Correspondent Bank Charges',
+          currency: 'USD',
+          rate: 1.0000,
+          debit: 0,
+          credit: 0,
+          note: ''
+        });
+        savedBanner.hidden = true;
+        renderLines(true);
+        updateBalanceBar();
+      });
+
+      saveBtn.addEventListener('click', () => {
+        if (saveBtn.disabled) return;
+        savedBanner.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderLines(false);
+      updateBalanceBar();
+    })();
+  </script>
+
+
+</body></html>
