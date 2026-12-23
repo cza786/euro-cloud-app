@@ -1,11 +1,11 @@
 {
-    "name": "eurocloud",
-    "short_name": "eurocloud",
+    "name": "Monexis",
+    "short_name": "Monexis",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F7FA",
+    "theme_color": "#7B4DFF",
+    "description": "Monexis — Financial ERP & Remittance Network.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

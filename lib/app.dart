@@ -23,7 +23,7 @@ class EuroCloudApp extends ConsumerWidget {
     final isArabic = accountState.language == AppLanguage.arabic;
 
     return MaterialApp.router(
-      title: '${AppConfig.appName} ${AppConfig.appSubtitle}',
+      title: '${AppConfig.appName} — ${AppConfig.appSubtitle}',
       debugShowCheckedModeBanner: false,
       themeMode: accountState.themeMode,
       theme: AppTheme.light(

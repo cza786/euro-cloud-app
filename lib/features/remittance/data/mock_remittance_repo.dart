@@ -93,7 +93,7 @@ class MockRemittanceRepo {
       generalNo: 'EC2026-8849172',
       status: 'Canceled',
       formattedAmount: '€920.00',
-      corridor: 'Damascus Hub → EuroCloud Vault',
+      corridor: 'Damascus Hub → Monexis Vault',
       timestamp: 'Today • 09:50',
       mode: 'DEPOSIT',
     ),

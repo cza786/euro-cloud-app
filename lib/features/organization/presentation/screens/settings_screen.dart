@@ -326,13 +326,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     showDialog<void>(
       context: context,
       builder: (dlgCtx) => AlertDialog(
-        title: const Text('EuroCloud'),
+        title: const Text('MONEXIS'),
         content: SingleChildScrollView(
           child: Text(
             'A PLUS FOR INFORMATION TEKNOLOJI IC VE DIS TICARET LTD SIRKETI '
-            'and its affiliates provide access to the EuroCloud platform and '
+            'and its affiliates provide access to the Monexis platform and '
             'services subject to the applicable Terms of Use and Privacy Policy.\n\n'
-            'Trademark Notice: EuroCloud and related graphics, logos, and service '
+            'Trademark Notice: Monexis and related graphics, logos, and service '
             'names are trademarks of A PLUS FOR INFORMATION TEKNOLOJI IC VE DIS '
             'TICARET LTD SIRKETI.\n\n'
             'Version ${AppConfig.appVersion} • Build ${AppConfig.buildNumber}',

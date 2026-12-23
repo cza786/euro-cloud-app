@@ -40,7 +40,7 @@ void main() {
   ) async {
     await pumpEuroCloudApp(tester);
 
-    expect(find.text('EuroCloud'), findsOneWidget);
+    expect(find.text('MONEXIS'), findsOneWidget);
     expect(find.byKey(const Key('account-selector-pill')), findsOneWidget);
 
     await tester.tap(find.text('1'));

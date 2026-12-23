@@ -50,7 +50,7 @@ class PostsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('Posts & Updates', style: textTheme.headlineMedium),
-                      Text('EuroCloud Public Hub', style: textTheme.bodySmall),
+                      Text('Monexis Public Hub', style: textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -187,7 +187,7 @@ class PostsScreen extends ConsumerWidget {
                 Text(l10n.allCaughtUp, style: textTheme.titleMedium),
                 const SizedBox(height: 2),
                 Text(
-                  'You have viewed all recent EuroCloud announcements.',
+                  'You have viewed all recent Monexis announcements.',
                   textAlign: TextAlign.center,
                   style: textTheme.bodySmall,
                 ),

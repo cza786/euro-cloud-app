@@ -3,9 +3,9 @@ import 'package:eurocloud/core/theme/app_colors.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// EuroCloud geometric 4-quadrant emblem paired with optional title lockup.
+/// Monexis geometric M emblem paired with optional wordmark and subtitle lockup.
 class EuroCloudEmblem extends StatelessWidget {
-  const EuroCloudEmblem({super.key, this.showLabel = true, this.size = 40});
+  const EuroCloudEmblem({super.key, this.showLabel = true, this.size = 44});
 
   final bool showLabel;
   final double size;
@@ -21,23 +21,23 @@ class EuroCloudEmblem extends StatelessWidget {
         Container(
           width: size,
           height: size,
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [AppColors.royalViolet, AppColors.electricViolet],
-            ),
+            color: Colors.white,
             borderRadius: AppRadii.inputRadius,
+            border: Border.all(color: colors.outline),
             boxShadow: [
               BoxShadow(
-                color: AppColors.electricViolet.withValues(alpha: 0.25),
-                blurRadius: 18,
+                color: AppColors.electricViolet.withValues(alpha: 0.16),
+                blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
             ],
           ),
-          child: const _QuadTileMark(),
+          child: Image.asset(
+            'assets/images/monexis_mark.png',
+            fit: BoxFit.contain,
+          ),
         ),
         if (showLabel) ...[
           const SizedBox(width: AppSpacing.xs),
@@ -49,81 +49,22 @@ class EuroCloudEmblem extends StatelessWidget {
                 AppConfig.appName,
                 style: textTheme.titleMedium?.copyWith(
                   height: 1.05,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.1,
                   color: colors.onSurface,
                 ),
               ),
               Text(
                 AppConfig.appSubtitle,
                 style: textTheme.labelSmall?.copyWith(
+                  fontSize: 10,
+                  letterSpacing: 0.4,
                   color: colors.onSurfaceMuted,
                 ),
               ),
             ],
           ),
         ],
-      ],
-    );
-  }
-}
-
-class _QuadTileMark extends StatelessWidget {
-  const _QuadTileMark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-              const SizedBox(width: 3),
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 3),
-        Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-              const SizedBox(width: 3),
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.mintTint,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

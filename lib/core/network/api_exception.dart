@@ -74,7 +74,7 @@ class ApiException implements Exception {
       ),
       DioExceptionType.connectionError => const ApiException(
         code: 'OFFLINE',
-        message: 'Unable to reach EuroCloud servers.',
+        message: 'Unable to reach Monexis servers.',
       ),
       _ => ApiException(
         code: 'HTTP_${status ?? 0}',

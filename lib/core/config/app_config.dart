@@ -1,9 +1,9 @@
 /// Application environment and feature configuration.
 abstract final class AppConfig {
   static const bool useMockData = true;
-  static const String baseUrl = 'https://api.eurocloud.app/v1';
-  static const String appName = 'EuroCloud';
-  static const String appSubtitle = 'ERP Treasury';
+  static const String baseUrl = 'https://api.monexis.app/v1';
+  static const String appName = 'MONEXIS';
+  static const String appSubtitle = 'Financial ERP & Remittance Network';
   static const String appVersion = '4.2.0';
   static const String buildNumber = '2026.12';
   static const String defaultBranch = 'Aleppo HQ • USD';
