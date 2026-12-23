@@ -52,11 +52,11 @@ void main() {
           final d = c.decoration;
           return d is BoxDecoration &&
               d.shape == BoxShape.circle &&
-              d.color == AppColors.mintEmerald;
+              d.color == AppColors.electricViolet;
         });
     expect(
       (filledDot.decoration! as BoxDecoration).color,
-      AppColors.mintEmerald,
+      AppColors.electricViolet,
     );
 
     for (final digit in ['2', '3', '4', '5', '6']) {

@@ -177,7 +177,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                                 CircleAvatar(
                                                   radius: 4,
                                                   backgroundColor:
-                                                      colors.positive,
+                                                      colors.primary,
                                                 ),
                                               ],
                                             ),
@@ -210,7 +210,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                             ],
                           ),
 
-                          // Center PIN Prompt + Emerald Dots + Status Feedback
+                          // Center PIN Prompt + Electric Violet Dots + Status Feedback
                           Column(
                             children: [
                               Text(
@@ -256,13 +256,13 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                           color: pinState.hasError
                                               ? AppColors.terracottaRose
                                               : filled
-                                              ? colors.positive
+                                              ? colors.primary
                                               : Colors.transparent,
                                           border: Border.all(
                                             color: pinState.hasError
                                                 ? AppColors.terracottaRose
                                                 : filled
-                                                ? colors.positive
+                                                ? colors.primary
                                                 : colors.outline,
                                             width: 2,
                                           ),
@@ -270,7 +270,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                               filled && !pinState.hasError
                                               ? [
                                                   BoxShadow(
-                                                    color: colors.positive
+                                                    color: colors.primary
                                                         .withValues(
                                                           alpha: 0.45,
                                                         ),
@@ -296,7 +296,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                         decoration: BoxDecoration(
                                           color: pinState.hasError
                                               ? colors.negativeTint
-                                              : colors.positiveTint,
+                                              : colors.primaryTint,
                                           borderRadius: AppRadii.pillRadius,
                                         ),
                                         child: Text(
@@ -304,7 +304,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                           style: textTheme.labelSmall?.copyWith(
                                             color: pinState.hasError
                                                 ? colors.negative
-                                                : colors.positive,
+                                                : colors.primary,
                                           ),
                                         ),
                                       )
@@ -392,7 +392,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                       icon: Icon(
                                         LucideIcons.shieldCheck,
                                         size: 16,
-                                        color: colors.positive,
+                                        color: colors.primary,
                                       ),
                                       label: Text(
                                         accountState.pinLength == 6
