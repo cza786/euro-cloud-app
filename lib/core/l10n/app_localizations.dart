@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'EuroCloud ERP Treasury'**
+  /// **'Monexis — Financial ERP & Remittance Network'**
   String get appTitle;
 
   /// No description provided for @navMenu.
