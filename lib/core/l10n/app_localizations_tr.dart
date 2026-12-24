@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Monexis — Finansal ERP & Havale Ağı';
+  String get appTitle => 'EuroCloud — Bulut Finansal ERP & Havale Ağı';
 
   @override
   String get navMenu => 'Menü';

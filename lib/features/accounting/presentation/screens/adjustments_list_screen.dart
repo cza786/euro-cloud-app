@@ -3,9 +3,11 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,45 +28,23 @@ class _AdjustmentsListScreenState extends ConsumerState<AdjustmentsListScreen> {
   String _period = 'Today';
   ReportFilterState _filter = const ReportFilterState();
 
-  static const _adjustments = [
-    (
-      'FX-2026-0231',
-      'Buy',
-      'Aleppo HQ — USD Vault → Istanbul Desk — TRY',
-      r'$5,000.00 → ₺172,250.00',
-      'Posted',
-      '22 Dec • 14:20',
-    ),
-    (
-      'FX-2026-0225',
-      'Sale',
-      'Damascus Vault — EUR → Aleppo Cashbox — USD',
-      r'€10,000.00 → $10,850.00',
-      'Posted',
-      '21 Dec • 11:05',
-    ),
-    (
-      'FX-2026-0219',
-      'Deposit',
-      'Gaziantep Desk — TRY → Main Treasury',
-      '₺210,000.00',
-      'Pending',
-      '20 Dec • 16:40',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final q = _search.toLowerCase();
+    final adjustments = ref.watch(accountingEngineProvider).adjustments;
 
-    final filtered = _adjustments.where((a) {
+    final filtered = adjustments.where((a) {
+      if (_filter.currencies.isNotEmpty &&
+          !_filter.currencies.contains(a.currency)) {
+        return false;
+      }
       if (q.isEmpty) return true;
-      return a.$1.toLowerCase().contains(q) ||
-          a.$2.toLowerCase().contains(q) ||
-          a.$3.toLowerCase().contains(q);
+      return a.voucherNo.toLowerCase().contains(q) ||
+          a.mode.toLowerCase().contains(q) ||
+          a.route.toLowerCase().contains(q);
     }).toList();
 
     return Scaffold(
@@ -94,6 +74,26 @@ class _AdjustmentsListScreenState extends ConsumerState<AdjustmentsListScreen> {
                   dark: true,
                   tooltip: 'New Adjustment',
                   onTap: () => context.push('/accounting/fx-adjustment'),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                AlabasterCircleButton(
+                  icon: LucideIcons.download,
+                  tooltip: 'Export Adjustments',
+                  onTap: () => showExportPreviewSheet(
+                    context,
+                    title: 'FX Adjustments Report',
+                    subtitle: '${filtered.length} entries • $_period',
+                    summaryRows: filtered
+                        .take(5)
+                        .map((a) => (a.voucherNo, a.conversionSummary))
+                        .toList(),
+                    exportText: filtered
+                        .map(
+                          (a) =>
+                              '${a.voucherNo},${a.mode},${a.route},${a.conversionSummary},${a.status}',
+                        )
+                        .join('\n'),
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 AlabasterCircleButton(
@@ -144,29 +144,29 @@ class _AdjustmentsListScreenState extends ConsumerState<AdjustmentsListScreen> {
                               runSpacing: AppSpacing.xs,
                               children: [
                                 StatusBadge(
-                                  label: item.$1,
+                                  label: item.voucherNo,
                                   tone: StatusBadgeTone.neutral,
                                 ),
                                 StatusBadge(
-                                  label: item.$2,
+                                  label: item.mode,
                                   tone: StatusBadgeTone.obsidianGold,
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(width: AppSpacing.xs),
-                          StatusBadge.fromStatus(item.$5),
+                          StatusBadge.fromStatus(item.status),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(item.$3, style: textTheme.bodyMedium),
+                      Text(item.route, style: textTheme.bodyMedium),
                       const SizedBox(height: 4),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                             child: Text(
-                              item.$4,
+                              item.conversionSummary,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.monoMd(
@@ -175,7 +175,7 @@ class _AdjustmentsListScreenState extends ConsumerState<AdjustmentsListScreen> {
                             ),
                           ),
                           const SizedBox(width: AppSpacing.xs),
-                          Text(item.$6, style: textTheme.bodySmall),
+                          Text(item.timestamp, style: textTheme.bodySmall),
                         ],
                       ),
                     ],

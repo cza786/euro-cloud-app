@@ -1,9 +1,14 @@
 import 'package:eurocloud/app.dart';
 import 'package:eurocloud/core/theme/app_colors.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/accounting/presentation/screens/adjustment_screen.dart';
 import 'package:eurocloud/features/accounting/presentation/screens/adjustments_list_screen.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/dashboard/presentation/screens/last_user_transactions_screen.dart';
+import 'package:eurocloud/features/fx_rates/presentation/screens/currency_metal_trade_screen.dart';
+import 'package:eurocloud/features/payments/domain/iban_validator.dart';
+import 'package:eurocloud/features/payments/presentation/screens/qr_payment_screen.dart';
+import 'package:eurocloud/features/remittance/presentation/providers/payout_queue_provider.dart';
 import 'package:eurocloud/features/remittance/presentation/screens/remittance_deposit_screen.dart';
 import 'package:eurocloud/features/remittance/presentation/screens/send_remittance_screen.dart';
 import 'package:eurocloud/features/reports/presentation/screens/cash_funds_report_screen.dart';
@@ -40,7 +45,7 @@ void main() {
   ) async {
     await pumpEuroCloudApp(tester);
 
-    expect(find.text('MONEXIS'), findsOneWidget);
+    expect(find.text('EUROCLOUD'), findsOneWidget);
     expect(find.byKey(const Key('account-selector-pill')), findsOneWidget);
 
     await tester.tap(find.text('1'));
@@ -322,6 +327,95 @@ void main() {
       await tester.tap(find.text('Gaziantep Desk — EUR Vault').last);
       await tester.pumpAndSettle();
       expect(find.text('Gaziantep Desk — EUR Vault'), findsOneWidget);
+    },
+  );
+
+  test('IbanValidator verifies valid and invalid IBANs', () {
+    expect(IbanValidator.validate('DE89 3704 0044 0532 0130 00'), isNull);
+    expect(IbanValidator.validate('TR33 0006 1005 1978 6457 8413 26'), isNull);
+    expect(IbanValidator.validate('DE89 3704 0044 0532 0130 99'), isNotNull);
+    expect(IbanValidator.validate('TR123'), isNotNull);
+  });
+
+  testWidgets(
+    'QR Payment & Precious Metals Trade update AccountingEngine state',
+    (tester) async {
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: QrPaymentScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final initialTxCount = container
+          .read(accountingEngineProvider)
+          .recentTransactions
+          .length;
+      await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pay & Post to Ledger'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('QR Payment Complete'), findsOneWidget);
+      expect(
+        container.read(accountingEngineProvider).recentTransactions.length,
+        initialTxCount + 1,
+      );
+
+      // Precious Metals Trade
+      final initialAdjCount = container
+          .read(accountingEngineProvider)
+          .adjustments
+          .length;
+      final initialXauInflow = container
+          .read(accountingEngineProvider)
+          .vaults
+          .firstWhere((v) => v.currencyCode == 'XAU')
+          .inflows;
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(
+            key: Key('trade_test_app'),
+            home: CurrencyMetalTradeScreen(initialPair: 'XAU/USD'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Precious Metal'), findsOneWidget);
+      container.read(activeAccountProvider.notifier).setMfaEnabled(false);
+      await tester.pumpAndSettle();
+
+      await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Buy XAU Now'));
+      await tester.pumpAndSettle();
+
+      expect(
+        container.read(accountingEngineProvider).adjustments.length,
+        initialAdjCount + 1,
+      );
+      expect(
+        container
+            .read(accountingEngineProvider)
+            .vaults
+            .firstWhere((v) => v.currencyCode == 'XAU')
+            .inflows,
+        greaterThan(initialXauInflow),
+      );
+      expect(
+        container.read(payoutQueueProvider).payoutQueue.isNotEmpty,
+        isTrue,
+      );
     },
   );
 }

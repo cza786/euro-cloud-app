@@ -62,13 +62,14 @@ class _CoaTreeScreenState extends ConsumerState<CoaTreeScreen> {
     final isSearching = _search.trim().isNotEmpty;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final coaNodes = ref.watch(coaTreeProvider);
     final items = isSearching
-        ? _flattenAll(CoaRepo.initialTree).where((n) {
+        ? _flattenAll(coaNodes).where((n) {
             final q = _search.toLowerCase();
             return n.code.toLowerCase().contains(q) ||
                 n.name.toLowerCase().contains(q);
           }).toList()
-        : _visibleTree(CoaRepo.initialTree);
+        : _visibleTree(coaNodes);
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(

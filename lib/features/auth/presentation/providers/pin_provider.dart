@@ -40,8 +40,8 @@ class PinEntryNotifier extends Notifier<PinEntryState> {
     state = state.copyWith(pin: nextPin, hasError: false, clearStatus: true);
 
     if (nextPin.length == expectedLength) {
-      final expected = expectedLength == 6 ? '123456' : '1234';
-      if (nextPin == expected) {
+      final verified = await ref.read(authRepoProvider).verifyPin(nextPin);
+      if (verified) {
         state = state.copyWith(
           hasError: false,
           statusMessage: 'PIN Verified • Unlocking workspace',

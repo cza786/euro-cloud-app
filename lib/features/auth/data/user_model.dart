@@ -10,6 +10,10 @@ class SavedAccount {
     required this.email,
     required this.role,
     required this.defaultBranch,
+    this.tenantId = 'eurocloud-prod-01',
+    this.subscriptionPlan = 'Azure Enterprise SaaS',
+    this.azureRegion = 'West Europe',
+    this.mfaEnabled = true,
     this.isRtlName = false,
   });
 
@@ -19,6 +23,10 @@ class SavedAccount {
   final String email;
   final ErpRole role;
   final String defaultBranch;
+  final String tenantId;
+  final String subscriptionPlan;
+  final String azureRegion;
+  final bool mfaEnabled;
   final bool isRtlName;
 }
 

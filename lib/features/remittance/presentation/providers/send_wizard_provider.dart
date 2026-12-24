@@ -53,6 +53,8 @@ class SendWizardState {
 }
 
 class SendWizardNotifier extends Notifier<SendWizardState> {
+  int _counter = 0;
+
   @override
   SendWizardState build() => const SendWizardState();
 
@@ -126,7 +128,17 @@ class SendWizardNotifier extends Notifier<SendWizardState> {
     }
   }
 
-  void resetWizard() => state = const SendWizardState();
+  void resetWizard() {
+    _counter++;
+    final nextNo = 'EC2026-${8849201 + _counter}';
+    final nextPin = (492817 + _counter * 13).toString().padLeft(6, '0');
+    state = SendWizardState(
+      generatedReceiptNo: nextNo,
+      generatedPin: nextPin,
+      senders: state.senders,
+      beneficiaries: state.beneficiaries,
+    );
+  }
 }
 
 final sendWizardProvider =

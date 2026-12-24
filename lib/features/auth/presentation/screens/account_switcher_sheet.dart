@@ -4,6 +4,7 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
+import 'package:eurocloud/features/auth/presentation/screens/add_account_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -178,7 +179,11 @@ Future<void> showAccountSwitcherSheet(BuildContext context, WidgetRef ref) {
                   FilledButton.icon(
                     onPressed: () {
                       Navigator.of(sheetContext).pop();
-                      showAlabasterToast(context, 'Add Account flow ready');
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AddAccountScreen(),
+                        ),
+                      );
                     },
                     style: FilledButton.styleFrom(
                       backgroundColor: colors.primary,

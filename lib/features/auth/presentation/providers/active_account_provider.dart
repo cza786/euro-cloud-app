@@ -39,7 +39,9 @@ class ActiveAccountState {
     this.isUnlocked = false,
     this.pinEnabled = true,
     this.biometricsEnabled = true,
+    this.mfaEnabled = true,
     this.pinLength = 6,
+    this.lastSyncLabel = 'Synced • Just now',
   });
 
   final UserProfile profile;
@@ -51,7 +53,9 @@ class ActiveAccountState {
   final bool isUnlocked;
   final bool pinEnabled;
   final bool biometricsEnabled;
+  final bool mfaEnabled;
   final int pinLength;
+  final String lastSyncLabel;
 
   SavedAccount get activeAccount => savedAccounts.firstWhere(
     (a) => a.id == activeAccountId,
@@ -71,7 +75,9 @@ class ActiveAccountState {
     bool? isUnlocked,
     bool? pinEnabled,
     bool? biometricsEnabled,
+    bool? mfaEnabled,
     int? pinLength,
+    String? lastSyncLabel,
   }) {
     return ActiveAccountState(
       profile: profile ?? this.profile,
@@ -83,7 +89,9 @@ class ActiveAccountState {
       isUnlocked: isUnlocked ?? this.isUnlocked,
       pinEnabled: pinEnabled ?? this.pinEnabled,
       biometricsEnabled: biometricsEnabled ?? this.biometricsEnabled,
+      mfaEnabled: mfaEnabled ?? this.mfaEnabled,
       pinLength: pinLength ?? this.pinLength,
+      lastSyncLabel: lastSyncLabel ?? this.lastSyncLabel,
     );
   }
 }
@@ -163,6 +171,18 @@ class ActiveAccountNotifier extends Notifier<ActiveAccountState> {
     );
   }
 
+  Future<void> addAndActivateAccount(SavedAccount account) async {
+    final existing = state.savedAccounts.where((a) => a.id != account.id);
+    state = state.copyWith(
+      savedAccounts: [...existing, account],
+      activeAccountId: account.id,
+      activeBranchLabel: account.defaultBranch,
+    );
+    final prefs = ref.read(sharedPreferencesProvider);
+    await prefs?.setString(_accountKey, account.id);
+    await prefs?.setString(_branchKey, account.defaultBranch);
+  }
+
   Future<void> setBranchLabel(String branchLabel) async {
     state = state.copyWith(activeBranchLabel: branchLabel);
     await ref
@@ -175,6 +195,16 @@ class ActiveAccountNotifier extends Notifier<ActiveAccountState> {
 
   void setBiometricsEnabled(bool enabled) =>
       state = state.copyWith(biometricsEnabled: enabled);
+
+  void setMfaEnabled(bool enabled) =>
+      state = state.copyWith(mfaEnabled: enabled);
+
+  void markCloudSynced() {
+    final now = DateTime.now();
+    final hh = now.hour.toString().padLeft(2, '0');
+    final mm = now.minute.toString().padLeft(2, '0');
+    state = state.copyWith(lastSyncLabel: 'Synced • $hh:$mm');
+  }
 
   void togglePinLength() {
     state = state.copyWith(pinLength: state.pinLength == 6 ? 4 : 6);

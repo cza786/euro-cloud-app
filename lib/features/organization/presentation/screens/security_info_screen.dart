@@ -1,3 +1,4 @@
+import 'package:eurocloud/core/security/mfa_verification_sheet.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
@@ -5,6 +6,7 @@ import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Security Info settings sub-screen matching `app_settings_hub_alabaster`.
@@ -24,7 +26,7 @@ class SecurityInfoScreen extends ConsumerWidget {
           children: [
             AlabasterPageHeader(
               title: 'Security Info',
-              subtitle: 'PIN, Password & Biometrics',
+              subtitle: 'PIN, MFA (2FA) & Biometrics',
               onBack: () => context.pop(),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -50,11 +52,59 @@ class SecurityInfoScreen extends ConsumerWidget {
                     onChanged: notifier.setBiometricsEnabled,
                   ),
                   const Divider(),
+                  SwitchListTile.adaptive(
+                    title: Text(
+                      'Multi-Factor Auth (2FA)',
+                      style: textTheme.titleMedium,
+                    ),
+                    subtitle: Text(
+                      'Require OTP for workspace login & high-value approvals',
+                      style: textTheme.bodySmall,
+                    ),
+                    value: prefs.mfaEnabled,
+                    onChanged: (enabled) async {
+                      final ok = await showMfaVerificationSheet(
+                        context,
+                        actionTitle: enabled
+                            ? 'Enable 2FA Guard'
+                            : 'Disable 2FA Guard',
+                      );
+                      if (ok) {
+                        notifier.setMfaEnabled(enabled);
+                        if (context.mounted) {
+                          showAlabasterToast(
+                            context,
+                            enabled ? '2FA Guard active' : '2FA Guard paused',
+                          );
+                        }
+                      }
+                    },
+                  ),
+                  const Divider(),
                   ListTile(
-                    title: Text('Password & 2FA', style: textTheme.titleMedium),
-                    trailing: const StatusBadge(
-                      label: 'Active',
-                      tone: StatusBadgeTone.positive,
+                    onTap: () async {
+                      final ok = await showMfaVerificationSheet(
+                        context,
+                        actionTitle: 'Test 2FA Authenticator',
+                      );
+                      if (ok && context.mounted) {
+                        showAlabasterToast(context, '2FA Authenticator verified');
+                      }
+                    },
+                    title: Text('Authenticator & Backup OTP', style: textTheme.titleMedium),
+                    subtitle: Text('Tap to verify OTP flow', style: textTheme.bodySmall),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        StatusBadge(
+                          label: prefs.mfaEnabled ? 'Active' : 'Paused',
+                          tone: prefs.mfaEnabled
+                              ? StatusBadgeTone.positive
+                              : StatusBadgeTone.warning,
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(LucideIcons.chevronRight, size: 16),
+                      ],
                     ),
                   ),
                 ],

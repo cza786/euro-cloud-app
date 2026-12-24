@@ -6,6 +6,7 @@ import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
+import 'package:eurocloud/features/auth/presentation/screens/add_account_screen.dart';
 import 'package:eurocloud/features/organization/data/settings_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -98,10 +99,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       icon: LucideIcons.userPlus,
                       iconBg: colors.warningTint,
                       title: l10n.addAccount,
-                      subtitle: 'Link secondary branch profile',
-                      onTap: () => showAlabasterToast(
-                        context,
-                        'Secondary account linking ready',
+                      subtitle: 'Link tenant SaaS workspace',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AddAccountScreen(),
+                        ),
                       ),
                     ),
                     const Divider(),
@@ -111,6 +113,74 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       title: 'Security Info',
                       subtitle: 'PIN, Password & Biometrics',
                       onTap: () => context.push('/organization/security'),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+
+              Text('CLOUD SAAS WORKSPACE', style: textTheme.labelSmall),
+              const SizedBox(height: AppSpacing.xs),
+              AlabasterCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: colors.primaryTint,
+                            borderRadius: AppRadii.inputRadius,
+                          ),
+                          child: Icon(
+                            LucideIcons.cloud,
+                            size: 20,
+                            color: colors.primary,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                prefs.activeAccount.subscriptionPlan,
+                                style: textTheme.titleMedium,
+                              ),
+                              Text(
+                                '${prefs.activeAccount.tenantId} • ${prefs.activeAccount.azureRegion}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        StatusBadge(
+                          label: prefs.lastSyncLabel,
+                          tone: StatusBadgeTone.positive,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        ref
+                            .read(activeAccountProvider.notifier)
+                            .markCloudSynced();
+                        showAlabasterToast(
+                          context,
+                          'Workspace snapshot synced locally',
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(42),
+                        shape: const StadiumBorder(),
+                      ),
+                      icon: const Icon(LucideIcons.refreshCw, size: 15),
+                      label: const Text('Sync Tenant State (Demo)'),
                     ),
                   ],
                 ),
@@ -326,13 +396,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     showDialog<void>(
       context: context,
       builder: (dlgCtx) => AlertDialog(
-        title: const Text('MONEXIS'),
+        title: const Text('EUROCLOUD'),
         content: SingleChildScrollView(
           child: Text(
             'A PLUS FOR INFORMATION TEKNOLOJI IC VE DIS TICARET LTD SIRKETI '
-            'and its affiliates provide access to the Monexis platform and '
+            'and its affiliates provide access to the EuroCloud platform and '
             'services subject to the applicable Terms of Use and Privacy Policy.\n\n'
-            'Trademark Notice: Monexis and related graphics, logos, and service '
+            'Trademark Notice: EuroCloud and related graphics, logos, and service '
             'names are trademarks of A PLUS FOR INFORMATION TEKNOLOJI IC VE DIS '
             'TICARET LTD SIRKETI.\n\n'
             'Version ${AppConfig.appVersion} • Build ${AppConfig.buildNumber}',

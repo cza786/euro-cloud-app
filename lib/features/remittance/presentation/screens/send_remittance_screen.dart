@@ -6,9 +6,11 @@ import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/tabular_amount_text.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/remittance/data/remittance_model.dart';
 import 'package:eurocloud/features/remittance/domain/remittance_validators.dart';
+import 'package:eurocloud/features/remittance/presentation/providers/payout_queue_provider.dart';
 import 'package:eurocloud/features/remittance/presentation/providers/send_wizard_provider.dart';
 import 'package:eurocloud/features/remittance/presentation/widgets/receipt_share_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -307,9 +309,30 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
                       )
                     : FilledButton.icon(
                         onPressed: () {
+                          ref
+                              .read(payoutQueueProvider.notifier)
+                              .enqueueOutgoingRemittance(
+                                generalNo: wiz.generatedReceiptNo,
+                                draft: draft,
+                              );
+                          ref
+                              .read(accountingEngineProvider.notifier)
+                              .postOperation(
+                                voucherPrefix: 'RMT',
+                                title: 'Send Remit • ${draft.beneficiaryName}',
+                                routeSubtitle:
+                                    '${wiz.generatedReceiptNo} → ${draft.destinationShort}',
+                                debitAccount: draft.receiptAccount,
+                                creditAccount: '2110 • Outgoing Remittances',
+                                currency: draft.currencyCode,
+                                amount: draft.netTotal,
+                                isIncoming: true,
+                                operationType: 'Remittance',
+                                feeUsd: draft.commissionAmount,
+                              );
                           showAlabasterToast(
                             context,
-                            'Remittance confirmed & saved',
+                            'Remittance confirmed & posted (${wiz.generatedReceiptNo})',
                           );
                           notifier.continueForward();
                         },

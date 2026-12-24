@@ -5,6 +5,7 @@ import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/remittance/data/kyc_model.dart';
 import 'package:eurocloud/features/remittance/domain/remittance_validators.dart';
@@ -37,7 +38,13 @@ class _PayoutWizardScreenState extends ConsumerState<PayoutWizardScreen> {
   @override
   void initState() {
     super.initState();
-    _amountCtrl = TextEditingController(text: '1500.00');
+    final queue = ref.read(payoutQueueProvider).payoutQueue;
+    final match = queue.where((e) => e.generalNo == widget.generalNo).firstOrNull;
+    final initialAmt = (match != null && match.remainingAmount > 0)
+        ? match.remainingAmount
+        : 1500.0;
+    _payoutAmount = initialAmt;
+    _amountCtrl = TextEditingController(text: initialAmt.toStringAsFixed(2));
   }
 
   @override
@@ -139,10 +146,17 @@ class _PayoutWizardScreenState extends ConsumerState<PayoutWizardScreen> {
                         if (_subTab < 2) {
                           setState(() => _subTab++);
                         } else {
+                          final queue = ref.read(payoutQueueProvider).payoutQueue;
+                          final match = queue
+                              .where((e) => e.generalNo == widget.generalNo)
+                              .firstOrNull;
+                          final remaining = (match != null && match.remainingAmount > 0)
+                              ? match.remainingAmount
+                              : 1500.0;
                           final err =
                               RemittanceValidators.validatePartialPayout(
                                 payoutAmount: _payoutAmount,
-                                remainingAmount: 1500.0,
+                                remainingAmount: remaining,
                               );
                           if (err != null) {
                             showAlabasterToast(context, err);
@@ -381,9 +395,27 @@ class _PayoutWizardScreenState extends ConsumerState<PayoutWizardScreen> {
           const SizedBox(height: AppSpacing.lg),
           FilledButton(
             onPressed: () {
+              final queue = ref.read(payoutQueueProvider).payoutQueue;
+              final match = queue
+                  .where((e) => e.generalNo == widget.generalNo)
+                  .firstOrNull;
+              final curr = match?.currencyCode ?? 'USD';
               ref
                   .read(payoutQueueProvider.notifier)
                   .disburseItem(widget.generalNo);
+              ref
+                  .read(accountingEngineProvider.notifier)
+                  .postOperation(
+                    voucherPrefix: 'PAY',
+                    title: 'Payout • ${match?.beneficiary ?? widget.generalNo}',
+                    routeSubtitle: '${widget.generalNo} • $_method',
+                    debitAccount: '2110 • Pending Remittances',
+                    creditAccount: '1010 • $_vault',
+                    currency: curr,
+                    amount: _payoutAmount,
+                    isIncoming: false,
+                    operationType: 'Payment',
+                  );
               setState(() => _wizardStep = 2);
             },
             style: FilledButton.styleFrom(

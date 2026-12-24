@@ -3,6 +3,7 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
@@ -55,9 +56,19 @@ class _TrialBalanceScreenState extends ConsumerState<TrialBalanceScreen> {
                 AlabasterCircleButton(
                   icon: LucideIcons.download,
                   dark: true,
-                  onTap: () => showAlabasterToast(
+                  onTap: () => showExportPreviewSheet(
                     context,
-                    'Trial Balance PDF / Excel ready',
+                    title: 'Trial Balance Export',
+                    subtitle: '$_period • ${_filter.valuationCurrency}',
+                    summaryRows: kMockTrialBalanceGroups
+                        .map((g) => ('${g.code} ${g.title}', g.ending))
+                        .toList(),
+                    exportText: kMockTrialBalanceGroups
+                        .map(
+                          (g) =>
+                              '${g.code},${g.title},${g.opening},${g.movement},${g.ending}',
+                        )
+                        .join('\n'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),

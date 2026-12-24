@@ -4,6 +4,7 @@ import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/remittance/domain/remittance_validators.dart';
 import 'package:eurocloud/features/remittance/presentation/providers/payout_queue_provider.dart';
@@ -30,6 +31,103 @@ class _PayoutQueueScreenState extends ConsumerState<PayoutQueueScreen> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  Future<void> _openQrLookupSheet() async {
+    final qrCtrl = TextEditingController();
+    final queue = ref.read(payoutQueueProvider).payoutQueue;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.appColors.surfaceCard,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.card),
+        ),
+      ),
+      builder: (sheetCtx) {
+        final colors = sheetCtx.appColors;
+        final textTheme = Theme.of(sheetCtx).textTheme;
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.lg,
+              MediaQuery.viewInsetsOf(sheetCtx).bottom + AppSpacing.lg,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Scan Payout QR', style: textTheme.headlineMedium),
+                    AlabasterCircleButton(
+                      icon: LucideIcons.x,
+                      onTap: () => Navigator.of(sheetCtx).pop(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Paste a remittance QR receipt or pick a demo ticket to locate it.',
+                  style: textTheme.bodySmall,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                TextField(
+                  controller: qrCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'General No. or QR URI',
+                    prefixIcon: Icon(LucideIcons.qrCode, size: 18),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: AppSpacing.xs,
+                  children: queue.take(3).map((item) {
+                    return ActionChip(
+                      label: Text('${item.generalNo} (${item.currencyCode})'),
+                      onPressed: () {
+                        ref
+                            .read(payoutQueueProvider.notifier)
+                            .setQueueSearch(item.generalNo);
+                        Navigator.of(sheetCtx).pop();
+                      },
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                FilledButton(
+                  onPressed: () {
+                    final raw = qrCtrl.text.trim();
+                    final uri = Uri.tryParse(raw);
+                    final extracted =
+                        uri?.queryParameters['ref'] ??
+                        uri?.queryParameters['no'] ??
+                        raw;
+                    ref
+                        .read(payoutQueueProvider.notifier)
+                        .setQueueSearch(extracted);
+                    Navigator.of(sheetCtx).pop();
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.primary,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(48),
+                    shape: const StadiumBorder(),
+                  ),
+                  child: const Text('Find Remittance'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   TextEditingController _pinControllerFor(String id) =>
@@ -286,7 +384,7 @@ class _PayoutQueueScreenState extends ConsumerState<PayoutQueueScreen> {
                 AlabasterCircleButton(
                   icon: LucideIcons.qrCode,
                   tooltip: 'Scan QR',
-                  onTap: () => showAlabasterToast(context, 'QR Scanner ready'),
+                  onTap: _openQrLookupSheet,
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 AlabasterCircleButton(
@@ -421,6 +519,23 @@ class _PayoutQueueScreenState extends ConsumerState<PayoutQueueScreen> {
                               return;
                             }
                             notifier.disburseItem(item.generalNo);
+                            ref
+                                .read(accountingEngineProvider.notifier)
+                                .postOperation(
+                                  voucherPrefix: 'PAY',
+                                  title: 'Cash Payout • ${item.beneficiary}',
+                                  routeSubtitle:
+                                      '${item.generalNo} • ${item.sender}',
+                                  debitAccount: '2110 • Pending Remittances',
+                                  creditAccount:
+                                      '1010 • Cashbox ${item.currencyCode}',
+                                  currency: item.currencyCode,
+                                  amount: item.remainingAmount > 0
+                                      ? item.remainingAmount
+                                      : 100.0,
+                                  isIncoming: false,
+                                  operationType: 'Payment',
+                                );
                             setState(() => _expandedIds.remove(item.generalNo));
                             showAlabasterToast(
                               context,

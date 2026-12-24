@@ -7,6 +7,7 @@ import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/tabular_amount_text.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/reports/data/income_statement_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -65,7 +66,9 @@ class _IncomeStatementScreenState extends ConsumerState<IncomeStatementScreen> {
         )
         .toList();
 
-    final totalRev = revs.fold<double>(0, (s, e) => s + e.baseAmount * scale);
+    final revenueDelta = ref.watch(accountingEngineProvider).revenueDeltaUsd;
+    final totalRev =
+        revs.fold<double>(0, (s, e) => s + e.baseAmount * scale) + revenueDelta;
     final totalExp = exps.fold<double>(0, (s, e) => s + e.baseAmount * scale);
     final netIncome = totalRev - totalExp;
     final margin = totalRev == 0 ? 0.0 : (netIncome / totalRev) * 100;

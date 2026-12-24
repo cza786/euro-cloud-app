@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'مونيكسيس — شبكة الإدارة المالية والحوالات';
+  String get appTitle => 'يورو كلاود — النظام المالي السحابي والحوالات';
 
   @override
   String get navMenu => 'القائمة';

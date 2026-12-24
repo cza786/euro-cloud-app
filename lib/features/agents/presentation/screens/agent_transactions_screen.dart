@@ -3,6 +3,7 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
 import 'package:eurocloud/features/agents/data/agent_tx_model.dart';
@@ -52,9 +53,20 @@ class _AgentTransactionsScreenState
                   icon: LucideIcons.download,
                   dark: true,
                   tooltip: 'Export PDF/Excel',
-                  onTap: () => showAlabasterToast(
+                  onTap: () => showExportPreviewSheet(
                     context,
-                    'Agent Transactions PDF / Excel ready',
+                    title: 'Agent Transactions Export',
+                    subtitle: '$_selectedPeriod • USD Settlement',
+                    summaryRows: kMockAgentTransactions
+                        .take(5)
+                        .map((tx) => (tx.agentName, tx.formattedAmount))
+                        .toList(),
+                    exportText: kMockAgentTransactions
+                        .map(
+                          (tx) =>
+                              '${tx.id},${tx.date},${tx.agentName},${tx.route},${tx.formattedAmount},${tx.status}',
+                        )
+                        .join('\n'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),

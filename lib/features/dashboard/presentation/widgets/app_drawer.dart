@@ -94,11 +94,21 @@ const List<_DrawerGroup> _kDrawerGroups = [
     items: [_DrawerItem('Agent Transactions', '/agents/transactions')],
   ),
   _DrawerGroup(
+    id: 'payments',
+    title: 'Payments & Transfers',
+    icon: LucideIcons.qrCode,
+    items: [
+      _DrawerItem('QR Code Payments', '/payments/qr'),
+      _DrawerItem('IBAN & Bank Transfer', '/payments/iban'),
+    ],
+  ),
+  _DrawerGroup(
     id: 'bulletin',
-    title: 'Bulletin Prices',
+    title: 'FX & Precious Metals',
     icon: LucideIcons.arrowLeftRight,
     items: [
-      _DrawerItem('Live FX Board', '/exchange'),
+      _DrawerItem('Live FX & Gold Board', '/exchange'),
+      _DrawerItem('Buy / Sell Currencies & Metals', '/fx/trade'),
       _DrawerItem('Public Announcements', '/public/posts'),
     ],
   ),

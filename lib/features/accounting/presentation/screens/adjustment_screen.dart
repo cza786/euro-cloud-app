@@ -8,6 +8,7 @@ import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
 import 'package:eurocloud/features/accounting/data/mock_accounting_repo.dart';
 import 'package:eurocloud/features/accounting/domain/accounting_validators.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -582,7 +583,29 @@ class _AdjustmentScreenState extends ConsumerState<AdjustmentScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           FilledButton(
-            onPressed: () => setState(() => _wizardStep = 2),
+            onPressed: () {
+              final modeLabel = switch (_modeIdx) {
+                1 => 'Sale',
+                2 => 'Deposit',
+                _ => 'Buy',
+              };
+              final voucherNo = ref
+                  .read(accountingEngineProvider.notifier)
+                  .postSwapOrTrade(
+                    voucherPrefix: 'FX',
+                    mode: modeLabel,
+                    title: 'FX Adjustment ($modeLabel)',
+                    fromAccount: _fromAccount,
+                    toAccount: _contraAccount,
+                    payCurrency: _srcCurr,
+                    payAmount: _srcAmount,
+                    receiveCurrency: _dstCurr,
+                    receiveAmount: _outputAmount,
+                    feeUsd: _srcComm,
+                  );
+              showAlabasterToast(context, 'Posted $voucherNo');
+              setState(() => _wizardStep = 2);
+            },
             style: FilledButton.styleFrom(
               backgroundColor: context.appColors.primary,
               foregroundColor: Colors.white,

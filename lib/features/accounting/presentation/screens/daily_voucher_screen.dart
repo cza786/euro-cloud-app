@@ -7,6 +7,7 @@ import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/features/accounting/data/mock_accounting_repo.dart';
 import 'package:eurocloud/features/accounting/data/voucher_model.dart';
 import 'package:eurocloud/features/accounting/domain/accounting_validators.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -339,10 +340,34 @@ class _DailyVoucherScreenState extends ConsumerState<DailyVoucherScreen> {
                   FilledButton.icon(
                     onPressed: _isBalanced
                         ? () {
+                            final firstDr = _lines.firstWhere(
+                              (l) => l.debit > 0,
+                              orElse: () => _lines.first,
+                            );
+                            final firstCr = _lines.firstWhere(
+                              (l) => l.credit > 0,
+                              orElse: () => _lines.last,
+                            );
+                            final voucherNo = ref
+                                .read(accountingEngineProvider.notifier)
+                                .postOperation(
+                                  voucherPrefix: 'JV',
+                                  title: 'Daily Voucher • $_branch',
+                                  routeSubtitle:
+                                      '${_lines.length} lines • $_costCenter',
+                                  debitAccount: firstDr.account,
+                                  creditAccount: firstCr.account,
+                                  currency: firstDr.currency,
+                                  amount: _totalDebit,
+                                  isIncoming: true,
+                                  operationType: 'Daily Voucher',
+                                  branch: _branch,
+                                  affectVault: false,
+                                );
                             setState(() => _posted = true);
                             showAlabasterToast(
                               context,
-                              'Daily voucher JV-2026-0418 saved',
+                              'Daily voucher $voucherNo saved',
                             );
                           }
                         : null,

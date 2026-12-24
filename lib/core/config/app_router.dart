@@ -7,6 +7,7 @@ import 'package:eurocloud/features/accounting/presentation/screens/payment_vouch
 import 'package:eurocloud/features/accounting/presentation/screens/receipt_voucher_screen.dart';
 import 'package:eurocloud/features/agents/presentation/screens/agent_transactions_screen.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
+import 'package:eurocloud/features/auth/presentation/screens/add_account_screen.dart';
 import 'package:eurocloud/features/auth/presentation/screens/pin_lock_screen.dart';
 import 'package:eurocloud/features/auth/presentation/screens/profile_screen.dart';
 import 'package:eurocloud/features/chart_of_accounts/presentation/screens/coa_tree_screen.dart';
@@ -15,12 +16,15 @@ import 'package:eurocloud/features/dashboard/presentation/screens/dashboard_scre
 import 'package:eurocloud/features/dashboard/presentation/screens/last_user_transactions_screen.dart';
 import 'package:eurocloud/features/dashboard/presentation/screens/quick_links_config_screen.dart';
 import 'package:eurocloud/features/fx_rates/presentation/screens/bulletin_prices_screen.dart';
+import 'package:eurocloud/features/fx_rates/presentation/screens/currency_metal_trade_screen.dart';
 import 'package:eurocloud/features/fx_rates/presentation/screens/cutting_valuation_screen.dart';
 import 'package:eurocloud/features/organization/presentation/screens/add_currency_screen.dart';
 import 'package:eurocloud/features/organization/presentation/screens/currency_manager_screen.dart';
 import 'package:eurocloud/features/organization/presentation/screens/kyc_settings_screen.dart';
 import 'package:eurocloud/features/organization/presentation/screens/security_info_screen.dart';
 import 'package:eurocloud/features/organization/presentation/screens/settings_screen.dart';
+import 'package:eurocloud/features/payments/presentation/screens/iban_transfer_screen.dart';
+import 'package:eurocloud/features/payments/presentation/screens/qr_payment_screen.dart';
 import 'package:eurocloud/features/public_hub/presentation/screens/centers_screen.dart';
 import 'package:eurocloud/features/public_hub/presentation/screens/posts_screen.dart';
 import 'package:eurocloud/features/public_hub/presentation/screens/public_exchange_screen.dart';
@@ -125,6 +129,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/profile',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: '/auth/add-account',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const AddAccountScreen(),
+      ),
+      GoRoute(
+        path: '/payments/qr',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const QrPaymentScreen(),
+      ),
+      GoRoute(
+        path: '/payments/iban',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const IbanTransferScreen(),
+      ),
+      GoRoute(
+        path: '/fx/trade',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const CurrencyMetalTradeScreen(),
       ),
       GoRoute(
         path: '/dashboard/customize',

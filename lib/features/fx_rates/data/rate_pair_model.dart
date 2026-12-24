@@ -13,6 +13,7 @@ class RatePair {
     required this.remitBuy,
     required this.remitSale,
     this.isFavorite = false,
+    this.isMetal = false,
   });
 
   final String pair;
@@ -25,6 +26,10 @@ class RatePair {
   final double remitBuy;
   final double remitSale;
   final bool isFavorite;
+  final bool isMetal;
+
+  String get baseCode => pair.split('/').first;
+  String get quoteCode => pair.split('/').last;
 
   RatePair copyWith({
     double? exchangeBuy,
@@ -42,6 +47,7 @@ class RatePair {
       remitBuy: remitBuy,
       remitSale: remitSale,
       isFavorite: isFavorite ?? this.isFavorite,
+      isMetal: isMetal,
     );
   }
 }
@@ -115,5 +121,42 @@ const List<RatePair> kMockRatePairs = [
     exchangeSale: 12.9680,
     remitBuy: 12.8900,
     remitSale: 12.9950,
+  ),
+  RatePair(
+    pair: 'XAU/USD',
+    baseFlag: '🥇',
+    quoteFlag: '🇺🇸',
+    changeBadge: '+0.48%',
+    trend: 1,
+    exchangeBuy: 2642.5000,
+    exchangeSale: 2655.0000,
+    remitBuy: 2640.0000,
+    remitSale: 2658.0000,
+    isFavorite: true,
+    isMetal: true,
+  ),
+  RatePair(
+    pair: 'XAU/TRY',
+    baseFlag: '🥇',
+    quoteFlag: '🇹🇷',
+    changeBadge: '+0.62%',
+    trend: 1,
+    exchangeBuy: 2910.0000,
+    exchangeSale: 2938.0000,
+    remitBuy: 2905.0000,
+    remitSale: 2945.0000,
+    isMetal: true,
+  ),
+  RatePair(
+    pair: 'XAG/USD',
+    baseFlag: '🥈',
+    quoteFlag: '🇺🇸',
+    changeBadge: '-0.18%',
+    trend: -1,
+    exchangeBuy: 30.8500,
+    exchangeSale: 31.4500,
+    remitBuy: 30.7500,
+    remitSale: 31.5500,
+    isMetal: true,
   ),
 ];

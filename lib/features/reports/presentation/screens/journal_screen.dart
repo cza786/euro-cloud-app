@@ -3,11 +3,12 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
-import 'package:eurocloud/features/reports/data/ledger_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -30,6 +31,25 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final colors = context.appColors;
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final records = ref.watch(accountingEngineProvider).journalRecords;
+    final filtered = records.where((r) {
+      if (_filter.currencies.isNotEmpty &&
+          !_filter.currencies.contains(r.currency)) {
+        return false;
+      }
+      if (_filter.branches.isNotEmpty &&
+          !_filter.branches.contains(r.branch)) {
+        return false;
+      }
+      if (_filter.operations.isNotEmpty &&
+          !_filter.operations.contains(r.operationType)) {
+        return false;
+      }
+      if (_period == 'Today' && r.dateIso != '2026-12-24' && r.dateIso != '2026-12-22') {
+        return false;
+      }
+      return true;
+    }).toList();
 
     return Scaffold(
       body: SafeArea(
@@ -55,9 +75,22 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 AlabasterCircleButton(
                   icon: LucideIcons.download,
                   dark: true,
-                  onTap: () => showAlabasterToast(
+                  onTap: () => showExportPreviewSheet(
                     context,
-                    'Journal PDF / Excel ready in Export',
+                    title: 'General Journal Export',
+                    subtitle: '${filtered.length} entries • $_period',
+                    summaryRows: filtered
+                        .take(5)
+                        .map(
+                          (r) => (r.entry.voucherNo, r.entry.formattedAmount),
+                        )
+                        .toList(),
+                    exportText: filtered
+                        .map(
+                          (r) =>
+                              '${r.entry.voucherNo},${r.entry.date},${r.entry.debitAccount},${r.entry.creditAccount},${r.entry.formattedAmount},${r.entry.status}',
+                        )
+                        .join('\n'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
@@ -76,7 +109,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               onSelected: (p) => setState(() => _period = p),
             ),
             const SizedBox(height: AppSpacing.md),
-            ...kMockJournalEntries.map((entry) {
+            ...filtered.map((rec) {
+              final entry = rec.entry;
               return Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: AlabasterCard(

@@ -1,3 +1,4 @@
+import 'package:eurocloud/core/security/mfa_verification_sheet.dart';
 import 'package:eurocloud/core/theme/app_colors.dart';
 import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
@@ -233,7 +234,20 @@ class _OperationsMonitorScreenState
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(
                               child: FilledButton(
-                                onPressed: () {
+                                onPressed: () async {
+                                  final mfaRequired = ref
+                                      .read(activeAccountProvider)
+                                      .mfaEnabled;
+                                  if (mfaRequired) {
+                                    final ok = await showMfaVerificationSheet(
+                                      context,
+                                      actionTitle:
+                                          'Authorize ${item.generalNo}',
+                                      subtitle:
+                                          'Confirm 2FA before releasing ${item.formattedAmount}.',
+                                    );
+                                    if (!ok || !context.mounted) return;
+                                  }
                                   notifier.approveMonitorItem(item.generalNo);
                                   showAlabasterToast(
                                     context,

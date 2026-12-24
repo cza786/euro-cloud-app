@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Monexis — Financial ERP & Remittance Network';
+  String get appTitle => 'EuroCloud — Cloud Financial ERP & Remittance';
 
   @override
   String get navMenu => 'Menu';

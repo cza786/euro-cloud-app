@@ -8,7 +8,9 @@ import 'package:eurocloud/core/widgets/tabular_amount_text.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/fx_rates/data/rate_pair_model.dart';
+import 'package:eurocloud/features/fx_rates/presentation/screens/currency_metal_trade_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,8 +55,11 @@ class _BulletinPricesScreenState extends ConsumerState<BulletinPricesScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final filtered = _pairs.where((p) {
-      if (!_isBranchMode && _subTabIndex == 0 && !p.isFavorite) {
-        return false;
+      if (_isBranchMode) {
+        if (_subTabIndex == 2 && !p.isMetal) return false;
+      } else {
+        if (_subTabIndex == 0 && !p.isFavorite) return false;
+        if (_subTabIndex == 2 && !p.isMetal) return false;
       }
       if (_search.isEmpty) return true;
       return p.pair.toLowerCase().contains(_search.toLowerCase());
@@ -105,6 +110,13 @@ class _BulletinPricesScreenState extends ConsumerState<BulletinPricesScreen> {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              AlabasterCircleButton(
+                icon: LucideIcons.coins,
+                dark: true,
+                tooltip: 'Trade FX & Metals',
+                onTap: () => context.push('/fx/trade'),
               ),
               const SizedBox(width: AppSpacing.xs),
               AlabasterCircleButton(
@@ -183,8 +195,8 @@ class _BulletinPricesScreenState extends ConsumerState<BulletinPricesScreen> {
           const SizedBox(height: AppSpacing.md),
           SlidingPillTabs(
             tabs: _isBranchMode
-                ? const ['EXCHANGE', 'REMITTANCE']
-                : const ['Favorites', 'All'],
+                ? const ['EXCHANGE', 'REMITTANCE', 'METALS']
+                : const ['Favorites', 'All', 'Metals'],
             selectedIndex: _subTabIndex,
             darkThumb: _isBranchMode,
             onChanged: (idx) => setState(() => _subTabIndex = idx),
@@ -273,6 +285,12 @@ class _BulletinPricesScreenState extends ConsumerState<BulletinPricesScreen> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                 child: AlabasterCard(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          CurrencyMetalTradeScreen(initialPair: item.pair),
+                    ),
+                  ),
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.sm,
                     vertical: AppSpacing.sm,

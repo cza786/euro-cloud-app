@@ -75,6 +75,33 @@ const List<QuickLinkShortcut> kInitialPinnedShortcuts = [
 
 const List<QuickLinkShortcut> kInitialAvailableShortcuts = [
   QuickLinkShortcut(
+    id: 'qr-pay',
+    title: 'QR Payments',
+    subtitle: 'Scan & POS settle',
+    routePath: '/payments/qr',
+    icon: LucideIcons.qrCode,
+    tint: ShortcutTint.mint,
+    actionDescription: 'Pay merchants or collect desk payments via QR code.',
+  ),
+  QuickLinkShortcut(
+    id: 'iban-wire',
+    title: 'IBAN Transfer',
+    subtitle: 'SWIFT & SEPA wire',
+    routePath: '/payments/iban',
+    icon: LucideIcons.landmark,
+    tint: ShortcutTint.amber,
+    actionDescription: 'Dispatch cross-border IBAN bank wires.',
+  ),
+  QuickLinkShortcut(
+    id: 'metals-fx',
+    title: 'FX & Gold Trade',
+    subtitle: 'Buy/Sell bullion & FX',
+    routePath: '/fx/trade',
+    icon: LucideIcons.coins,
+    tint: ShortcutTint.neutral,
+    actionDescription: 'Trade currencies and 24K gold/silver bullion live.',
+  ),
+  QuickLinkShortcut(
     id: 'coa-tree',
     title: 'Chart of Accounts',
     subtitle: 'GL tree & cost centers',

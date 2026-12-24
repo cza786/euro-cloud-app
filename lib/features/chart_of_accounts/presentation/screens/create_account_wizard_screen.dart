@@ -5,6 +5,8 @@ import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
+import 'package:eurocloud/features/chart_of_accounts/data/coa_node_model.dart';
+import 'package:eurocloud/features/chart_of_accounts/data/coa_repo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -500,6 +502,17 @@ class _CreateAccountWizardScreenState
                   if (_step < 2) {
                     setState(() => _step++);
                   } else {
+                    final levelNum = int.tryParse(meta.$2.replaceAll('L', '')) ?? 4;
+                    ref.read(coaTreeProvider.notifier).addAccount(
+                          parentCode: _parentKey,
+                          newNode: CoaNode(
+                            code: meta.$3,
+                            name: _nameCtrl.text.trim().isEmpty
+                                ? 'New Treasury Account'
+                                : _nameCtrl.text.trim(),
+                            level: levelNum,
+                          ),
+                        );
                     setState(() => _saved = true);
                     showAlabasterToast(context, 'Account ${meta.$3} saved');
                   }

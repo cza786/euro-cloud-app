@@ -3,8 +3,10 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,59 +26,24 @@ class _CashFundsReportScreenState extends ConsumerState<CashFundsReportScreen> {
   String _search = '';
   ReportFilterState _filter = const ReportFilterState();
 
-  static const _funds = [
-    (
-      '🇺🇸',
-      'USD',
-      'Aleppo Cashbox USD',
-      r'$420,100.00',
-      r'+$84,500.00',
-      r'-$21,689.55',
-      r'$482,910.45',
-      'Credit',
-    ),
-    (
-      '🇸🇾',
-      'SYP',
-      'SYP Local Reserve',
-      '£S 162,000,000',
-      '+£S 34,200,000',
-      '-£S 11,880,000',
-      '£S 184,320,000',
-      'Credit',
-    ),
-    (
-      '🇹🇷',
-      'TRY',
-      'Istanbul Desk TRY',
-      '₺1,920,000.00',
-      '+₺145,200.00',
-      '-₺220,000.00',
-      '₺1,845,200.00',
-      'Debit',
-    ),
-    (
-      '🇪🇺',
-      'EUR',
-      'EUR Settlement Vault',
-      '€285,000.00',
-      '+€41,490.80',
-      '-€16,000.00',
-      '€310,490.80',
-      'Credit',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final q = _search.toLowerCase();
+    final vaults = ref.watch(accountingEngineProvider).vaults;
 
-    final filtered = _funds.where((f) {
+    final filtered = vaults.where((f) {
+      if (_filter.currencies.isNotEmpty &&
+          !_filter.currencies.contains(f.currencyCode) &&
+          !f.isMetal) {
+        return false;
+      }
       if (q.isEmpty) return true;
-      return f.$2.toLowerCase().contains(q) || f.$3.toLowerCase().contains(q);
+      return f.currencyCode.toLowerCase().contains(q) ||
+          f.cashboxName.toLowerCase().contains(q) ||
+          f.label.toLowerCase().contains(q);
     }).toList();
 
     return Scaffold(
@@ -103,9 +70,19 @@ class _CashFundsReportScreenState extends ConsumerState<CashFundsReportScreen> {
                 AlabasterCircleButton(
                   icon: LucideIcons.download,
                   dark: true,
-                  onTap: () => showAlabasterToast(
+                  onTap: () => showExportPreviewSheet(
                     context,
-                    'Cash Funds PDF / Excel ready',
+                    title: 'Cash Funds Report',
+                    subtitle: '${filtered.length} vaults • ${_filter.valuationCurrency}',
+                    summaryRows: filtered
+                        .map((f) => (f.cashboxName, f.formattedCurrent))
+                        .toList(),
+                    exportText: filtered
+                        .map(
+                          (f) =>
+                              '${f.currencyCode},${f.cashboxName},${f.formattedOpening},${f.formattedInflows},${f.formattedOutflows},${f.formattedCurrent}',
+                        )
+                        .join('\n'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
@@ -135,10 +112,11 @@ class _CashFundsReportScreenState extends ConsumerState<CashFundsReportScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             ...filtered.map((f) {
+              final statusLabel = f.isPositive ? 'Credit' : 'Debit';
               return Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: AlabasterCard(
-                  accentLeftColor: f.$8 == 'Credit'
+                  accentLeftColor: f.isPositive
                       ? AppColors.mintEmerald
                       : AppColors.terracottaRose,
                   child: Column(
@@ -146,23 +124,23 @@ class _CashFundsReportScreenState extends ConsumerState<CashFundsReportScreen> {
                     children: [
                       Row(
                         children: [
-                          Text(f.$1, style: const TextStyle(fontSize: 22)),
+                          Text(f.flagEmoji, style: const TextStyle(fontSize: 22)),
                           const SizedBox(width: AppSpacing.xs),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(f.$3, style: textTheme.titleMedium),
-                                Text(f.$2, style: textTheme.bodySmall),
+                                Text(f.cashboxName, style: textTheme.titleMedium),
+                                Text(f.currencyCode, style: textTheme.bodySmall),
                               ],
                             ),
                           ),
-                          StatusBadge.fromStatus(f.$8),
+                          StatusBadge.fromStatus(statusLabel),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        f.$7,
+                        f.formattedCurrent,
                         style: AppTypography.monoLg(color: colors.onSurface),
                       ),
                       const SizedBox(height: AppSpacing.sm),
@@ -170,9 +148,9 @@ class _CashFundsReportScreenState extends ConsumerState<CashFundsReportScreen> {
                       const SizedBox(height: AppSpacing.xs),
                       Row(
                         children: [
-                          Expanded(child: _FundCol('Opening', f.$4)),
-                          Expanded(child: _FundCol('Inflow', f.$5)),
-                          Expanded(child: _FundCol('Outflow', f.$6)),
+                          Expanded(child: _FundCol('Opening', f.formattedOpening)),
+                          Expanded(child: _FundCol('Inflow', f.formattedInflows)),
+                          Expanded(child: _FundCol('Outflow', f.formattedOutflows)),
                         ],
                       ),
                     ],

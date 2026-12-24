@@ -103,6 +103,69 @@ class PayoutQueueNotifier extends Notifier<PayoutAndMonitorState> {
     state = state.copyWith(payoutQueue: next);
   }
 
+  void enqueueOutgoingRemittance({
+    required String generalNo,
+    required RemittanceDraft draft,
+  }) {
+    final flag = switch (draft.currencyCode) {
+      'TRY' => '🇹🇷',
+      'EUR' => '🇪🇺',
+      'SYP' => '🇸🇾',
+      _ => '🇺🇸',
+    };
+    final formatted =
+        '${draft.currencyPrefix}${RemittanceDraft.formatMoney(draft.amount)}';
+    final queueItem = PayoutQueueItem(
+      generalNo: generalNo,
+      currencyCode: draft.currencyCode,
+      flagEmoji: flag,
+      formattedAmount: formatted,
+      remainingAmount: draft.amount,
+      totalPaidAmount: 0,
+      sender: draft.senderName,
+      beneficiary: draft.beneficiaryName,
+      beneficiaryPhone: draft.beneficiaryPhone,
+      dateLabel: 'Today • Now',
+      status: 'Ready',
+    );
+    final monitorItem = MonitorOperationItem(
+      generalNo: generalNo,
+      status: draft.amount >= 10000 ? 'Pending Approval' : 'Ready to PayOut',
+      formattedAmount: formatted,
+      corridor: 'Aleppo HQ → ${draft.destinationShort}',
+      timestamp: 'Today • Now',
+      mode: 'OUTGOING',
+      flagWarning: draft.amount >= 10000 ? 'Exceeds teller threshold' : null,
+    );
+    state = state.copyWith(
+      payoutQueue: [queueItem, ...state.payoutQueue.where((e) => e.generalNo != generalNo)],
+      monitorItems: [monitorItem, ...state.monitorItems.where((e) => e.generalNo != generalNo)],
+    );
+  }
+
+  void recordDepositOperation({
+    required String generalNo,
+    required String currencyCode,
+    required double amount,
+    required String depositAccount,
+  }) {
+    final prefix = switch (currencyCode) {
+      'TRY' => '₺',
+      'EUR' => '€',
+      'SYP' => '£S ',
+      _ => r'$',
+    };
+    final item = MonitorOperationItem(
+      generalNo: generalNo,
+      status: 'Posted',
+      formattedAmount: '$prefix${RemittanceDraft.formatMoney(amount)}',
+      corridor: 'Remittance → $depositAccount',
+      timestamp: 'Today • Now',
+      mode: 'DEPOSIT',
+    );
+    state = state.copyWith(monitorItems: [item, ...state.monitorItems]);
+  }
+
   void setMonitorMode(String mode) => state = state.copyWith(monitorMode: mode);
   void setMonitorPeriod(String period) =>
       state = state.copyWith(monitorPeriod: period);

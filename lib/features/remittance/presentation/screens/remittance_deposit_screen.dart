@@ -6,8 +6,10 @@ import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/currency_flag_picker.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:eurocloud/features/remittance/domain/remittance_validators.dart';
+import 'package:eurocloud/features/remittance/presentation/providers/payout_queue_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -263,7 +265,32 @@ class _RemittanceDepositScreenState
                           ),
                           const SizedBox(height: AppSpacing.lg),
                           FilledButton(
-                            onPressed: () => setState(() => _step = 2),
+                            onPressed: () {
+                              ref
+                                  .read(payoutQueueProvider.notifier)
+                                  .recordDepositOperation(
+                                    generalNo: _generalNoCtrl.text.trim(),
+                                    currencyCode: _currencyCode,
+                                    amount: _amount,
+                                    depositAccount: _depositAccount,
+                                  );
+                              ref
+                                  .read(accountingEngineProvider.notifier)
+                                  .postOperation(
+                                    voucherPrefix: 'DEP',
+                                    title:
+                                        'Remit Deposit • ${_generalNoCtrl.text.trim()}',
+                                    routeSubtitle: 'Credited to $_depositAccount',
+                                    debitAccount: _depositAccount,
+                                    creditAccount: '2110 • Incoming Remittances',
+                                    currency: _currencyCode,
+                                    amount: _amount,
+                                    isIncoming: true,
+                                    operationType: 'Receipt',
+                                    feeUsd: _comm,
+                                  );
+                              setState(() => _step = 2);
+                            },
                             style: FilledButton.styleFrom(
                               backgroundColor: colors.primary,
                               foregroundColor: Colors.white,

@@ -3,6 +3,7 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
@@ -145,9 +146,21 @@ class _DebtorsAnalysisScreenState extends ConsumerState<DebtorsAnalysisScreen> {
                       ),
                     ),
                     FilledButton.icon(
-                      onPressed: () => showAlabasterToast(
+                      onPressed: () => showExportPreviewSheet(
                         context,
-                        'Statement PDF prepared — use canvas Export',
+                        title: 'Account Statement PDF',
+                        subtitle:
+                            '${_selectedParty?.name ?? ''} • ${_selectedCurrency!.code}',
+                        qrPayload:
+                            'eurocloud://statement?acct=${_selectedParty?.accountNo}&curr=${_selectedCurrency!.code}&bal=${_selectedCurrency!.endingBalance}',
+                        summaryRows: [
+                          ('Account', _selectedParty?.accountNo ?? ''),
+                          ('Currency', _selectedCurrency!.code),
+                          ('Opening', _selectedCurrency!.openingBalance),
+                          ('Ending Balance', _selectedCurrency!.endingBalance),
+                        ],
+                        exportText:
+                            'Statement ${_selectedParty?.name} (${_selectedParty?.accountNo}) | ${_selectedCurrency!.code} | Ending: ${_selectedCurrency!.endingBalance}',
                       ),
                       style: FilledButton.styleFrom(
                         backgroundColor: colors.primary,
@@ -511,16 +524,36 @@ class _DebtorsAnalysisScreenState extends ConsumerState<DebtorsAnalysisScreen> {
               ),
               IconButton(
                 tooltip: 'Print Statement',
-                onPressed: () => showAlabasterToast(
+                onPressed: () => showExportPreviewSheet(
                   context,
-                  'Preparing printable ledger statement',
+                  title: 'Printable Ledger Statement',
+                  subtitle: '${_selectedParty?.name ?? ''} • ${curr.code}',
+                  summaryRows: [
+                    ('Opening Balance', curr.openingBalance),
+                    ('Ending Balance', curr.endingBalance),
+                    ('Entries', '${curr.entries.length}'),
+                  ],
+                  exportText:
+                      'Ledger ${curr.code} | Opening: ${curr.openingBalance} | Ending: ${curr.endingBalance}',
                 ),
                 icon: const Icon(LucideIcons.printer, size: 18),
               ),
               IconButton(
                 tooltip: 'Share QR',
-                onPressed: () =>
-                    showAlabasterToast(context, 'Statement QR ready'),
+                onPressed: () => showExportPreviewSheet(
+                  context,
+                  title: 'Statement QR Code',
+                  subtitle: '${_selectedParty?.accountNo ?? ''} • ${curr.code}',
+                  qrPayload:
+                      'eurocloud://statement?acct=${_selectedParty?.accountNo}&curr=${curr.code}&bal=${curr.endingBalance}',
+                  summaryRows: [
+                    ('Counterparty', _selectedParty?.name ?? ''),
+                    ('Currency', curr.code),
+                    ('Ending Balance', curr.endingBalance),
+                  ],
+                  exportText:
+                      'QR Statement ${_selectedParty?.accountNo} | ${curr.code} ${curr.endingBalance}',
+                ),
                 icon: const Icon(LucideIcons.qrCode, size: 18),
               ),
               StatusBadge(

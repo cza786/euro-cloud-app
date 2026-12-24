@@ -5,6 +5,7 @@ import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
 import 'package:eurocloud/core/widgets/three_step_wizard.dart';
 import 'package:eurocloud/features/accounting/domain/accounting_validators.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -439,7 +440,34 @@ class _PaymentVoucherScreenState extends ConsumerState<PaymentVoucherScreen> {
                           ),
                           const SizedBox(height: AppSpacing.lg),
                           FilledButton(
-                            onPressed: () => setState(() => _wizardStep = 2),
+                            onPressed: () {
+                              final voucherNo = ref
+                                  .read(accountingEngineProvider.notifier)
+                                  .postOperation(
+                                    voucherPrefix: isPayment ? 'PV' : 'RV',
+                                    title: isPayment
+                                        ? 'Payment Voucher ($_method)'
+                                        : 'Receipt Voucher ($_method)',
+                                    routeSubtitle: 'Al-Noor Trading Co. • $_currency',
+                                    debitAccount: isPayment
+                                        ? '2040 • Al-Noor Trading Co.'
+                                        : '1010 • Aleppo Cashbox #01',
+                                    creditAccount: isPayment
+                                        ? '1010 • Aleppo Cashbox #01'
+                                        : '14101 • Al-Noor Trading Co.',
+                                    currency: _currency,
+                                    amount: _amount,
+                                    isIncoming: !isPayment,
+                                    operationType:
+                                        isPayment ? 'Payment' : 'Receipt',
+                                    feeUsd: _calculatedComm,
+                                  );
+                              showAlabasterToast(
+                                context,
+                                '${isPayment ? 'Payment' : 'Receipt'} $voucherNo posted',
+                              );
+                              setState(() => _wizardStep = 2);
+                            },
                             style: FilledButton.styleFrom(
                               backgroundColor: colors.primary,
                               foregroundColor: Colors.white,

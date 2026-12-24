@@ -3,6 +3,7 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/features/remittance/data/remittance_model.dart';
 import 'package:flutter/services.dart';
@@ -164,8 +165,22 @@ class ReceiptShareCard extends StatelessWidget {
           children: [
             Expanded(
               child: FilledButton.icon(
-                onPressed: () =>
-                    showAlabasterToast(context, 'Preparing WhatsApp receipt'),
+                onPressed: () => showExportPreviewSheet(
+                  context,
+                  title: 'Share Remittance Receipt',
+                  subtitle: '$receiptNo • WhatsApp / Messenger Card',
+                  qrPayload:
+                      'eurocloud://pay?to=${Uri.encodeComponent(draft.beneficiaryName)}&desk=${Uri.encodeComponent(draft.paymentPointCenter)}&curr=${draft.currencyCode}&amt=${draft.netTotal.toStringAsFixed(2)}&ref=$receiptNo',
+                  summaryRows: [
+                    ('Receipt No.', receiptNo),
+                    ('PIN Code', pinCode),
+                    ('Sender', draft.senderName),
+                    ('Beneficiary', draft.beneficiaryName),
+                    ('Net Total', '$p${RemittanceDraft.formatMoney(draft.netTotal)}'),
+                  ],
+                  exportText:
+                      'EuroCloud Receipt $receiptNo | PIN: $pinCode | Sender: ${draft.senderName} | Beneficiary: ${draft.beneficiaryName} | Net: $p${RemittanceDraft.formatMoney(draft.netTotal)}',
+                ),
                 style: FilledButton.styleFrom(
                   backgroundColor: colors.positiveTint,
                   foregroundColor: colors.positive,
@@ -179,8 +194,22 @@ class ReceiptShareCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () =>
-                    showAlabasterToast(context, 'Generating PDF voucher'),
+                onPressed: () => showExportPreviewSheet(
+                  context,
+                  title: 'PDF Voucher Preview',
+                  subtitle: 'Official Branch Receipt • $receiptNo',
+                  qrPayload:
+                      'eurocloud://receipt?no=$receiptNo&pin=$pinCode',
+                  summaryRows: [
+                    ('Receipt No.', receiptNo),
+                    ('Payment Point', draft.paymentPointCenter),
+                    ('Principal', '$p${draft.amount.toStringAsFixed(2)}'),
+                    ('Commission', '$p${draft.commissionAmount.toStringAsFixed(2)}'),
+                    ('Net Paid', '$p${RemittanceDraft.formatMoney(draft.netTotal)}'),
+                  ],
+                  exportText:
+                      'EUROCLOUD VOUCHER $receiptNo | Point: ${draft.paymentPointCenter} | Amount: $p${RemittanceDraft.formatMoney(draft.netTotal)}',
+                ),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                   shape: const StadiumBorder(),

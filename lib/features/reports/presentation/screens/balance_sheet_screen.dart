@@ -3,9 +3,11 @@ import 'package:eurocloud/core/theme/app_typography.dart';
 import 'package:eurocloud/core/theme/motion_tokens.dart';
 import 'package:eurocloud/core/widgets/alabaster_card.dart';
 import 'package:eurocloud/core/widgets/alabaster_header.dart';
+import 'package:eurocloud/core/widgets/export_preview_sheet.dart';
 import 'package:eurocloud/core/widgets/report_filter_sheet.dart';
 import 'package:eurocloud/core/widgets/status_badge.dart';
 import 'package:eurocloud/core/widgets/time_period_pills.dart';
+import 'package:eurocloud/features/accounting/presentation/providers/accounting_engine_provider.dart';
 import 'package:eurocloud/features/auth/presentation/providers/active_account_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,10 +28,21 @@ class _BalanceSheetScreenState extends ConsumerState<BalanceSheetScreen> {
   bool _liabOpen = true;
   ReportFilterState _filter = const ReportFilterState();
 
+  String _formatUsd(double val) {
+    final fixed = val.toStringAsFixed(2);
+    final parts = fixed.split('.');
+    final intPart = parts[0].replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (m) => '${m[1]},',
+    );
+    return '\$$intPart.${parts[1]}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final totalAssets = ref.watch(accountingEngineProvider).totalAssetsUsd;
 
     return Scaffold(
       body: SafeArea(
@@ -55,9 +68,17 @@ class _BalanceSheetScreenState extends ConsumerState<BalanceSheetScreen> {
                 AlabasterCircleButton(
                   icon: LucideIcons.download,
                   dark: true,
-                  onTap: () => showAlabasterToast(
+                  onTap: () => showExportPreviewSheet(
                     context,
-                    'Balance Sheet PDF / Excel ready',
+                    title: 'Balance Sheet Export',
+                    subtitle: '$_period • ${_filter.valuationCurrency}',
+                    summaryRows: [
+                      ('Total Assets (Live)', _formatUsd(totalAssets)),
+                      ('Liabilities', r'$228,900.00'),
+                      ('Equity & Reserves', r'$255,300.00'),
+                    ],
+                    exportText:
+                        'Balance Sheet ($_period) | Total Assets: ${_formatUsd(totalAssets)} | Liabilities: 228900.00 | Equity: 255300.00',
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
@@ -119,7 +140,7 @@ class _BalanceSheetScreenState extends ConsumerState<BalanceSheetScreen> {
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
                           child: Text(
-                            r'$484,200.00',
+                            _formatUsd(totalAssets),
                             style: textTheme.displayMedium?.copyWith(
                               color: Colors.white,
                               fontFeatures: const [

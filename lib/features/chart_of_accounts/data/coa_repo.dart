@@ -1,4 +1,5 @@
 import 'package:eurocloud/features/chart_of_accounts/data/coa_node_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CoaRepo {
   static const List<CoaNode> initialTree = [
@@ -60,3 +61,43 @@ class CoaRepo {
     ),
   ];
 }
+
+class CoaTreeNotifier extends Notifier<List<CoaNode>> {
+  @override
+  List<CoaNode> build() => CoaRepo.initialTree;
+
+  void addAccount({required String parentCode, required CoaNode newNode}) {
+    bool inserted = false;
+
+    List<CoaNode> insertInto(List<CoaNode> nodes) {
+      return nodes.map((n) {
+        if (n.code == parentCode) {
+          inserted = true;
+          final already = n.children.any((c) => c.code == newNode.code);
+          return CoaNode(
+            code: n.code,
+            name: n.name,
+            level: n.level,
+            children: already ? n.children : [...n.children, newNode],
+          );
+        }
+        if (n.children.isNotEmpty) {
+          return CoaNode(
+            code: n.code,
+            name: n.name,
+            level: n.level,
+            children: insertInto(n.children),
+          );
+        }
+        return n;
+      }).toList();
+    }
+
+    final updated = insertInto(state);
+    state = inserted ? updated : [...updated, newNode];
+  }
+}
+
+final coaTreeProvider = NotifierProvider<CoaTreeNotifier, List<CoaNode>>(
+  CoaTreeNotifier.new,
+);
